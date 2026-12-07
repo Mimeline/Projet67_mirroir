@@ -1,5 +1,6 @@
 // Façade des pubs : charge la configuration du serveur, affiche les interstitielles dues et les récompensées.
 using Project.Network;
+using Project.Save;
 using UnityEngine;
 
 namespace Project.Ads
@@ -38,12 +39,14 @@ namespace Project.Ads
             if (!result.completed) return null;
             try
             {
-                return await Api.Post<RewardGrant>("/ads/reward", new RewardClaim
+                var grant = await Api.Post<RewardGrant>("/ads/reward", new RewardClaim
                 {
                     placement = placement,
                     nonce = result.nonce,
                     signature = result.signature,
                 });
+                SaveSync.Apply(grant.save);
+                return grant;
             }
             catch (ApiException error)
             {

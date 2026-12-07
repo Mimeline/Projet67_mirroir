@@ -161,8 +161,8 @@ namespace Project.Network
     [Serializable]
     public class RewardGrant
     {
-        public int id;
         public string placement;
         public Reward reward;
+        public Project.Save.SaveState save;
     }
 }
