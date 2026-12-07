@@ -44,7 +44,7 @@ namespace Project.Manager
             }
             catch (ApiException error)
             {
-                Debug.LogWarning($"Serveur injoignable : {error.Message}");
+                Debug.LogWarning($"Connexion au serveur incomplète : {error.Message}");
             }
             await SaveSync.SyncAtStartup();
         }
