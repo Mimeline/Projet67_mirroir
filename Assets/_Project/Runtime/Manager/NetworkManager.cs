@@ -40,6 +40,7 @@ namespace Project.Manager
                 await Accounts.EnsurePlayer();
                 if (Session.HasToken) await CheckSession();
                 Connected = true;
+                await Ads.Ads.LoadConfig();
             }
             catch (ApiException error)
             {

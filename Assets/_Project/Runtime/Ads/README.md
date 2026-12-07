@@ -12,4 +12,4 @@ Les messages JSON des pubs sont dans `Network/Messages.cs` (fin du fichier).
 
 ## Pourquoi
 
-- À compléter.
+- Elle a dit : « préparer le serveur pour émettre des pubs ; après, où les mettre, ce sera au gamedev de le faire (mais oui, prévoir aussi les pubs maison) ».
