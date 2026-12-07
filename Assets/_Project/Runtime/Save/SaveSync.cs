@@ -33,10 +33,7 @@ namespace Project.Save
                 await SyncAtStartup();
                 return;
             }
-            if (local == null || local.version != server.version || local.hash != server.hash)
-            {
-                LocalSave.Write(Stored(server.version, server.hash, server.data));
-            }
+            LocalSave.Write(Stored(server.version, server.hash, server.data));
         }
 
         public static async Awaitable Push(SaveData data)

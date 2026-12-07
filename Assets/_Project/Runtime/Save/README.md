@@ -9,9 +9,9 @@ Sauvegarde de jeu : un fichier local (`save.json`, dans `Application.persistentD
 
 ## Qui fait quoi
 
-- `SyncAtStartup()` : lit `GET /save`. Si le fichier local est absent, ou si sa version ou son hash diffèrent de ceux du serveur, il est remplacé par la sauvegarde du serveur. Si le local est `pending` (écriture hors ligne) et que sa version de base est celle du serveur, il pousse d'abord ce local.
+- `SyncAtStartup()` : lit `GET /save`, puis remplace toujours le fichier local par la sauvegarde du serveur (le serveur fait foi : un `save.json` modifié ou abîmé est corrigé). Seule exception : un local `pending` (écriture hors ligne) dont la version de base est celle du serveur est d'abord poussé.
 - `Push(data)` : écrit le local en `pending`, puis `POST /save` avec la version locale. Si le serveur répond en conflit (409), `SyncAtStartup()` : le serveur gagne. Hors ligne, le local reste `pending` jusqu'au prochain démarrage.
-- Le hash n'est jamais recalculé côté Unity : celui que renvoie le serveur est gardé tel quel et comparé à celui du fichier.
+- Le hash n'est jamais recalculé côté Unity : celui que renvoie le serveur est gardé tel quel.
 - Le jeton de connexion n'est pas dans la sauvegarde (il reste dans `Network/Session.cs`).
 
 ## Comment
