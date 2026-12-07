@@ -25,9 +25,9 @@ namespace Project.Save
             {
                 Apply(await Api.Get<SaveState>("/save"));
             }
-            catch (ApiException error) when (error.Status == 0)
+            catch (ApiException error)
             {
-                Debug.LogWarning("Serveur injoignable : la sauvegarde en cache reste affichée.");
+                Debug.LogWarning($"Sauvegarde du serveur indisponible ({error.Message}) : le cache reste affiché.");
             }
         }
 

@@ -40,12 +40,12 @@ namespace Project.Manager
                 await Accounts.EnsurePlayer();
                 if (Session.HasToken) await CheckSession();
                 Connected = true;
-                await SaveSync.SyncAtStartup();
             }
             catch (ApiException error)
             {
                 Debug.LogWarning($"Serveur injoignable : {error.Message}");
             }
+            await SaveSync.SyncAtStartup();
         }
 
         public async Awaitable SyncClock()
