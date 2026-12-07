@@ -1,87 +1,41 @@
-// Synchronisation de la sauvegarde avec le serveur, qui fait foi : au démarrage et à chaque écriture.
+// Sauvegarde côté jeu : un cache local pour charger vite, remplacé par celle du serveur, qui fait foi.
+// Le jeu ne l'écrit jamais lui-même : le serveur la modifie lors des actions de jeu et la renvoie.
 using System;
 using Project.Network;
 using UnityEngine;
 
 namespace Project.Save
 {
-    public enum SendResult
-    {
-        Saved,
-        Conflict,
-        Offline,
-    }
-
     public static class SaveSync
     {
+        public static SaveState Current { get; private set; }
+
+        public static event Action<SaveState> Changed;
+
         public static async Awaitable SyncAtStartup()
         {
-            SaveReply server;
-            try
-            {
-                server = await Api.Get<SaveReply>("/save");
-            }
-            catch (ApiException error) when (error.Status == 0)
-            {
-                return;
-            }
-            var local = LocalSave.Read();
-            if (local != null && local.pending && local.version == server.version)
-            {
-                var result = await Send(local.data, local.version);
-                if (result == SendResult.Saved || result == SendResult.Offline) return;
-                await SyncAtStartup();
-                return;
-            }
-            LocalSave.Write(Stored(server.version, server.hash, server.data));
+            Current = LocalSave.Read();
+            if (Current != null) Changed?.Invoke(Current);
+            await Refresh();
         }
 
-        public static async Awaitable Push(SaveData data)
-        {
-            if (LocalSave.Read() == null) await SyncAtStartup();
-            var local = LocalSave.Read();
-            if (local == null) return;
-            LocalSave.Write(new SaveFile
-            {
-                version = local.version,
-                hash = local.hash,
-                pending = true,
-                data = data,
-            });
-            if (await Send(data, local.version) == SendResult.Conflict) await SyncAtStartup();
-        }
-
-        static async Awaitable<SendResult> Send(SaveData data, int baseVersion)
+        public static async Awaitable Refresh()
         {
             try
             {
-                var reply = await Api.Post<SaveReply>(
-                    "/save",
-                    new SaveRequest
-                    {
-                        base_version = baseVersion,
-                        data = data,
-                    });
-                LocalSave.Write(Stored(reply.version, reply.hash, reply.data));
-                return SendResult.Saved;
-            }
-            catch (ApiException error) when (error.Status == 409)
-            {
-                return SendResult.Conflict;
+                Apply(await Api.Get<SaveState>("/save"));
             }
             catch (ApiException error) when (error.Status == 0)
             {
-                Debug.LogWarning("Serveur injoignable : la sauvegarde reste en local, en attente.");
-                return SendResult.Offline;
+                Debug.LogWarning("Serveur injoignable : la sauvegarde en cache reste affichée.");
             }
         }
 
-        static SaveFile Stored(int version, string hash, SaveData data) => new SaveFile
+        public static void Apply(SaveState state)
         {
-            version = version,
-            hash = hash,
-            pending = false,
-            data = data,
-        };
+            LocalSave.Write(state);
+            Current = state;
+            Changed?.Invoke(state);
+        }
     }
 }

@@ -2,15 +2,15 @@
 
 Sauvegarde de jeu : un fichier local (`save.json`, dans `Application.persistentDataPath`) et le serveur, qui fait foi.
 
-- `SaveData.cs` : le document de jeu (`coins`, `gems`, `level`, `cars`, `items`, `flags`), les classes `SaveCar`, `SaveItem`, `SaveFlag` (une liste de `key`/`value`, JsonUtility ne gère pas les dictionnaires) et `SaveFile` (`version`, `hash`, `pending`, `data`) du fichier local.
-- `SaveMessages.cs` : `SaveReply` (réponse de `GET /save` et de `POST /save`) et `SaveRequest` (`base_version`, `data`).
+- `SaveData.cs` : le document de jeu (`coins`, `gems`, `level`, `cars`, `items`, `flags`), les classes `SaveCar`, `SaveItem`, `SaveFlag` (une liste de `key`/`value`, JsonUtility ne gère pas les dictionnaires) et `SaveState` (`version`, `hash`, `data`) : la réponse de `GET /save`, gardée telle quelle dans le fichier local.
 - `LocalSave.cs` : lecture de `save.json` (absent ou illisible : `null`) et écriture atomique (fichier `.tmp` puis remplacement).
 - `SaveSync.cs` : `SyncAtStartup()` au démarrage et `Push(data)` à chaque écriture.
 
 ## Qui fait quoi
 
-- `SyncAtStartup()` : lit `GET /save`, puis remplace toujours le fichier local par la sauvegarde du serveur (le serveur fait foi : un `save.json` modifié ou abîmé est corrigé). Seule exception : un local `pending` (écriture hors ligne) dont la version de base est celle du serveur est d'abord poussé.
-- `Push(data)` : écrit le local en `pending`, puis `POST /save` avec la version locale. Si le serveur répond en conflit (409), `SyncAtStartup()` : le serveur gagne. Hors ligne, le local reste `pending` jusqu'au prochain démarrage.
+- `SyncAtStartup()` : expose tout de suite le cache local (`Current`, événement `Changed`) pour charger vite, puis `Refresh()`.
+- `Refresh()` : lit `GET /save` et remplace le cache (le serveur fait foi : un `save.json` modifié ou abîmé est corrigé). Hors ligne, le cache reste affiché.
+- `Apply(state)` : pour les actions de jeu à venir, qui renverront la sauvegarde modifiée par le serveur. Le jeu n'écrit jamais la sauvegarde lui-même : tirages, récompenses et calculs se font sur le serveur.
 - Le hash n'est jamais recalculé côté Unity : celui que renvoie le serveur est gardé tel quel.
 - Le jeton de connexion n'est pas dans la sauvegarde (il reste dans `Network/Session.cs`).
 

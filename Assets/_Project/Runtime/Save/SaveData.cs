@@ -36,11 +36,10 @@ namespace Project.Save
     }
 
     [Serializable]
-    public class SaveFile
+    public class SaveState
     {
         public int version;
         public string hash;
-        public bool pending;
         public SaveData data;
     }
 }

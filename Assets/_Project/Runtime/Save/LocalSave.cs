@@ -9,12 +9,12 @@ namespace Project.Save
     {
         static string FilePath => Path.Combine(Application.persistentDataPath, "save.json");
 
-        public static SaveFile Read()
+        public static SaveState Read()
         {
             if (!File.Exists(FilePath)) return null;
             try
             {
-                return JsonUtility.FromJson<SaveFile>(File.ReadAllText(FilePath));
+                return JsonUtility.FromJson<SaveState>(File.ReadAllText(FilePath));
             }
             catch (ArgumentException)
             {
@@ -22,7 +22,7 @@ namespace Project.Save
             }
         }
 
-        public static void Write(SaveFile file)
+        public static void Write(SaveState file)
         {
             var temporary = FilePath + ".tmp";
             File.WriteAllText(temporary, JsonUtility.ToJson(file));
