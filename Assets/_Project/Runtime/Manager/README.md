@@ -4,4 +4,4 @@
 - `SceneNames.cs` : chemins des scènes.
 - `GameManager.cs` : gère les niveaux, lance les différentes logiques en fonction du contexte.
 - `Boot.cs` : objet indestructible de la scène `Root`, porte les gestionnaires et charge le lobby au démarrage.
-- `NetworkManager.cs` : lien avec le serveur du jeu. Ajouté à l'objet `Boot` au démarrage ; cale l'horloge sur le serveur (`ServerNow`), crée l'invité au premier lancement, en recrée un si le serveur l'a purgé. Adresse du serveur dans le champ `serverUrl`.
+- `NetworkManager.cs` : lien avec le serveur du jeu. Ajouté à l'objet `Boot` au démarrage ; cale l'horloge sur le serveur (`ServerNow`), crée l'invité au premier lancement, en recrée un si le serveur l'a purgé, puis charge la sauvegarde (`SaveSync.SyncAtStartup`). Adresse du serveur dans le champ `serverUrl`.

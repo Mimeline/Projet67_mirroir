@@ -2,6 +2,7 @@
 // et cale l'horloge du jeu sur celle du serveur, qui fait foi pour le temps réel.
 using System;
 using Project.Network;
+using Project.Save;
 using UnityEngine;
 
 namespace Project.Manager
@@ -39,6 +40,7 @@ namespace Project.Manager
                 await Accounts.EnsurePlayer();
                 if (Session.HasToken) await CheckSession();
                 Connected = true;
+                await SaveSync.SyncAtStartup();
             }
             catch (ApiException error)
             {
