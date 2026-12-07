@@ -4,3 +4,4 @@
 - `Performance/` : réglages de performance au démarrage.
 - `Network/` : appels au serveur du jeu (HTTP, JSON), session du joueur.
 - `Save/` : sauvegarde de jeu, fichier local et synchronisation avec le serveur.
+- `Ads/` : pubs (interstitielles, récompensées, annonces maison), fournisseur remplaçable.
