@@ -43,6 +43,14 @@ namespace Project.Network
     }
 
     [Serializable]
+    public class Providers
+    {
+        public bool password;
+        public bool google;
+        public bool apple;
+    }
+
+    [Serializable]
     public class Profile
     {
         public int id;

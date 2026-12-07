@@ -1,4 +1,5 @@
-// Le joueur côté serveur : invité au premier lancement, création de compte, connexion, profil et possessions.
+// Le joueur côté serveur : invité au premier lancement, création de compte, connexion, profil.
+// Providers dit quels modes de connexion sont disponibles (Google et Apple prévus, grisés tant qu'ils sont faux).
 using UnityEngine;
 
 namespace Project.Network
@@ -32,6 +33,6 @@ namespace Project.Network
 
         public static Awaitable<Profile> Me() => Api.Get<Profile>("/me");
 
-        public static Awaitable<Garage> Garage() => Api.Get<Garage>("/garage");
+        public static Awaitable<Providers> Providers() => Api.Get<Providers>("/account/providers");
     }
 }
