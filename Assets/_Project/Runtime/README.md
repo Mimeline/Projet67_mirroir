@@ -2,3 +2,4 @@
 
 - `Manager/` : gestionnaires des scènes et du jeu, démarrage.
 - `Performance/` : réglages de performance au démarrage.
+- `Network/` : appels au serveur du jeu (HTTP, JSON), session du joueur.

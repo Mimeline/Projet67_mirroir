@@ -7,7 +7,11 @@ namespace Project.Manager
     [RequireComponent(typeof(SceneManager))]
     public class Boot : MonoBehaviour
     {
-        void Awake() => DontDestroyOnLoad(gameObject);
+        void Awake()
+        {
+            DontDestroyOnLoad(gameObject);
+            if (!TryGetComponent<NetworkManager>(out _)) gameObject.AddComponent<NetworkManager>();
+        }
 
         async void Start()
         {
