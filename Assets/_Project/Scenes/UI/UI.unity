@@ -465,15 +465,15 @@ MonoBehaviour:
   - place: room:2
     situation: 
     variants:
-    - context: repair_box
+    - context: scrap_box
       situation: tuto_open_box
+      handTarget: Rooms/Room Box/Cta 4
+    - context: repair_box
+      situation: tuto_second_box
       handTarget: Rooms/Room Box/Cta 4
     - context: repair_garage
       situation: tuto_go_garage
       handTarget: Frame/Column/BottomBar/Tabs/Garage
-    - context: scrap_box
-      situation: tuto_box_scrap
-      handTarget: Rooms/Room Box/Cta 5
     - context: gift
       situation: tuto_random_boxes
       handTarget: Rooms/Room Box/Cta 5
@@ -557,9 +557,6 @@ MonoBehaviour:
   - place: box-choix
     situation: 
     variants:
-    - context: scrap_box
-      situation: tuto_pick_box
-      handTarget: Screens/box-choix/Column/Body/Scroll/Content/Rarities/ShopPack
     - context: gift
       situation: tuto_pick_gift
       handTarget: Screens/box-choix/Column/Body/Scroll/Content/OfferRow
@@ -576,10 +573,10 @@ MonoBehaviour:
   - place: box
     situation: 
     variants:
-    - context: repair_box
+    - context: scrap_box
       situation: tuto_cartons
       handTarget: Screens/box/Column/Body/Cartons
-    - context: scrap_box
+    - context: repair_box
       situation: tuto_cartons_next
       handTarget: Screens/box/Column/Body/Cartons
     - context: gift

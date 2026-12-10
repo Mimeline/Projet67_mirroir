@@ -1,5 +1,5 @@
 // Étapes du tuto : lues dans la sauvegarde du joueur, que le serveur fait avancer.
-// Dans l'éditeur, pas de sauvegarde : l'étape vit en mémoire et repart de RepairBox à chaque Play.
+// Dans l'éditeur, pas de sauvegarde : l'étape vit en mémoire et repart de ScrapBox à chaque Play.
 using System;
 using Project.Network;
 using Project.Save;
@@ -20,9 +20,9 @@ namespace Project.Tuto
 
         const string Flag = "tuto_step";
 
-        static readonly string[] Order = { RepairBox, RepairGarage, RepairSpeedup, Sale, ScrapBox, Gift, Done };
+        static readonly string[] Order = { ScrapBox, RepairBox, RepairGarage, RepairSpeedup, Sale, Gift, Done };
 
-        static string local = RepairBox;
+        static string local = ScrapBox;
 
         public static event Action Changed;
 
@@ -53,14 +53,14 @@ namespace Project.Tuto
                         }
                     }
                 }
-                return RepairBox;
+                return ScrapBox;
             }
         }
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         static void Reset()
         {
-            local = RepairBox;
+            local = ScrapBox;
             SaveSync.Changed -= OnSave;
             SaveSync.Changed += OnSave;
             Changed -= Publish;

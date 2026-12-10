@@ -9,11 +9,11 @@ namespace Project.Tuto
     {
         static readonly string[][] Table =
         {
+            new[] { TutoSteps.ScrapBox, "fin", "" },
             new[] { TutoSteps.RepairBox, "fin", "" },
             new[] { TutoSteps.RepairGarage, "", "reparateur" },
             new[] { TutoSteps.RepairSpeedup, "reparateur", "" },
             new[] { TutoSteps.Sale, "", "room:2" },
-            new[] { TutoSteps.ScrapBox, "fin", "" },
             new[] { TutoSteps.Gift, "fin", "" },
         };
 

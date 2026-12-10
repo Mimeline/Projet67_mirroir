@@ -258,6 +258,16 @@
                 "",
                 "[Contexte : fin d'ouverture du cadeau, dernière intervention de Frank. Il termine le tuto.]"
             ]
+        },
+        {
+            "cells": [
+                "tuto_second_box",
+                "a",
+                "Frank",
+                "",
+                "",
+                "[Contexte : pièce Box, après l'épave mise à la casse. Frank offre une deuxième box gratuite, la bonne voiture, à ouvrir avec le même bouton.]"
+            ]
         }
     ]
 }
