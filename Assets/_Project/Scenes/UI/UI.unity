@@ -470,7 +470,7 @@ MonoBehaviour:
       handTarget: Rooms/Room Box/Cta 4
     - context: repair_box
       situation: tuto_second_box
-      handTarget: Rooms/Room Box/Cta 4
+      handTarget: Rooms/Room Box/Cta 5
     - context: repair_garage
       situation: tuto_go_garage
       handTarget: Frame/Column/BottomBar/Tabs/Garage
@@ -557,6 +557,9 @@ MonoBehaviour:
   - place: box-choix
     situation: 
     variants:
+    - context: repair_box
+      situation: tuto_pick_box
+      handTarget: Screens/box-choix/Column/Body/Scroll/Content/Rarities/ShopPack
     - context: gift
       situation: tuto_pick_gift
       handTarget: Screens/box-choix/Column/Body/Scroll/Content/OfferRow
