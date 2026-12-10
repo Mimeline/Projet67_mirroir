@@ -5,7 +5,6 @@ Les données du Google Sheet, reçues du serveur : c'est lui qui lit le Sheet (`
 - `SheetData.cs` : format JSON d'un onglet (nom, colonnes, lignes de cellules).
 - `SheetTable.cs` : un onglet chargé, cellules lues par numéro de ligne et nom de colonne.
 - `SheetStore.cs` : `Load(onglets)` (coroutine) demande les onglets au serveur et les garde en mémoire, vidée à chaque lancement : les textes sont donc revérifiés à chaque Play.
-- `Dialogs.cs` : onglet `Dialogs`, une ligne par réplique, repérée par `situation` + `variant` ; `Find(situation, variante)` et `Variants(situation)`.
-- `Portraits.cs` : onglets `Poses` et `Expressions`, qui donnent le sprite d'un personnage (chemin sous `Resources/Characters/`).
+- `Dialogs.cs` : onglet `Dialogs`, une ligne par réplique (texte et personnage), repérée par `situation` + `variant` ; `Find(situation, variante)` et `Variants(situation)`.
 
 Pourquoi : un seul Sheet sert plusieurs situations du jeu ; chaque nouvel onglet se lit avec `SheetStore` et un accès typé comme `Dialogs`.

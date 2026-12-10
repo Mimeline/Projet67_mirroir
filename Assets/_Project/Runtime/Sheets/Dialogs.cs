@@ -8,8 +8,6 @@ namespace Project.Sheets
         public string situation;
         public string variant;
         public string speaker;
-        public string pose;
-        public string expression;
         public string text;
     }
 
@@ -58,8 +56,6 @@ namespace Project.Sheets
                 situation = table.Cell(row, "situation"),
                 variant = table.Cell(row, "variant"),
                 speaker = table.Cell(row, "speaker"),
-                pose = table.Cell(row, "pose"),
-                expression = table.Cell(row, "expression"),
                 text = table.Cell(row, "text")
             };
         }

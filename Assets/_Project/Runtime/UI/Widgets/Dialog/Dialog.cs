@@ -48,7 +48,7 @@ namespace Project.UI
 
         IEnumerator Speak(string situation, string variant)
         {
-            yield return SheetStore.Load(Dialogs.Tab, Portraits.PoseTab, Portraits.ExpressionTab);
+            yield return SheetStore.Load(Dialogs.Tab);
             if (!Dialogs.Find(situation, variant, out var line))
             {
                 Debug.LogWarning("Dialogs : situation " + situation + " introuvable");
