@@ -9,6 +9,7 @@ Le dialogue : la bulle et la main forment un élément unique de la scène (calq
 - `Director/` : le régisseur du dialogue.
   - `DialogDirector.cs` : sur le calque `Dialogs` ; selon la pièce ou l'écran ouvert et le contexte du dialogue, joue la bonne réplique à la bonne place. Sans règle pour le lieu, la bulle se cache.
   - `DialogContext.cs` : le contexte du dialogue, un texte posé de l'extérieur (`Set`, `Current`, `Changed`) qui choisit la variante d'une règle ; le dialogue ne sait pas qui le pose.
+  - `DialogRules.cs` : les règles posées de l'extérieur (`Set`, `Remote`, `Changed`), par exemple celles d'un event du serveur ; elles passent avant celles de la scène.
   - `ContextGate.cs` : grise un bouton (`target`) et cache un objet (`hidden`) quand le contexte du dialogue est l'un des contextes de `disabledIn`, les rétablit sinon ; sans savoir qui pose le contexte.
   - `DialogRule.cs` : une règle par lieu (`room:2` pour une pièce, le nom de l'écran sinon) : réplique fixe ou une par contexte (`variants`), personnage de chaque emplacement (`left`, `center`, `right`, vide : emplacement libre), `alternate` (un seul avatar visible à la fois, celui qui parle), chemin de l'élément que la main désigne (depuis le canvas `UI`, vide : pas de main), type de bulle (`bubble`), bulle en haut ou en bas et ses décalages (`offset`, `offsetX`). Chaque variante peut avoir sa propre cible de la main ; plusieurs cibles s'écrivent séparées par `;` et la main les vise l'une après l'autre.
 

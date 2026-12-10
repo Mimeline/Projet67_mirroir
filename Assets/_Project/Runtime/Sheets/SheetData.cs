@@ -12,6 +12,12 @@ namespace Project.Sheets
     }
 
     [Serializable]
+    public class SheetsReply
+    {
+        public SheetData[] sheets;
+    }
+
+    [Serializable]
     public class SheetRow
     {
         public string[] cells;

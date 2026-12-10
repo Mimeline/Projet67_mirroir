@@ -1,9 +1,9 @@
-// Charge les onglets JSON de StreamingAssets/Sheets et les garde en mémoire, vidée à chaque lancement.
-// Load est une coroutine : elle marche aussi sur mobile et en WebGL.
+// Reçoit les onglets du Google Sheet du serveur (GET /sheets, qui lit le Sheet) et les garde en mémoire, vidée à chaque lancement.
+// Load est une coroutine : un onglet absent se redemande au serveur au prochain besoin.
 using System.Collections;
 using System.Collections.Generic;
+using Project.Network;
 using UnityEngine;
-using UnityEngine.Networking;
 
 namespace Project.Sheets
 {
@@ -22,36 +22,56 @@ namespace Project.Sheets
             return tables.TryGetValue(name, out var table) ? table : null;
         }
 
-        public static void Add(string name, string json)
+        public static IEnumerator Load(params string[] names)
         {
-            tables[name] = new SheetTable(JsonUtility.FromJson<SheetData>(json));
+            if (Has(names))
+            {
+                yield break;
+            }
+            SheetsReply reply = null;
+            var finished = false;
+            Receive(received =>
+            {
+                reply = received;
+                finished = true;
+            });
+            while (!finished)
+            {
+                yield return null;
+            }
+            if (reply == null)
+            {
+                yield break;
+            }
+            foreach (var data in reply.sheets)
+            {
+                tables[data.name] = new SheetTable(data);
+            }
         }
 
-        public static IEnumerator Load(params string[] names)
+        static async void Receive(System.Action<SheetsReply> done)
+        {
+            try
+            {
+                done(await Api.Get<SheetsReply>("/sheets"));
+            }
+            catch (ApiException error)
+            {
+                Debug.LogWarning("Sheets : indisponibles (" + error.Code + ")");
+                done(null);
+            }
+        }
+
+        static bool Has(string[] names)
         {
             foreach (var name in names)
             {
                 if (!tables.ContainsKey(name))
                 {
-                    yield return Read(name);
+                    return false;
                 }
             }
-        }
-
-        static IEnumerator Read(string name)
-        {
-            var path = Application.streamingAssetsPath + "/Sheets/" + name + ".json";
-            var url = path.Contains("://") ? path : "file://" + path;
-            using (var request = UnityWebRequest.Get(url))
-            {
-                yield return request.SendWebRequest();
-                if (request.result != UnityWebRequest.Result.Success)
-                {
-                    Debug.LogWarning("Sheets : onglet " + name + " introuvable (" + request.error + ")");
-                    yield break;
-                }
-                Add(name, request.downloadHandler.text);
-            }
+            return true;
         }
     }
 }

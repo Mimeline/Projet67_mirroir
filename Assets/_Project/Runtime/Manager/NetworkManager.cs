@@ -41,6 +41,7 @@ namespace Project.Manager
                 if (Session.HasToken) await CheckSession();
                 Connected = true;
                 await Ads.Ads.LoadConfig();
+                await Events.EventSteps.Load();
             }
             catch (ApiException error)
             {

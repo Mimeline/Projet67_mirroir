@@ -19,6 +19,7 @@ namespace Project.UI
             RoomPager.Changed += OnRoom;
             ScreenRouter.Changed += OnScreen;
             DialogContext.Changed += Refresh;
+            DialogRules.Changed += Refresh;
         }
 
         void OnDisable()
@@ -26,6 +27,7 @@ namespace Project.UI
             RoomPager.Changed -= OnRoom;
             ScreenRouter.Changed -= OnScreen;
             DialogContext.Changed -= Refresh;
+            DialogRules.Changed -= Refresh;
         }
 
         void OnRoom(int index)
@@ -43,7 +45,7 @@ namespace Project.UI
         void Refresh()
         {
             var place = string.IsNullOrEmpty(screen) ? "room:" + room : screen;
-            var rule = DialogRule.Find(rules, place);
+            var rule = DialogRule.Find(DialogRules.Remote, place) ?? DialogRule.Find(rules, place);
             var situation = rule == null ? "" : rule.SituationFor(DialogContext.Current);
             if (string.IsNullOrEmpty(situation))
             {

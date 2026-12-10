@@ -5,8 +5,8 @@
 - `Network/` : appels au serveur du jeu (HTTP, JSON), session du joueur.
 - `Save/` : sauvegarde de jeu, fichier local et synchronisation avec le serveur.
 - `Ads/` : pubs (interstitielles, récompensées, annonces maison), fournisseur remplaçable.
-- `Sheets/` : données du Google Sheet (dialogues, poses, expressions), lues dans leurs JSON de `StreamingAssets/Sheets/`.
+- `Sheets/` : données du Google Sheet (dialogues, poses, expressions), reçues du serveur (`GET /sheets`), qui lit le Sheet.
 - `UI/` : maquette « dépôt en coupe » (pièces, navigation, bulle de dialogue).
-- `Tuto/` : tuto du début (étape lue dans la sauvegarde).
+- `Events/` : les events du serveur (le tuto du début) : étapes, passages et scripts de dialogue.
 - `Boxes/` : la réserve de box (le cadeau du tuto) et leur ouverture une à une.
 - `Messages/` : la messagerie (boîte du joueur, liste, détail, pastille), accessible par le menu du profil.

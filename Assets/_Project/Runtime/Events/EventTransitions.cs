@@ -1,22 +1,12 @@
-// Les passages d'une étape à la suivante : quitter ou rejoindre un lieu (un écran ou une pièce) fait avancer le tuto.
+// Les passages d'une étape à la suivante, donnés par le serveur : quitter ou rejoindre un lieu (un écran ou une pièce) fait avancer l'event actif.
 // Il suit ScreenRouter et RoomPager ; l'étape reste donc la même tant que le joueur n'a pas changé de lieu comme prévu.
 using Project.UI;
 using UnityEngine;
 
-namespace Project.Tuto
+namespace Project.Events
 {
-    public static class TutoTransitions
+    public static class EventTransitions
     {
-        static readonly string[][] Table =
-        {
-            new[] { TutoSteps.ScrapBox, "fin", "" },
-            new[] { TutoSteps.RepairBox, "fin", "" },
-            new[] { TutoSteps.RepairGarage, "", "reparateur" },
-            new[] { TutoSteps.RepairSpeedup, "reparateur", "" },
-            new[] { TutoSteps.Sale, "", "room:2" },
-            new[] { TutoSteps.Gift, "fin", "room:2" },
-        };
-
         static string screen = "";
         static int room = -1;
         static string place = "";
@@ -49,16 +39,16 @@ namespace Project.Tuto
         {
             var before = place;
             place = screen != "" ? screen : room < 0 ? "" : "room:" + room;
-            var step = TutoSteps.Current;
-            if (before == "" || before == place)
+            var active = EventSteps.Active;
+            if (active == null || before == "" || before == place)
             {
                 return;
             }
-            foreach (var row in Table)
+            foreach (var row in active.transitions)
             {
-                if (row[0] == step && (row[1] == "" || row[1] == before) && (row[2] == "" || row[2] == place))
+                if (row.step == active.step && (row.from == "" || row.from == before) && (row.to == "" || row.to == place))
                 {
-                    await TutoSteps.Advance(step);
+                    await EventSteps.Advance(row.step);
                     return;
                 }
             }

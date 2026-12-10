@@ -1,9 +1,0 @@
-{
-    "name": "Poses",
-    "columns": [
-        "id",
-        "sprite",
-        "speaker"
-    ],
-    "rows": []
-}

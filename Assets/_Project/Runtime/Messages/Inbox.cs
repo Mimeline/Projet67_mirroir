@@ -2,7 +2,7 @@
 using System;
 using Project.Network;
 using Project.Save;
-using Project.Tuto;
+using Project.Events;
 using UnityEngine;
 
 namespace Project.Mailbox
@@ -35,8 +35,8 @@ namespace Project.Mailbox
             Selected = null;
             SaveSync.Changed -= OnChange;
             SaveSync.Changed += OnChange;
-            TutoSteps.Changed -= Refresh;
-            TutoSteps.Changed += Refresh;
+            EventSteps.Changed -= Refresh;
+            EventSteps.Changed += Refresh;
             Refresh();
         }
 
