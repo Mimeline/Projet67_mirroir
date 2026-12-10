@@ -1,13 +1,14 @@
-// Cache un objet quand le contexte du dialogue est l'un des contextes listés, et le montre sinon.
+// Désactive un contrôle (grisé) quand le contexte du dialogue est l'un des contextes listés, et le réactive sinon.
 // Il suit DialogContext, sans savoir qui le pose.
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace Project.UI
 {
     public class ContextGate : MonoBehaviour
     {
-        [SerializeField] GameObject target;
-        [SerializeField] string[] hiddenIn;
+        [SerializeField] Selectable target;
+        [SerializeField] string[] disabledIn;
 
         void OnEnable()
         {
@@ -22,7 +23,7 @@ namespace Project.UI
 
         void Apply()
         {
-            target.SetActive(System.Array.IndexOf(hiddenIn, DialogContext.Current) < 0);
+            target.interactable = System.Array.IndexOf(disabledIn, DialogContext.Current) < 0;
         }
     }
 }

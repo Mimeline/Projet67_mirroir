@@ -3084,11 +3084,17 @@ MonoBehaviour:
   m_FillClockwise: 1
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
---- !u!1 &1999000000000000002 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 5296661142824721862, guid: 9aced626bb4246b8c889953d0de9696e, type: 3}
+--- !u!114 &1999000000000000002 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8393966312962409789, guid: 9aced626bb4246b8c889953d0de9696e, type: 3}
   m_PrefabInstance: {fileID: 8084730575909435441}
   m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!114 &1999000000000000001
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3102,4 +3108,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   target: {fileID: 1999000000000000002}
-  hiddenIn: []
+  disabledIn: []
