@@ -527,8 +527,8 @@ MonoBehaviour:
     right: 
     alternate: 0
     bubble: 1
-    bottom: 0
-    offset: 100
+    bottom: 1
+    offset: 80
     offsetX: 0
   - place: profil
     situation: level_unlock
