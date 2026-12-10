@@ -1,5 +1,5 @@
 // Dialogue : Use choisit le type de bulle, Say joue une réplique du Google Sheet, Show affiche un texte libre, Hide la cache.
-// Si le Sheet est absent, la bulle garde son texte.
+// Si la réplique est introuvable, la bulle se cache.
 using System.Collections;
 using Project.Sheets;
 using UnityEngine;
@@ -52,7 +52,7 @@ namespace Project.UI
             if (!Dialogs.Find(situation, variant, out var line))
             {
                 Debug.LogWarning("Dialogs : situation " + situation + " introuvable");
-                Show();
+                Hide();
                 yield break;
             }
             stage.Apply(line);
