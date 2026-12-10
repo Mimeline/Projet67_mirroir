@@ -32,7 +32,7 @@ namespace Project.UI
         void Apply()
         {
             group.alpha = progress;
-            group.blocksRaycasts = progress > 0.5f;
+            group.blocksRaycasts = false;
             transform.localScale = Vector3.one * Mathf.Lerp(hiddenScale, 1f, progress);
         }
     }

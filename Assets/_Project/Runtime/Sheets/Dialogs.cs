@@ -5,7 +5,6 @@ namespace Project.Sheets
 {
     public struct DialogLine
     {
-        public string id;
         public string situation;
         public string variant;
         public string speaker;
@@ -56,7 +55,6 @@ namespace Project.Sheets
         {
             return new DialogLine
             {
-                id = table.Cell(row, "id"),
                 situation = table.Cell(row, "situation"),
                 variant = table.Cell(row, "variant"),
                 speaker = table.Cell(row, "speaker"),

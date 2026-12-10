@@ -1,7 +1,6 @@
 {
     "name": "Dialogs",
     "columns": [
-        "id",
         "situation",
         "variant",
         "speaker",
@@ -9,5 +8,96 @@
         "expression",
         "text"
     ],
-    "rows": []
+    "rows": [
+        {
+            "cells": [
+                "tuto_wreck",
+                "a",
+                "Frank",
+                "",
+                "",
+                "[Contexte : première box du tuto, une épave. Frank dit au joueur qu'elle est pourrie et de l'envoyer à la casse.]"
+            ]
+        },
+        {
+            "cells": [
+                "tuto_damaged",
+                "a",
+                "Frank",
+                "",
+                "",
+                "[Contexte : deuxième box du tuto, une voiture cassée. Frank dit qu'elle a besoin d'être un peu réparée pour être rentable et de la confier au garagiste.]"
+            ]
+        },
+        {
+            "cells": [
+                "tuto_no_repair",
+                "a",
+                "Frank",
+                "",
+                "",
+                "[Contexte : à l'arrivée de la voiture cassée, Frank ajoute à l'oral que des fois on n'a même pas besoin de réparation.]"
+            ]
+        },
+        {
+            "cells": [
+                "tuto_random_boxes",
+                "a",
+                "Frank",
+                "",
+                "",
+                "[Contexte : fin du tuto. Frank donne trois box random au joueur, qui se débrouille. Dernière intervention de Frank en tant que tuto.]"
+            ]
+        },
+        {
+            "cells": [
+                "level_unlock",
+                "a",
+                "Frank",
+                "",
+                "",
+                "[Contexte : le joueur débloque quelque chose en montant de niveau, Frank le lui annonce.]"
+            ]
+        },
+        {
+            "cells": [
+                "tip",
+                "a",
+                "Frank",
+                "",
+                "",
+                "[Contexte : le joueur a besoin d'un conseil, Frank donne un tip.]"
+            ]
+        },
+        {
+            "cells": [
+                "buyers",
+                "a",
+                "Frank",
+                "",
+                "",
+                "[Contexte : une voiture est en vente, Frank amène des acheteurs.]"
+            ]
+        },
+        {
+            "cells": [
+                "first_scam",
+                "a",
+                "Frank",
+                "",
+                "",
+                "[Contexte : première arnaque du joueur, Frank l'avertit.]"
+            ]
+        },
+        {
+            "cells": [
+                "scam_lost",
+                "a",
+                "Frank",
+                "",
+                "",
+                "[Contexte : le joueur a perdu une vente à cause d'une arnaque, Frank le lui dit (il peut se moquer, à voir).]"
+            ]
+        }
+    ]
 }

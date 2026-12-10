@@ -1,5 +1,6 @@
-// Ouvre et ferme les écrans de détail du lobby par leur nom.
+// Ouvre et ferme les écrans de détail de l'interface par leur nom.
 // Retrouve les écrans (ScreenPage) dans la scène ; le cadre et le menu sont posés par la scène.
+using System;
 using UnityEngine;
 
 namespace Project.UI
@@ -7,6 +8,7 @@ namespace Project.UI
     public class ScreenRouter : MonoBehaviour
     {
         public static ScreenRouter Instance { get; private set; }
+        public static event Action<string> Changed;
 
         [SerializeField] GameObject frame;
         [SerializeField] GameObject menu;
@@ -53,6 +55,7 @@ namespace Project.UI
         {
             foreach (var page in FindObjectsByType<ScreenPage>(FindObjectsInactive.Include, FindObjectsSortMode.None))
                 page.gameObject.SetActive(page.PageName == screenName);
+            Changed?.Invoke(screenName);
         }
     }
 }
