@@ -1,0 +1,13 @@
+{
+    "name": "Dialogs",
+    "columns": [
+        "id",
+        "situation",
+        "variant",
+        "speaker",
+        "pose",
+        "expression",
+        "text"
+    ],
+    "rows": []
+}

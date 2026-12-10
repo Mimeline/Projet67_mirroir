@@ -1,0 +1,9 @@
+{
+    "name": "Expressions",
+    "columns": [
+        "id",
+        "sprite",
+        "speaker"
+    ],
+    "rows": []
+}
