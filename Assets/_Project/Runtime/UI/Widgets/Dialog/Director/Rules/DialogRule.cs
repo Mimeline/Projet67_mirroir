@@ -80,6 +80,11 @@ namespace Project.UI
             return targets.ToArray();
         }
 
+        public bool WantsHand(string context)
+        {
+            return HandPath(context).Length > 0;
+        }
+
         string HandPath(string context)
         {
             foreach (var variant in variants)

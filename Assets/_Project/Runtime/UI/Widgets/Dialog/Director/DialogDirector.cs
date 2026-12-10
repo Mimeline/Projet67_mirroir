@@ -13,6 +13,8 @@ namespace Project.UI
 
         int room = -1;
         string screen;
+        DialogRule current;
+        float nextRetry;
 
         void OnEnable()
         {
@@ -42,11 +44,22 @@ namespace Project.UI
             Refresh();
         }
 
+        void Update()
+        {
+            if (current == null || hand.Holding || Time.unscaledTime < nextRetry || !current.WantsHand(DialogContext.Current))
+            {
+                return;
+            }
+            nextRetry = Time.unscaledTime + 0.3f;
+            hand.PointAt(current.Targets(transform.parent, DialogContext.Current));
+        }
+
         void Refresh()
         {
             var place = string.IsNullOrEmpty(screen) ? "room:" + room : screen;
             var rule = DialogRule.Find(DialogRules.Remote, place) ?? DialogRule.Find(rules, place);
             var situation = rule == null ? "" : rule.SituationFor(DialogContext.Current);
+            current = string.IsNullOrEmpty(situation) ? null : rule;
             if (string.IsNullOrEmpty(situation))
             {
                 dialog.Hide();

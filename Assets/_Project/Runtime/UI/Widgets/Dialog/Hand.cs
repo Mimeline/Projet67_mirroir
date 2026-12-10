@@ -14,6 +14,11 @@ namespace Project.UI
 
         public static event System.Action Finished;
 
+        public bool Holding
+        {
+            get { return holding; }
+        }
+
         readonly Queue<RectTransform> pending = new Queue<RectTransform>();
         RectTransform target;
         bool holding;
