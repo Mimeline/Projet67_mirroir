@@ -12,6 +12,12 @@ namespace Project.Save
 
         public static event Action<SaveState> Changed;
 
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void Reset()
+        {
+            Current = null;
+        }
+
         public static async Awaitable SyncAtStartup()
         {
             Current = LocalSave.Read();

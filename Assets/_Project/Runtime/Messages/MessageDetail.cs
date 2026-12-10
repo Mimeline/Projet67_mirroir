@@ -1,5 +1,6 @@
 // Le détail d'un message : expéditeur, texte, récompense et bouton pour la récupérer.
 // Récupérer des box ouvre l'écran des cartons.
+using Project.Boxes;
 using Project.Network;
 using Project.UI;
 using UnityEngine;
@@ -42,7 +43,8 @@ namespace Project.Mailbox
         {
             var message = Inbox.Selected;
             await Inbox.Claim(message);
-            if (message.reward.boxes > 0)
+            Stock.Begin();
+            if (Stock.Opening)
             {
                 ScreenRouter.Instance.Open("box");
             }

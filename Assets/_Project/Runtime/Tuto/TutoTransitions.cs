@@ -14,7 +14,7 @@ namespace Project.Tuto
             new[] { TutoSteps.RepairGarage, "", "reparateur" },
             new[] { TutoSteps.RepairSpeedup, "reparateur", "" },
             new[] { TutoSteps.Sale, "", "room:2" },
-            new[] { TutoSteps.Gift, "fin", "" },
+            new[] { TutoSteps.Gift, "fin", "room:2" },
         };
 
         static string screen = "";

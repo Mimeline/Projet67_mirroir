@@ -9,6 +9,7 @@ namespace Project.Save
         public int coins;
         public int gems;
         public int level;
+        public int boxes;
         public SaveCar[] cars;
         public SaveItem[] items;
         public SaveFlag[] flags;

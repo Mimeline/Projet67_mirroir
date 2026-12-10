@@ -1,5 +1,5 @@
 // Étapes du tuto : lues dans la sauvegarde du joueur, que le serveur fait avancer.
-// Dans l'éditeur, pas de sauvegarde : l'étape vit en mémoire et repart de ScrapBox à chaque Play.
+// L'éditeur parle lui aussi au serveur (en local) : un nouvel invité repart de ScrapBox à chaque Play.
 using System;
 using Project.Network;
 using Project.Save;
@@ -20,28 +20,12 @@ namespace Project.Tuto
 
         const string Flag = "tuto_step";
 
-        static readonly string[] Order = { ScrapBox, RepairBox, RepairGarage, RepairSpeedup, Sale, Gift, Done };
-
-        static string local = ScrapBox;
-
         public static event Action Changed;
-
-        public static bool UsesSave
-        {
-            get
-            {
-                return !Application.isEditor;
-            }
-        }
 
         public static string Current
         {
             get
             {
-                if (!UsesSave)
-                {
-                    return local;
-                }
                 var flags = SaveSync.Current?.data?.flags;
                 if (flags != null)
                 {
@@ -60,7 +44,6 @@ namespace Project.Tuto
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         static void Reset()
         {
-            local = ScrapBox;
             SaveSync.Changed -= OnSave;
             SaveSync.Changed += OnSave;
             Changed -= Publish;
@@ -80,16 +63,6 @@ namespace Project.Tuto
 
         public static async Awaitable Advance(string finished)
         {
-            if (!UsesSave)
-            {
-                var index = Array.IndexOf(Order, finished);
-                if (finished == local && index >= 0 && index < Order.Length - 1)
-                {
-                    local = Order[index + 1];
-                    Changed?.Invoke();
-                }
-                return;
-            }
             try
             {
                 var reply = await Api.Post<TutoReply>("/tuto/advance", new TutoFinished

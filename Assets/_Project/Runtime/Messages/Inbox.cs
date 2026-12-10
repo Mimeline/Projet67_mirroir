@@ -1,5 +1,4 @@
 // La boîte du joueur : lue sur le serveur, rafraîchie quand la sauvegarde ou le tuto change.
-// Dans l'éditeur, pas de serveur : le cadeau du tuto apparaît à l'étape gift, comme le fait le serveur.
 using System;
 using Project.Network;
 using Project.Save;
@@ -10,8 +9,6 @@ namespace Project.Mailbox
 {
     public static class Inbox
     {
-        static bool claimedLocally;
-
         public static MailMessage[] Messages { get; private set; } = new MailMessage[0];
 
         public static MailMessage Selected { get; set; }
@@ -34,7 +31,6 @@ namespace Project.Mailbox
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         static void Reset()
         {
-            claimedLocally = false;
             Messages = new MailMessage[0];
             Selected = null;
             SaveSync.Changed -= OnChange;
@@ -51,33 +47,20 @@ namespace Project.Mailbox
 
         public static async void Refresh()
         {
-            if (TutoSteps.UsesSave)
+            try
             {
-                try
-                {
-                    Messages = (await Api.Get<InboxReply>("/messages")).messages;
-                }
-                catch (ApiException error)
-                {
-                    Debug.LogWarning("Messagerie indisponible (" + error.Code + ")");
-                    return;
-                }
+                Messages = (await Api.Get<InboxReply>("/messages")).messages;
             }
-            else
+            catch (ApiException error)
             {
-                Messages = LocalMessages();
+                Debug.LogWarning("Messagerie indisponible (" + error.Code + ")");
+                return;
             }
             Changed?.Invoke();
         }
 
         public static async Awaitable Claim(MailMessage message)
         {
-            if (!TutoSteps.UsesSave)
-            {
-                claimedLocally = true;
-                Refresh();
-                return;
-            }
             try
             {
                 var reply = await Api.Post<MailClaimReply>("/messages/claim", new MailClaim
@@ -90,29 +73,6 @@ namespace Project.Mailbox
             {
                 Debug.LogWarning("Message : récupération refusée (" + error.Code + ")");
             }
-        }
-
-        static MailMessage[] LocalMessages()
-        {
-            var step = TutoSteps.Current;
-            if (step != TutoSteps.Gift && step != TutoSteps.Done)
-            {
-                return new MailMessage[0];
-            }
-            return new[]
-            {
-                new MailMessage
-                {
-                    id = 1,
-                    kind = "tuto_gift",
-                    sender = "Frank",
-                    reward = new MailReward
-                    {
-                        boxes = 3
-                    },
-                    claimed = claimedLocally
-                }
-            };
         }
     }
 }
