@@ -2,6 +2,7 @@
 // Ne garde aucun état : tout vient de Repairs (la sauvegarde) et de l'horloge NetworkManager.ServerNow.
 using System;
 using Project.Manager;
+using Project.UI;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -9,6 +10,8 @@ namespace Project.Repairs
 {
     public class RepairSlot : MonoBehaviour
     {
+        const int AtelierRoom = 3;
+
         [SerializeField] int slotNumber = 1;
         [SerializeField] GameObject busyView;
         [SerializeField] GameObject freeLabel;
@@ -22,7 +25,7 @@ namespace Project.Repairs
         void Awake()
         {
             freeButton = GetComponent<Button>();
-            freeButton.onClick.AddListener(() => RepairPicker.Open(transform, car => Repairs.Start(slotNumber, car)));
+            freeButton.onClick.AddListener(() => ItemSelect.Open(RepairCars.Items(), car => Repairs.Start(slotNumber, car), AtelierRoom));
             speedup.onClick.AddListener(() => Repairs.Speedup(slotNumber));
         }
 
