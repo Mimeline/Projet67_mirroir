@@ -1,7 +1,7 @@
 // Le choix de la voiture à réparer : un panneau plein écran, un bouton par voiture du garage, créé à l'ouverture.
 // Le panneau se ferme au toucher du fond, ou après le choix d'une voiture.
 using System;
-using Project.Network;
+using Project.Save;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -9,20 +9,13 @@ namespace Project.Repairs
 {
     public static class RepairPicker
     {
-        public static async void Open(Transform from, Action<string> chosen)
+        public static void Open(Transform from, Action<string> chosen)
         {
-            try
+            var panel = Build(from);
+            var cars = SaveSync.Current?.data?.cars ?? new SaveCar[0];
+            for (var index = 0; index < cars.Length; index++)
             {
-                var garage = await Game.Garage();
-                var panel = Build(from);
-                foreach (var car in garage.cars)
-                {
-                    AddCar(panel, car.id.ToString(), chosen);
-                }
-            }
-            catch (ApiException error)
-            {
-                Debug.LogWarning($"Choix de voiture indisponible ({error.Code})");
+                AddCar(panel, index, cars[index].id.ToString(), chosen);
             }
         }
 
@@ -44,10 +37,10 @@ namespace Project.Repairs
             return panel;
         }
 
-        static void AddCar(GameObject panel, string id, Action<string> chosen)
+        static void AddCar(GameObject panel, int index, string id, Action<string> chosen)
         {
             var car = new GameObject(
-                "Car " + id,
+                "Car " + index,
                 typeof(RectTransform),
                 typeof(Image),
                 typeof(Button),
