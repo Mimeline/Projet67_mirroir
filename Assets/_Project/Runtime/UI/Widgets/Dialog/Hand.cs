@@ -16,6 +16,7 @@ namespace Project.UI
 
         readonly Queue<RectTransform> pending = new Queue<RectTransform>();
         RectTransform target;
+        bool holding;
 
         void Awake()
         {
@@ -52,8 +53,20 @@ namespace Project.UI
         {
             pending.Clear();
             target = null;
+            holding = false;
             InputFocus.Release();
             gameObject.SetActive(false);
+        }
+
+        void Lost()
+        {
+            if (InputFocus.Pressed)
+            {
+                Next(true);
+                return;
+            }
+            Stop();
+            DialogRules.Set(DialogRules.Remote);
         }
 
         void Next(bool touched)
@@ -68,14 +81,20 @@ namespace Project.UI
                 return;
             }
             target = pending.Dequeue();
+            holding = true;
             InputFocus.Lock(target);
             gameObject.SetActive(true);
         }
 
         void LateUpdate()
         {
+            if (!holding)
+            {
+                return;
+            }
             if (target == null)
             {
+                Lost();
                 return;
             }
             if (!InputFocus.Locked)

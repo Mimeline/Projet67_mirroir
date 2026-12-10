@@ -3109,4 +3109,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   target: {fileID: 1999000000000000002}
   disabledIn:
-  - '*'
+  - scrap_cartons
+  - gift_cartons1
+  - gift_cartons2
+  - gift_cartons3

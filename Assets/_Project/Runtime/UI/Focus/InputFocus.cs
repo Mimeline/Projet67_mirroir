@@ -26,6 +26,14 @@ namespace Project.UI
             }
         }
 
+        public static bool Pressed
+        {
+            get
+            {
+                return pressed;
+            }
+        }
+
         public static bool Blocking
         {
             get

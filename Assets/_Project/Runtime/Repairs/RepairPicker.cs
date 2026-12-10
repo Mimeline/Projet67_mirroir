@@ -2,6 +2,7 @@
 // Le panneau se ferme au toucher du fond, ou après le choix d'une voiture.
 using System;
 using Project.Save;
+using Project.UI;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -12,7 +13,32 @@ namespace Project.Repairs
         public static void Open(Transform from, Action<string> chosen)
         {
             var panel = Build(from);
-            var cars = SaveSync.Current?.data?.cars ?? new SaveCar[0];
+            Action<SaveState> fill = null;
+            fill = state =>
+            {
+                if (panel == null)
+                {
+                    SaveSync.Changed -= fill;
+                    return;
+                }
+                if (state?.data?.cars == null || state.data.cars.Length == 0)
+                {
+                    return;
+                }
+                SaveSync.Changed -= fill;
+                AddCars(panel, state.data.cars, chosen);
+                DialogRules.Set(DialogRules.Remote);
+            };
+            if (SaveSync.Current?.data?.cars?.Length > 0)
+            {
+                AddCars(panel, SaveSync.Current.data.cars, chosen);
+                return;
+            }
+            SaveSync.Changed += fill;
+        }
+
+        static void AddCars(GameObject panel, SaveCar[] cars, Action<string> chosen)
+        {
             for (var index = 0; index < cars.Length; index++)
             {
                 AddCar(panel, index, cars[index].id.ToString(), chosen);

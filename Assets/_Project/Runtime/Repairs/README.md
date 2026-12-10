@@ -6,6 +6,6 @@ Les réparations du poste 1 de l'Atelier : confier une voiture, accélérer, voi
 - `RepairData.cs` : `RepairSlotData` (`car`, `started_ms`, `ends_ms`), les corps des routes, et `RepairSlots.Parse` qui lit la clé `repairs` de la sauvegarde.
 - `RepairRaw.cs` : les appels qui gardent la réponse en texte (même jeton, mêmes erreurs `ApiException` qu'`Api`).
 - `RepairSlot.cs` : le composant du poste. Libre, il ouvre le choix de la voiture ; occupé, il affiche le temps restant (`ends_ms` moins `NetworkManager.ServerNow`) et porte le bouton `Speedup`.
-- `RepairPicker.cs` : le choix de la voiture, un bouton par voiture du garage, créé à l'ouverture.
+- `RepairPicker.cs` : le choix de la voiture, un bouton par voiture du garage (`Car 0`, `Car 1`…), créé à l'ouverture et rempli dès que la sauvegarde contient des voitures.
 
 Pourquoi : faire de l'Atelier le seul endroit où l'on répare et accélère.
