@@ -1,5 +1,6 @@
 // Règle du dialogue pour un lieu ("room:2" pour une pièce, le nom d'un écran sinon) : la réplique (fixe ou selon le contexte du dialogue), les avatars présents (gauche, centre, droite, montrés ensemble ou à tour de rôle), la place de la bulle et la cible de la main.
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace Project.UI
@@ -9,6 +10,7 @@ namespace Project.UI
     {
         public string context;
         public string situation;
+        public string handTarget;
     }
 
     [Serializable]
@@ -52,23 +54,39 @@ namespace Project.UI
             return situation;
         }
 
-        public RectTransform[] Targets(Transform root)
+        public RectTransform[] Targets(Transform root, string context)
         {
-            var target = string.IsNullOrEmpty(handTarget) ? null : root.Find(handTarget);
-            if (target == null)
+            var targets = new List<RectTransform>();
+            foreach (var path in HandPath(context).Split(';'))
             {
-                return new RectTransform[0];
+                var target = path.Length == 0 ? null : root.Find(path);
+                if (target == null)
+                {
+                    continue;
+                }
+                if (!handEach)
+                {
+                    targets.Add((RectTransform)target);
+                    continue;
+                }
+                foreach (Transform child in target)
+                {
+                    targets.Add((RectTransform)child);
+                }
             }
-            if (!handEach)
+            return targets.ToArray();
+        }
+
+        string HandPath(string context)
+        {
+            foreach (var variant in variants)
             {
-                return new[] { (RectTransform)target };
+                if (variant.context == context && !string.IsNullOrEmpty(variant.handTarget))
+                {
+                    return variant.handTarget;
+                }
             }
-            var children = new RectTransform[target.childCount];
-            for (var index = 0; index < children.Length; index++)
-            {
-                children[index] = (RectTransform)target.GetChild(index);
-            }
-            return children;
+            return handTarget ?? "";
         }
 
         public void PlaceOn(RectTransform rect)

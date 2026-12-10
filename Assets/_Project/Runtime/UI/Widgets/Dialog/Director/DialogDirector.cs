@@ -54,7 +54,7 @@ namespace Project.UI
             }
             rule.PlaceOn(dialog.Use(rule.bubble).Rect);
             stage.Present(rule.left, rule.center, rule.right, rule.alternate);
-            hand.PointAt(rule.Targets(transform.parent));
+            hand.PointAt(rule.Targets(transform.parent, DialogContext.Current));
             dialog.Say(situation);
         }
     }
