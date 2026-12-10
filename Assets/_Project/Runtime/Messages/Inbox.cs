@@ -47,6 +47,10 @@ namespace Project.Mailbox
 
         public static async void Refresh()
         {
+            if (!Session.HasToken)
+            {
+                return;
+            }
             try
             {
                 Messages = (await Api.Get<InboxReply>("/messages")).messages;

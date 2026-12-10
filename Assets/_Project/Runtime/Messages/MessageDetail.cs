@@ -1,4 +1,4 @@
-// Le détail d'un message : expéditeur, texte, récompense et bouton pour la récupérer.
+// Le détail d'un message : expéditeur, texte, récompense ; la récompense se récupère à l'ouverture.
 // Récupérer des box ouvre l'écran des cartons.
 using Project.Boxes;
 using Project.Network;
@@ -19,6 +19,11 @@ namespace Project.Mailbox
         {
             claim.onClick.AddListener(Claim);
             Apply();
+            var message = Inbox.Selected;
+            if (message != null && !message.claimed)
+            {
+                Claim();
+            }
         }
 
         void OnDisable()
@@ -42,6 +47,11 @@ namespace Project.Mailbox
         async void Claim()
         {
             var message = Inbox.Selected;
+            if (message == null || message.claimed)
+            {
+                return;
+            }
+            claim.interactable = false;
             await Inbox.Claim(message);
             Stock.Begin();
             if (Stock.Opening)
