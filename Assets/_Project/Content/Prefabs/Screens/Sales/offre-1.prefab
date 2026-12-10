@@ -477,6 +477,7 @@ GameObject:
   - component: {fileID: 4814987091930570865}
   - component: {fileID: 532251379821299253}
   - component: {fileID: 711159280994778555}
+  - component: {fileID: 7856871322057356133}
   m_Layer: 0
   m_Name: offre-1
   m_TagString: Untagged
@@ -2261,3 +2262,19 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 8477002594166180729, guid: 98587d5fd41a4ce779a984c8ffc79bb0, type: 3}
   m_PrefabInstance: {fileID: 7210521388060690901}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &7856871322057356133
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4681149600839956884}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3971fd09dfda46f98f8c79b91c9dfec1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  buyerLabels:
+  - {fileID: 8673238150030357142}
+  - {fileID: 2835281762709411962}
+  priceLabel: {fileID: 938025039547320350}

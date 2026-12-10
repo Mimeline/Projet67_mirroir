@@ -13,6 +13,7 @@ namespace Project.Save
         public SaveCar[] cars;
         public SaveItem[] items;
         public SaveFlag[] flags;
+        public SaveSale[] sales;
     }
 
     [Serializable]

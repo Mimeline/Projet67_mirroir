@@ -26,6 +26,14 @@ namespace Project.UI
             Select(selected);
         }
 
+        public int Selected
+        {
+            get
+            {
+                return selected;
+            }
+        }
+
         public void Select(int index)
         {
             selected = index;
