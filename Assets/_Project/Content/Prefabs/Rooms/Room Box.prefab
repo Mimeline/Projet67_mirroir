@@ -132,7 +132,7 @@ GameObject:
   - component: {fileID: 2109049792179497902}
   - component: {fileID: 725303056876743148}
   m_Layer: 0
-  m_Name: Cta 5
+  m_Name: BoxShop
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -304,7 +304,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5296661142824721862, guid: 9aced626bb4246b8c889953d0de9696e, type: 3}
       propertyPath: m_Name
-      value: Cta 4
+      value: FreeBox
       objectReference: {fileID: 0}
     - target: {fileID: 6121956208335071511, guid: 9aced626bb4246b8c889953d0de9696e, type: 3}
       propertyPath: m_Text

@@ -5,7 +5,7 @@ L'écran `item-buy` : l'achat intermédiaire. Toucher une offre de la boutique l
 - `ItemOffer.cs` : l'offre montrée (`title`, `detail`, `price`, `image`).
 - `ItemBuy.cs` : `ItemBuy.Open(offer, confirmed, backScreen)` ouvre l'écran, le remplit et appelle `confirmed` au toucher du bouton.
 
-Le bouton s'appelle `Cta 4` sous `Screens/item-buy/Column/Body` : la main de Frank le désigne depuis le Sheet.
+Le bouton s'appelle `Buy` sous `Screens/item-buy/Column/Body` : la main de Frank le désigne depuis le Sheet.
 
 ## Pourquoi
 

@@ -50,7 +50,7 @@ GameObject:
   - component: {fileID: 7736360673093581195}
   - component: {fileID: 3416027356912185429}
   m_Layer: 0
-  m_Name: Label 0
+  m_Name: Title
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1139,7 +1139,7 @@ GameObject:
   - component: {fileID: 4695440211433170862}
   - component: {fileID: 6615834219744000820}
   m_Layer: 0
-  m_Name: Cta 4
+  m_Name: Confirm
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

@@ -1331,15 +1331,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6905912775180973243, guid: 9aced626bb4246b8c889953d0de9696e, type: 3}
       propertyPath: m_Color.b
-      value: 1
+      value: 0.46666667
       objectReference: {fileID: 0}
     - target: {fileID: 6905912775180973243, guid: 9aced626bb4246b8c889953d0de9696e, type: 3}
       propertyPath: m_Color.g
-      value: 0.65882355
+      value: 0.39607844
       objectReference: {fileID: 0}
     - target: {fileID: 6905912775180973243, guid: 9aced626bb4246b8c889953d0de9696e, type: 3}
       propertyPath: m_Color.r
-      value: 0.18431373
+      value: 0.3647059
       objectReference: {fileID: 0}
     - target: {fileID: 7461022185561118080, guid: 9aced626bb4246b8c889953d0de9696e, type: 3}
       propertyPath: m_Pivot.x

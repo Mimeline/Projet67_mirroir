@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 6315815083036184161}
   - component: {fileID: 8617210930172958260}
   m_Layer: 0
-  m_Name: Cta 4
+  m_Name: Buy
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -208,7 +208,7 @@ GameObject:
   - component: {fileID: 2068024090431578722}
   - component: {fileID: 6730503381192369878}
   m_Layer: 0
-  m_Name: Label 0
+  m_Name: Title
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

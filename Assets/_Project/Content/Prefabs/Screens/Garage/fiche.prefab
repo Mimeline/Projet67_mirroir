@@ -250,7 +250,7 @@ GameObject:
   - component: {fileID: 2595288908538933774}
   - component: {fileID: 1431310020437454452}
   m_Layer: 0
-  m_Name: Label 0
+  m_Name: Title
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2043,7 +2043,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 5296661142824721862, guid: 9aced626bb4246b8c889953d0de9696e, type: 3}
       propertyPath: m_Name
-      value: Cta 4
+      value: SellStart
       objectReference: {fileID: 0}
     - target: {fileID: 6121956208335071511, guid: 9aced626bb4246b8c889953d0de9696e, type: 3}
       propertyPath: m_Text
@@ -2360,7 +2360,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3095501665232303913, guid: 99cf55ad893e8c746b7cc1617b928d7e, type: 3}
       propertyPath: m_Name
-      value: Back 1
+      value: Back
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

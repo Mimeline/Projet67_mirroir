@@ -933,7 +933,7 @@ GameObject:
   - component: {fileID: 6795515557710847725}
   - component: {fileID: 5596460519773709527}
   m_Layer: 0
-  m_Name: Label 0
+  m_Name: Title
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4008,7 +4008,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3095501665232303913, guid: 99cf55ad893e8c746b7cc1617b928d7e, type: 3}
       propertyPath: m_Name
-      value: Back 1
+      value: Back
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
