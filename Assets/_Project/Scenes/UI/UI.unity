@@ -502,7 +502,26 @@ MonoBehaviour:
       situation: tuto_wreck
     - context: damaged
       situation: tuto_no_repair
+    handTarget: Screens/revelation/Column/Body/Cta 6
+    left: 
+    center: 
+    right: 
+    alternate: 0
+    bubble: 1
+    bottom: 0
+    offset: 100
+    offsetX: 0
+  - place: fin
+    situation: 
+    variants:
+    - context: wreck
+      situation: tuto_casse
+      handTarget: Screens/fin/Column/Body/Voiture/Car/Swap 2;Screens/fin/Column/Body/Cta 4
+    - context: damaged
+      situation: tuto_garder
+      handTarget: Screens/fin/Column/Body/Cta 4
     handTarget: 
+    handEach: 0
     left: 
     center: 
     right: 

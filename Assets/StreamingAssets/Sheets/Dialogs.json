@@ -108,6 +108,26 @@
                 "",
                 "[Contexte : pendant l'ouverture des cartons, Frank explique qu'il faut cliquer sur les cartons pour vider la box et récupérer son contenu.]"
             ]
+        },
+        {
+            "cells": [
+                "tuto_casse",
+                "a",
+                "Frank",
+                "",
+                "",
+                "[Contexte : écran de fin d'ouverture, première box (épave). Frank montre comment mettre la voiture à la casse : toucher le bouton de la voiture pour passer à « Recycler à la casse », puis terminer.]"
+            ]
+        },
+        {
+            "cells": [
+                "tuto_garder",
+                "a",
+                "Frank",
+                "",
+                "",
+                "[Contexte : écran de fin d'ouverture, deuxième box (voiture cassée). Frank montre comment la garder au garage : le bouton est déjà sur « Garder au garage », il suffit de terminer.]"
+            ]
         }
     ]
 }
