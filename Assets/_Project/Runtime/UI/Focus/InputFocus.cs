@@ -8,6 +8,7 @@ namespace Project.UI
     public class InputFocus : MonoBehaviour, ICanvasRaycastFilter
     {
         static RectTransform target;
+        static bool pressed;
 
         public static bool Locked
         {
@@ -28,6 +29,7 @@ namespace Project.UI
         public static void Lock(RectTransform value)
         {
             target = value;
+            pressed = false;
             var root = value.GetComponentInParent<Canvas>().rootCanvas.gameObject;
             if (root.GetComponent<InputFocus>() == null)
             {
@@ -48,14 +50,23 @@ namespace Project.UI
         void LateUpdate()
         {
             var pointer = Pointer.current;
-            if (!Blocking || pointer == null || !pointer.press.wasReleasedThisFrame)
+            if (!Blocking || pointer == null)
             {
                 return;
             }
-            if (RectTransformUtility.RectangleContainsScreenPoint(target, pointer.position.ReadValue(), null))
+            if (pointer.press.wasPressedThisFrame)
+            {
+                pressed = Touching(pointer);
+            }
+            if (pointer.press.wasReleasedThisFrame && pressed && Touching(pointer))
             {
                 Release();
             }
+        }
+
+        static bool Touching(Pointer pointer)
+        {
+            return RectTransformUtility.RectangleContainsScreenPoint(target, pointer.position.ReadValue(), null);
         }
     }
 }
