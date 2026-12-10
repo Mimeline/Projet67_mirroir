@@ -54,10 +54,15 @@ namespace Project.UI
                 hand.Hide();
                 return;
             }
+            var targets = rule.Targets(transform.parent, DialogContext.Current);
+            if (rule.auto)
+            {
+                DialogAuto.Place(rule, targets, (RectTransform)transform.parent);
+            }
             rule.PlaceOn(dialog.Use(rule.bubble).Rect);
             stage.Present(rule.left, rule.center, rule.right, rule.alternate);
-            hand.PointAt(rule.Targets(transform.parent, DialogContext.Current));
-            dialog.Say(situation);
+            hand.PointAt(targets);
+            dialog.Say(situation, null, rule.auto && rule.bubble == BubbleKind.Speech);
         }
     }
 }

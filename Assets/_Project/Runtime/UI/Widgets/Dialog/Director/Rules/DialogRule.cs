@@ -1,4 +1,4 @@
-// Règle du dialogue pour un lieu ("room:2" pour une pièce, le nom d'un écran sinon) : la réplique (fixe ou selon le contexte du dialogue), les avatars présents (gauche, centre, droite, montrés ensemble ou à tour de rôle), la place de la bulle et la cible de la main.
+// Règle du dialogue pour un lieu ("room:2" pour une pièce, le nom d'un écran sinon) : la réplique (fixe ou selon le contexte du dialogue), les avatars présents (gauche, centre, droite, montrés ensemble ou à tour de rôle), la place de la bulle et la cible de la main (un chemin qui finit par « /* » vise ses enfants un par un). `auto` : la bulle, son côté et les avatars sont déduits par DialogAuto.
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -16,6 +16,7 @@ namespace Project.UI
     [Serializable]
     public class DialogRule
     {
+        public bool auto;
         public string place;
         public string situation;
         public DialogVariant[] variants;
@@ -57,14 +58,16 @@ namespace Project.UI
         public RectTransform[] Targets(Transform root, string context)
         {
             var targets = new List<RectTransform>();
-            foreach (var path in HandPath(context).Split(';'))
+            foreach (var entry in HandPath(context).Split(';'))
             {
+                var each = handEach || entry.EndsWith("/*");
+                var path = entry.EndsWith("/*") ? entry.Substring(0, entry.Length - 2) : entry;
                 var target = path.Length == 0 ? null : root.Find(path);
                 if (target == null)
                 {
                     continue;
                 }
-                if (!handEach)
+                if (!each)
                 {
                     targets.Add((RectTransform)target);
                     continue;

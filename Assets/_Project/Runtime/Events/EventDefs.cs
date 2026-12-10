@@ -9,18 +9,10 @@ namespace Project.Events
     public class EventStep
     {
         public string step;
+        public string next;
         public string place;
         public string line;
         public string hand;
-        public bool each;
-        public int bubble;
-        public bool bottom;
-        public float offset;
-        public float offsetX;
-        public string left;
-        public string center;
-        public string right;
-        public bool alternate;
         public string force;
     }
 

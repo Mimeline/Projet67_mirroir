@@ -1,4 +1,4 @@
-// Dialogue : Use choisit le type de bulle, Say joue une réplique du Google Sheet, Show affiche un texte libre, Hide la cache.
+// Dialogue : Use choisit le type de bulle, Say joue une réplique du Google Sheet (cast : l'avatar de celui qui parle apparaît à droite), Show affiche un texte libre, Hide la cache.
 // Si la réplique est introuvable, la bulle se cache.
 using System.Collections;
 using Project.Sheets;
@@ -40,13 +40,13 @@ namespace Project.UI
             fade.Set(false);
         }
 
-        public void Say(string situation, string variant = null)
+        public void Say(string situation, string variant = null, bool cast = false)
         {
             StopAllCoroutines();
-            StartCoroutine(Speak(situation, variant));
+            StartCoroutine(Speak(situation, variant, cast));
         }
 
-        IEnumerator Speak(string situation, string variant)
+        IEnumerator Speak(string situation, string variant, bool cast)
         {
             yield return SheetStore.Load(Dialogs.Tab, Portraits.PoseTab, Portraits.ExpressionTab);
             if (!Dialogs.Find(situation, variant, out var line))
@@ -54,6 +54,10 @@ namespace Project.UI
                 Debug.LogWarning("Dialogs : situation " + situation + " introuvable");
                 Hide();
                 yield break;
+            }
+            if (cast)
+            {
+                stage.Present("", "", line.speaker, false);
             }
             stage.Apply(line);
             current.Fill(line.speaker, line.text, stage.Portrait(line.speaker));

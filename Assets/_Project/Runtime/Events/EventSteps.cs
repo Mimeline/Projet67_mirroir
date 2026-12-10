@@ -128,19 +128,11 @@ namespace Project.Events
         {
             return new DialogRule
             {
+                auto = true,
                 place = step.place,
                 situation = step.line,
                 variants = new DialogVariant[0],
-                handTarget = step.hand,
-                handEach = step.each,
-                left = step.left,
-                center = step.center,
-                right = step.right,
-                alternate = step.alternate,
-                bubble = (BubbleKind)step.bubble,
-                bottom = step.bottom,
-                offset = step.offset,
-                offsetX = step.offsetX
+                handTarget = step.hand
             };
         }
     }
