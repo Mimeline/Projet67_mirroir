@@ -720,6 +720,7 @@ GameObject:
   - component: {fileID: 602035442212616043}
   - component: {fileID: 2764409580594214580}
   - component: {fileID: 2874729342374744291}
+  - component: {fileID: 5358854166900132012}
   m_Layer: 0
   m_Name: Lift
   m_TagString: Untagged
@@ -839,11 +840,23 @@ MonoBehaviour:
     m_PressedTrigger: Pressed
     m_SelectedTrigger: Selected
     m_DisabledTrigger: Disabled
-  m_Interactable: 1
+  m_Interactable: 0
   m_TargetGraphic: {fileID: 602035442212616043}
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!225 &5358854166900132012
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2429555158132295996}
+  m_Enabled: 1
+  m_Alpha: 0.5
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &2946382149202417830
 GameObject:
   m_ObjectHideFlags: 0
@@ -911,7 +924,7 @@ MonoBehaviour:
       m_Calls: []
   m_FontData:
     m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
-    m_FontSize: 12
+    m_FontSize: 14
     m_FontStyle: 1
     m_BestFit: 0
     m_MinSize: 10
@@ -920,7 +933,7 @@ MonoBehaviour:
     m_AlignByGeometry: 0
     m_RichText: 1
     m_HorizontalOverflow: 0
-    m_VerticalOverflow: 0
+    m_VerticalOverflow: 1
     m_LineSpacing: 1
   m_Text: Expert pare-brise
 --- !u!1 &3182171729085080953
@@ -1238,7 +1251,7 @@ MonoBehaviour:
       m_Calls: []
   m_FontData:
     m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
-    m_FontSize: 12
+    m_FontSize: 14
     m_FontStyle: 1
     m_BestFit: 0
     m_MinSize: 10
@@ -1247,7 +1260,7 @@ MonoBehaviour:
     m_AlignByGeometry: 0
     m_RichText: 1
     m_HorizontalOverflow: 0
-    m_VerticalOverflow: 0
+    m_VerticalOverflow: 1
     m_LineSpacing: 1
   m_Text: Carrossier
 --- !u!1 &4139509172568467502
@@ -1529,7 +1542,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 0.77254903, b: 0.19215687, a: 1}
+  m_Color: {r: 0.11372549, g: 0.078431375, b: 0.023529412, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -1932,7 +1945,7 @@ MonoBehaviour:
       m_Calls: []
   m_FontData:
     m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
-    m_FontSize: 12
+    m_FontSize: 14
     m_FontStyle: 1
     m_BestFit: 0
     m_MinSize: 10
@@ -1941,7 +1954,7 @@ MonoBehaviour:
     m_AlignByGeometry: 0
     m_RichText: 1
     m_HorizontalOverflow: 0
-    m_VerticalOverflow: 0
+    m_VerticalOverflow: 1
     m_LineSpacing: 1
   m_Text: Garagiste
 --- !u!1 &7662595928681680966
@@ -2289,6 +2302,10 @@ PrefabInstance:
     - target: {fileID: 2639316146185683386, guid: 076b4bba9efbb439eab6772dd9826cd9, type: 3}
       propertyPath: m_Text
       value: Poste 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 2639316146185683386, guid: 076b4bba9efbb439eab6772dd9826cd9, type: 3}
+      propertyPath: m_FontData.m_FontSize
+      value: 16
       objectReference: {fileID: 0}
     - target: {fileID: 3881528416321985754, guid: 076b4bba9efbb439eab6772dd9826cd9, type: 3}
       propertyPath: m_Name
@@ -2813,6 +2830,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 5871309102138111773}
     m_Modifications:
+    - target: {fileID: 875675949591554886, guid: dc861591add2ec75c976ac59de3b5e1d, type: 3}
+      propertyPath: m_FontData.m_FontSize
+      value: 16
+      objectReference: {fileID: 0}
     - target: {fileID: 1014619543484625776, guid: dc861591add2ec75c976ac59de3b5e1d, type: 3}
       propertyPath: m_Name
       value: Pill 1
@@ -2824,6 +2845,22 @@ PrefabInstance:
     - target: {fileID: 2470950331825835547, guid: dc861591add2ec75c976ac59de3b5e1d, type: 3}
       propertyPath: m_PreferredHeight
       value: 40
+      objectReference: {fileID: 0}
+    - target: {fileID: 5897904090578989942, guid: dc861591add2ec75c976ac59de3b5e1d, type: 3}
+      propertyPath: m_Color.a
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5897904090578989942, guid: dc861591add2ec75c976ac59de3b5e1d, type: 3}
+      propertyPath: m_Color.b
+      value: 0.46666667
+      objectReference: {fileID: 0}
+    - target: {fileID: 5897904090578989942, guid: dc861591add2ec75c976ac59de3b5e1d, type: 3}
+      propertyPath: m_Color.g
+      value: 0.39607844
+      objectReference: {fileID: 0}
+    - target: {fileID: 5897904090578989942, guid: dc861591add2ec75c976ac59de3b5e1d, type: 3}
+      propertyPath: m_Color.r
+      value: 0.3647059
       objectReference: {fileID: 0}
     - target: {fileID: 8459312591077351215, guid: dc861591add2ec75c976ac59de3b5e1d, type: 3}
       propertyPath: m_Pivot.x
@@ -2950,6 +2987,10 @@ PrefabInstance:
     - target: {fileID: 6121956208335071511, guid: 9aced626bb4246b8c889953d0de9696e, type: 3}
       propertyPath: m_Color.r
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6121956208335071511, guid: 9aced626bb4246b8c889953d0de9696e, type: 3}
+      propertyPath: m_FontData.m_FontSize
+      value: 16
       objectReference: {fileID: 0}
     - target: {fileID: 6905912775180973243, guid: 9aced626bb4246b8c889953d0de9696e, type: 3}
       propertyPath: m_Color.b
@@ -3257,6 +3298,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.x
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2639316146185683386, guid: 076b4bba9efbb439eab6772dd9826cd9, type: 3}
+      propertyPath: m_FontData.m_FontSize
+      value: 16
+      objectReference: {fileID: 0}
     - target: {fileID: 3881528416321985754, guid: 076b4bba9efbb439eab6772dd9826cd9, type: 3}
       propertyPath: m_Name
       value: WorkshopBay 1
@@ -3398,6 +3443,10 @@ PrefabInstance:
     - target: {fileID: 2639316146185683386, guid: 076b4bba9efbb439eab6772dd9826cd9, type: 3}
       propertyPath: m_Text
       value: Poste 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2639316146185683386, guid: 076b4bba9efbb439eab6772dd9826cd9, type: 3}
+      propertyPath: m_FontData.m_FontSize
+      value: 16
       objectReference: {fileID: 0}
     - target: {fileID: 3881528416321985754, guid: 076b4bba9efbb439eab6772dd9826cd9, type: 3}
       propertyPath: m_Name

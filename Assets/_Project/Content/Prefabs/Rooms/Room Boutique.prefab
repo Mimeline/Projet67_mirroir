@@ -455,6 +455,14 @@ PrefabInstance:
       propertyPath: m_Text
       value: 250 gems
       objectReference: {fileID: 0}
+    - target: {fileID: 483859071987380516, guid: 051fa6ef6ec3ef2c690442c62b202f28, type: 3}
+      propertyPath: m_FontData.m_FontSize
+      value: 16
+      objectReference: {fileID: 0}
+    - target: {fileID: 483859071987380516, guid: 051fa6ef6ec3ef2c690442c62b202f28, type: 3}
+      propertyPath: m_FontData.m_VerticalOverflow
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 1172491163388448952, guid: 051fa6ef6ec3ef2c690442c62b202f28, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -615,6 +623,10 @@ PrefabInstance:
       propertyPath: m_Text
       value: "4,99 \u20AC"
       objectReference: {fileID: 0}
+    - target: {fileID: 8635974503969691268, guid: 051fa6ef6ec3ef2c690442c62b202f28, type: 3}
+      propertyPath: m_FontData.m_FontSize
+      value: 14
+      objectReference: {fileID: 0}
     - target: {fileID: 8957314051545061601, guid: 051fa6ef6ec3ef2c690442c62b202f28, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -677,6 +689,14 @@ PrefabInstance:
     - target: {fileID: 483859071987380516, guid: 051fa6ef6ec3ef2c690442c62b202f28, type: 3}
       propertyPath: m_Text
       value: 600 gems
+      objectReference: {fileID: 0}
+    - target: {fileID: 483859071987380516, guid: 051fa6ef6ec3ef2c690442c62b202f28, type: 3}
+      propertyPath: m_FontData.m_FontSize
+      value: 16
+      objectReference: {fileID: 0}
+    - target: {fileID: 483859071987380516, guid: 051fa6ef6ec3ef2c690442c62b202f28, type: 3}
+      propertyPath: m_FontData.m_VerticalOverflow
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1172491163388448952, guid: 051fa6ef6ec3ef2c690442c62b202f28, type: 3}
       propertyPath: m_Pivot.x
@@ -838,6 +858,10 @@ PrefabInstance:
       propertyPath: m_Text
       value: "9,99 \u20AC"
       objectReference: {fileID: 0}
+    - target: {fileID: 8635974503969691268, guid: 051fa6ef6ec3ef2c690442c62b202f28, type: 3}
+      propertyPath: m_FontData.m_FontSize
+      value: 14
+      objectReference: {fileID: 0}
     - target: {fileID: 8957314051545061601, guid: 051fa6ef6ec3ef2c690442c62b202f28, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -901,6 +925,10 @@ PrefabInstance:
       propertyPath: m_Text
       value: Voir
       objectReference: {fileID: 0}
+    - target: {fileID: 875675949591554886, guid: dc861591add2ec75c976ac59de3b5e1d, type: 3}
+      propertyPath: m_FontData.m_FontSize
+      value: 16
+      objectReference: {fileID: 0}
     - target: {fileID: 1014619543484625776, guid: dc861591add2ec75c976ac59de3b5e1d, type: 3}
       propertyPath: m_Name
       value: Pill 1
@@ -908,6 +936,22 @@ PrefabInstance:
     - target: {fileID: 2470950331825835547, guid: dc861591add2ec75c976ac59de3b5e1d, type: 3}
       propertyPath: m_PreferredWidth
       value: 70
+      objectReference: {fileID: 0}
+    - target: {fileID: 5897904090578989942, guid: dc861591add2ec75c976ac59de3b5e1d, type: 3}
+      propertyPath: m_Color.a
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5897904090578989942, guid: dc861591add2ec75c976ac59de3b5e1d, type: 3}
+      propertyPath: m_Color.b
+      value: 0.46666667
+      objectReference: {fileID: 0}
+    - target: {fileID: 5897904090578989942, guid: dc861591add2ec75c976ac59de3b5e1d, type: 3}
+      propertyPath: m_Color.g
+      value: 0.39607844
+      objectReference: {fileID: 0}
+    - target: {fileID: 5897904090578989942, guid: dc861591add2ec75c976ac59de3b5e1d, type: 3}
+      propertyPath: m_Color.r
+      value: 0.3647059
       objectReference: {fileID: 0}
     - target: {fileID: 8459312591077351215, guid: dc861591add2ec75c976ac59de3b5e1d, type: 3}
       propertyPath: m_Pivot.x
@@ -1030,6 +1074,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 8425051570060591069}
     m_Modifications:
+    - target: {fileID: 483859071987380516, guid: 051fa6ef6ec3ef2c690442c62b202f28, type: 3}
+      propertyPath: m_FontData.m_FontSize
+      value: 16
+      objectReference: {fileID: 0}
+    - target: {fileID: 483859071987380516, guid: 051fa6ef6ec3ef2c690442c62b202f28, type: 3}
+      propertyPath: m_FontData.m_VerticalOverflow
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 1172491163388448952, guid: 051fa6ef6ec3ef2c690442c62b202f28, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -1186,6 +1238,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 32.5
       objectReference: {fileID: 0}
+    - target: {fileID: 8635974503969691268, guid: 051fa6ef6ec3ef2c690442c62b202f28, type: 3}
+      propertyPath: m_FontData.m_FontSize
+      value: 14
+      objectReference: {fileID: 0}
     - target: {fileID: 8957314051545061601, guid: 051fa6ef6ec3ef2c690442c62b202f28, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -1271,7 +1327,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6121956208335071511, guid: 9aced626bb4246b8c889953d0de9696e, type: 3}
       propertyPath: m_FontData.m_FontSize
-      value: 20
+      value: 18
       objectReference: {fileID: 0}
     - target: {fileID: 6905912775180973243, guid: 9aced626bb4246b8c889953d0de9696e, type: 3}
       propertyPath: m_Color.b

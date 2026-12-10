@@ -11,6 +11,7 @@ namespace Project.Mailbox
     {
         [SerializeField] Transform content;
         [SerializeField] Button template;
+        [SerializeField] GameObject empty;
 
         void OnEnable()
         {
@@ -33,6 +34,7 @@ namespace Project.Mailbox
                     Destroy(child);
                 }
             }
+            empty.SetActive(Inbox.Messages.Length == 0);
             for (var index = 0; index < Inbox.Messages.Length; index++)
             {
                 Add(Inbox.Messages[index], index);

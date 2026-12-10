@@ -13,6 +13,7 @@ namespace Project.UI
         [SerializeField] Transform grid;
         [SerializeField] Button template;
         [SerializeField] Button back;
+        [SerializeField] GameObject empty;
 
         public static void Open(ItemChoice[] items, Action<string> chosen, int room)
         {
@@ -25,6 +26,7 @@ namespace Project.UI
         void Show(ItemChoice[] items, Action<string> chosen, int room)
         {
             Clear();
+            empty.SetActive(items.Length == 0);
             back.onClick.RemoveAllListeners();
             back.onClick.AddListener(() => ScreenRouter.Instance.Back(room));
             for (var index = 0; index < items.Length; index++)
