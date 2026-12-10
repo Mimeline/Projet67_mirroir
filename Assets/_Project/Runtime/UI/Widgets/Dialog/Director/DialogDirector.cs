@@ -54,19 +54,7 @@ namespace Project.UI
             }
             rule.PlaceOn(dialog.Use(rule.bubble).Rect);
             stage.Present(rule.left, rule.center, rule.right, rule.alternate);
-            var target = string.IsNullOrEmpty(rule.handTarget) ? null : transform.parent.Find(rule.handTarget);
-            if (target == null)
-            {
-                hand.Hide();
-            }
-            else if (rule.handEach)
-            {
-                hand.PointAtEach((RectTransform)target);
-            }
-            else
-            {
-                hand.PointAt((RectTransform)target);
-            }
+            hand.PointAt(rule.Targets(transform.parent));
             dialog.Say(situation);
         }
     }

@@ -52,6 +52,25 @@ namespace Project.UI
             return situation;
         }
 
+        public RectTransform[] Targets(Transform root)
+        {
+            var target = string.IsNullOrEmpty(handTarget) ? null : root.Find(handTarget);
+            if (target == null)
+            {
+                return new RectTransform[0];
+            }
+            if (!handEach)
+            {
+                return new[] { (RectTransform)target };
+            }
+            var children = new RectTransform[target.childCount];
+            for (var index = 0; index < children.Length; index++)
+            {
+                children[index] = (RectTransform)target.GetChild(index);
+            }
+            return children;
+        }
+
         public void PlaceOn(RectTransform rect)
         {
             var edge = bottom ? 0f : 1f;

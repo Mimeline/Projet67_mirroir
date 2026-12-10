@@ -3,7 +3,7 @@
 Le dialogue : la bulle et la main forment un élément unique de la scène (calque `Dialogs`), les avatars un autre (calque `Avatars`, derrière les pièces), pas une partie des pages. Texte, pose et expression viennent du Google Sheet.
 
 - `Dialog.cs` : prefab `Widgets/Dialog` ; `Say(situation, variante)` joue une réplique de l'onglet `Dialogs`, `Show(texte)` un texte libre, `Hide()` la cache, `Use(type)` choisit le type de bulle montré.
-- `Hand.cs` : la main du dialogue, qui désigne un élément à toucher : `PointAt(cible)` la pose au-dessus de la cible (pointe en bas) en pulsant vers elle, `PointAtEach(parent)` la pose sur les enfants de `parent` l'un après l'autre (règle avec `handEach`), `Hide()` la cache. Tant qu'elle désigne une cible, seule cette cible reçoit les entrées (`InputFocus`) ; dès qu'elle est touchée, la main passe à la suivante, puis disparaît et libère les entrées.
+- `Hand.cs` : la main du dialogue, qui désigne un élément à toucher : `PointAt(cibles)` la pose au-dessus de chaque cible tour à tour (pointe en bas) en pulsant vers elle, au-dessus de tout, bulle comprise (une règle donne une cible, ou les enfants d'un élément avec `handEach`), `Hide()` la cache. Tant qu'elle désigne une cible, seule cette cible reçoit les entrées (`InputFocus`) ; dès qu'elle est touchée, la main passe à la suivante, puis disparaît et libère les entrées.
 - `Stage/` : les avatars, jusqu'à trois à la fois dans trois emplacements fixes (gauche, centre, droite).
 - `Bubble/` : les types de bulle : `Speech` (avec flèche) et `Message` (avatar et nom du personnage, sans flèche).
 - `Director/` : le régisseur du dialogue.

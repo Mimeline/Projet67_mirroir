@@ -1,8 +1,9 @@
 // Main du dialogue : désigne un élément à toucher, en se posant au-dessus de lui (la pointe en bas) et en pulsant vers lui.
-// PointAt la montre sur une cible, PointAtEach sur les enfants d'un élément l'un après l'autre ; elle verrouille les entrées sur la cible (InputFocus).
+// PointAt la montre sur des cibles, l'une après l'autre ; elle se dessine au-dessus de tout et verrouille les entrées sur la cible (InputFocus).
 // Quand la cible est touchée elle passe à la suivante, puis disparaît ; Hide la cache et libère les entrées.
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace Project.UI
 {
@@ -14,19 +15,23 @@ namespace Project.UI
         readonly Queue<RectTransform> pending = new Queue<RectTransform>();
         RectTransform target;
 
-        public void PointAt(RectTransform value)
+        void Awake()
         {
-            pending.Clear();
-            pending.Enqueue(value);
-            Next();
+            var canvas = gameObject.AddComponent<Canvas>();
+            canvas.overrideSorting = true;
+            canvas.sortingOrder = 100;
+            foreach (var graphic in GetComponentsInChildren<Graphic>(true))
+            {
+                graphic.raycastTarget = false;
+            }
         }
 
-        public void PointAtEach(RectTransform parent)
+        public void PointAt(RectTransform[] targets)
         {
             pending.Clear();
-            foreach (RectTransform child in parent)
+            foreach (var value in targets)
             {
-                pending.Enqueue(child);
+                pending.Enqueue(value);
             }
             Next();
         }
