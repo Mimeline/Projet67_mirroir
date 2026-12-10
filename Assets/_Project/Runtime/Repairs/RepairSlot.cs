@@ -1,4 +1,4 @@
-// Le poste 1 de l'Atelier : libre, il ouvre le choix de la voiture ; occupé, il montre le minuteur du serveur, l'accélération et ses actions.
+// Le poste 1 de l'Atelier : libre, il ouvre le choix de la voiture ; en cours, il montre le minuteur et l'accélération ; terminé, il propose de récupérer la voiture.
 // Ne garde aucun état : tout vient de Repairs (la sauvegarde) et de l'horloge NetworkManager.ServerNow.
 using System;
 using Project.Manager;
@@ -11,6 +11,7 @@ namespace Project.Repairs
     public class RepairSlot : MonoBehaviour
     {
         const int AtelierRoom = 3;
+        const string CollectText = "Récupérer";
 
         [SerializeField] int slotNumber = 1;
         [SerializeField] GameObject busyView;
@@ -20,13 +21,17 @@ namespace Project.Repairs
         [SerializeField] GameObject[] withBusy;
 
         Button freeButton;
-        bool asked;
+        Text freeText;
+        string freeDefault;
+        bool finished;
 
         void Awake()
         {
             freeButton = GetComponent<Button>();
-            freeButton.onClick.AddListener(() => ItemSelect.Open(RepairCars.Items(), car => Repairs.Start(slotNumber, car), AtelierRoom));
-            speedup.onClick.AddListener(() => Repairs.Speedup(slotNumber));
+            freeText = freeLabel.GetComponent<Text>();
+            freeDefault = freeText.text;
+            freeButton.onClick.AddListener(OnFree);
+            speedup.onClick.AddListener(() => RepairCalls.Speedup(slotNumber));
         }
 
         void OnEnable()
@@ -43,41 +48,52 @@ namespace Project.Repairs
 
         void Update()
         {
-            if (NetworkManager.Instance == null)
-            {
-                return;
-            }
             if (!Repairs.Slots.TryGetValue(slotNumber, out var slot))
             {
                 return;
             }
-            var now = new DateTimeOffset(NetworkManager.Instance.ServerNow).ToUnixTimeMilliseconds();
-            var remaining = Math.Max(0L, slot.ends_ms - now);
+            var remaining = Remaining(slot);
             var seconds = remaining / 1000;
             timeLabel.text = $"{seconds / 60:00}:{seconds % 60:00}";
-            if (remaining > 0)
+            if ((remaining == 0) != finished)
             {
-                asked = false;
+                Refresh();
+            }
+        }
+
+        void OnFree()
+        {
+            if (finished)
+            {
+                RepairCalls.Collect(slotNumber);
                 return;
             }
-            if (asked)
+            ItemSelect.Open(RepairCars.Items(), car => RepairCalls.Start(slotNumber, car), AtelierRoom);
+        }
+
+        static long Remaining(RepairSlotData slot)
+        {
+            if (NetworkManager.Instance == null)
             {
-                return;
+                return slot.ends_ms;
             }
-            asked = true;
-            Repairs.Load();
+            var now = new DateTimeOffset(NetworkManager.Instance.ServerNow).ToUnixTimeMilliseconds();
+            return Math.Max(0L, slot.ends_ms - now);
         }
 
         void Refresh()
         {
-            var busy = Repairs.Slots.ContainsKey(slotNumber);
-            busyView.SetActive(busy);
+            var occupied = Repairs.Slots.TryGetValue(slotNumber, out var slot);
+            finished = occupied && Remaining(slot) == 0;
+            var running = occupied && !finished;
+            busyView.SetActive(running);
             foreach (var other in withBusy)
             {
-                other.SetActive(busy);
+                other.SetActive(running);
             }
-            freeLabel.SetActive(!busy);
-            freeButton.interactable = !busy;
+            freeLabel.SetActive(!running);
+            freeText.text = finished ? CollectText : freeDefault;
+            freeButton.interactable = !running;
         }
     }
 }
