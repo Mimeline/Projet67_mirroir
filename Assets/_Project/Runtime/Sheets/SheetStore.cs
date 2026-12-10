@@ -1,4 +1,4 @@
-// Charge les onglets JSON de StreamingAssets/Sheets et les garde en mémoire.
+// Charge les onglets JSON de StreamingAssets/Sheets et les garde en mémoire, vidée à chaque lancement.
 // Load est une coroutine : elle marche aussi sur mobile et en WebGL.
 using System.Collections;
 using System.Collections.Generic;
@@ -10,6 +10,12 @@ namespace Project.Sheets
     public static class SheetStore
     {
         static readonly Dictionary<string, SheetTable> tables = new Dictionary<string, SheetTable>();
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void Reset()
+        {
+            tables.Clear();
+        }
 
         public static SheetTable Table(string name)
         {
