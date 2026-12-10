@@ -47,7 +47,7 @@ namespace PhoneRemote.Capture
         void Encode(AsyncGPUReadbackRequest request)
         {
             pending = false;
-            if (request.hasError || OnFrame == null) return;
+            if (request.hasError || OnFrame == null || this == null || small == null) return;
             if (encoder == null || encoder.width != small.width || encoder.height != small.height)
                 encoder = new Texture2D(small.width, small.height, TextureFormat.RGBA32, false);
             encoder.LoadRawTextureData(request.GetData<byte>());
