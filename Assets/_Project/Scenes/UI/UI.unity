@@ -486,6 +486,7 @@ MonoBehaviour:
     - context: wreck
       situation: tuto_cartons
     handTarget: Screens/box/Column/Body/Cartons
+    handEach: 1
     left: 
     center: 
     right: 
