@@ -516,10 +516,10 @@ MonoBehaviour:
     variants:
     - context: wreck
       situation: tuto_casse
-      handTarget: Screens/fin/Column/Body/Voiture/Car/Swap 2;Screens/fin/Column/Body/Cta 4
+      handTarget: Screens/fin/Column/Body/Voiture/Choice/Scrap;Screens/fin/Column/Body/Cta 4
     - context: damaged
       situation: tuto_garder
-      handTarget: Screens/fin/Column/Body/Cta 4
+      handTarget: Screens/fin/Column/Body/Voiture/Choice/Keep;Screens/fin/Column/Body/Cta 4
     handTarget: 
     handEach: 0
     left: 
