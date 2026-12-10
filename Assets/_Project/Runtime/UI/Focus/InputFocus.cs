@@ -22,7 +22,7 @@ namespace Project.UI
         {
             get
             {
-                return pressed && Blocking;
+                return pressed && target != null;
             }
         }
 

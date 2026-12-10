@@ -8,6 +8,10 @@ Les events du jeu (le tuto du début en est un) : c'est le serveur qui donne les
 
 L'éditeur parle au vrai serveur, avec le compte éditeur remis à zéro à chaque Play.
 
+## État connu
+
+- L'enchaînement des étapes au vrai toucher est à reprendre : quand le toucher change d'écran, la cible de la main est désactivée avant que `Hand.Hide()` ne s'exécute, et l'étape peut ne pas être validée (`InputFocus.Pressing` exigeait une cible active). Un correctif est écrit dans `UI/Focus/InputFocus.cs` (non testé, non commité) ; les tests scriptés levaient le verrou avant le clic et ne couvraient pas ce chemin.
+
 ## Pourquoi
 
 - Elle a dit : le serveur fait foi et le jeu n'écrit jamais la sauvegarde ; c'est le serveur qui donne les étapes d'un event ; une étape se valide quand l'action est faite, ou par un tap sans main.
