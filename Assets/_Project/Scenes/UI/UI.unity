@@ -493,7 +493,7 @@ MonoBehaviour:
     alternate: 0
     bubble: 1
     bottom: 1
-    offset: 80
+    offset: 24
     offsetX: 0
   - place: revelation
     situation: 
