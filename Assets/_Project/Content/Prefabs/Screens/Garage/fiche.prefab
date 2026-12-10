@@ -2173,7 +2173,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6121956208335071511, guid: 9aced626bb4246b8c889953d0de9696e, type: 3}
       propertyPath: m_Text
-      value: "Confier \xE0 un r\xE9parateur"
+      value: "Mettre en vente"
       objectReference: {fileID: 0}
     - target: {fileID: 7461022185561118080, guid: 9aced626bb4246b8c889953d0de9696e, type: 3}
       propertyPath: m_Pivot.x
@@ -2277,12 +2277,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 2010862641136938436}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3fd5eed0c3af7a607a3144bb57ff0481, type: 3}
+  m_Script: {fileID: 11500000, guid: 3ac4cec1bd9d4da686574213966f25d2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  kind: 0
-  screen: reparateur
-  room: 0
+  car: 
 --- !u!224 &3883054995046753666 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 7461022185561118080, guid: 9aced626bb4246b8c889953d0de9696e, type: 3}

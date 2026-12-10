@@ -9,4 +9,5 @@
 - `UI/` : maquette « dépôt en coupe » (pièces, navigation, bulle de dialogue).
 - `Events/` : les events du serveur (le tuto du début) : une étape = un lieu, une réplique, une action.
 - `Boxes/` : la réserve de box (le cadeau du tuto) et leur ouverture une à une.
+- `Sales/` : la vente d'une voiture (mise en vente au prix choisi, offre d'un acheteur dans la pièce Vente, acceptation) ; `Sales.cs` parle aux routes `/sales/*`.
 - `Messages/` : la messagerie (boîte du joueur, liste, détail, pastille), accessible par le menu du profil.
