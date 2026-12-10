@@ -10,6 +10,8 @@ namespace Project.Repairs
 {
     public static class RepairPicker
     {
+        static readonly Color Gold = new Color(1f, 0.77254903f, 0.19215687f, 1f);
+
         public static void Open(Transform from, Action<string> chosen)
         {
             var panel = Build(from);
@@ -57,8 +59,13 @@ namespace Project.Repairs
             panel.transform.SetParent(canvas.transform, false);
             Stretch(panel.GetComponent<RectTransform>());
             panel.GetComponent<Image>().color = new Color(0f, 0f, 0f, 0.6f);
-            panel.GetComponent<VerticalLayoutGroup>().childAlignment = TextAnchor.MiddleCenter;
-            panel.GetComponent<VerticalLayoutGroup>().spacing = 16f;
+            var layout = panel.GetComponent<VerticalLayoutGroup>();
+            layout.childAlignment = TextAnchor.MiddleCenter;
+            layout.spacing = 16f;
+            layout.childControlWidth = false;
+            layout.childControlHeight = false;
+            layout.childForceExpandWidth = false;
+            layout.childForceExpandHeight = false;
             panel.GetComponent<Button>().onClick.AddListener(() => UnityEngine.Object.Destroy(panel));
             return panel;
         }
@@ -69,11 +76,10 @@ namespace Project.Repairs
                 "Car " + index,
                 typeof(RectTransform),
                 typeof(Image),
-                typeof(Button),
-                typeof(LayoutElement));
+                typeof(Button));
             car.transform.SetParent(panel.transform, false);
-            car.GetComponent<LayoutElement>().preferredWidth = 480f;
-            car.GetComponent<LayoutElement>().preferredHeight = 120f;
+            car.GetComponent<RectTransform>().sizeDelta = new Vector2(480f, 120f);
+            car.GetComponent<Image>().color = Gold;
             var label = new GameObject(
                 "Label",
                 typeof(RectTransform),
@@ -83,7 +89,9 @@ namespace Project.Repairs
             var text = label.GetComponent<Text>();
             text.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
             text.alignment = TextAnchor.MiddleCenter;
-            text.color = Color.white;
+            text.color = Color.black;
+            text.fontSize = 36;
+            text.fontStyle = FontStyle.Bold;
             text.raycastTarget = false;
             text.text = "Voiture n°" + id;
             car.GetComponent<Button>().onClick.AddListener(() =>

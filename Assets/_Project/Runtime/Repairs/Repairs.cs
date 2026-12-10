@@ -12,7 +12,26 @@ namespace Project.Repairs
     {
         static Dictionary<int, RepairSlotData> slots = new Dictionary<int, RepairSlotData>();
 
+        static bool loaded;
+
         public static event Action Changed;
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void Reset()
+        {
+            slots = new Dictionary<int, RepairSlotData>();
+            loaded = false;
+            SaveSync.Changed -= OnSave;
+            SaveSync.Changed += OnSave;
+        }
+
+        static void OnSave(SaveState state)
+        {
+            if (!loaded)
+            {
+                Load();
+            }
+        }
 
         public static IReadOnlyDictionary<int, RepairSlotData> Slots => slots;
 
@@ -50,6 +69,7 @@ namespace Project.Repairs
 
         static void Apply(string json)
         {
+            loaded = true;
             SaveSync.Apply(JsonUtility.FromJson<SaveState>(json));
             slots = RepairSlots.Parse(json);
             Changed?.Invoke();

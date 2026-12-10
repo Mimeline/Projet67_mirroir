@@ -12,6 +12,13 @@ namespace Project.Events
         static readonly Queue<EventAdvance> pending = new Queue<EventAdvance>();
         static bool running;
 
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void Reset()
+        {
+            pending.Clear();
+            running = false;
+        }
+
         public static void Send(string eventId, string step)
         {
             pending.Enqueue(new EventAdvance

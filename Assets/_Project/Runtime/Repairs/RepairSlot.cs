@@ -1,4 +1,4 @@
-// Le poste 1 de l'Atelier : libre, il ouvre le choix de la voiture ; occupé, il montre le minuteur du serveur.
+// Le poste 1 de l'Atelier : libre, il ouvre le choix de la voiture ; occupé, il montre le minuteur du serveur, l'accélération et ses actions.
 // Ne garde aucun état : tout vient de Repairs (la sauvegarde) et de l'horloge NetworkManager.ServerNow.
 using System;
 using Project.Manager;
@@ -13,6 +13,8 @@ namespace Project.Repairs
         [SerializeField] GameObject busyView;
         [SerializeField] GameObject freeLabel;
         [SerializeField] Text timeLabel;
+        [SerializeField] Button speedup;
+        [SerializeField] GameObject[] withBusy;
 
         Button freeButton;
         bool asked;
@@ -21,7 +23,7 @@ namespace Project.Repairs
         {
             freeButton = GetComponent<Button>();
             freeButton.onClick.AddListener(() => RepairPicker.Open(transform, car => Repairs.Start(slotNumber, car)));
-            busyView.transform.Find("Speedup").GetComponent<Button>().onClick.AddListener(() => Repairs.Speedup(slotNumber));
+            speedup.onClick.AddListener(() => Repairs.Speedup(slotNumber));
         }
 
         void OnEnable()
@@ -67,6 +69,10 @@ namespace Project.Repairs
         {
             var busy = Repairs.Slots.ContainsKey(slotNumber);
             busyView.SetActive(busy);
+            foreach (var other in withBusy)
+            {
+                other.SetActive(busy);
+            }
             freeLabel.SetActive(!busy);
             freeButton.interactable = !busy;
         }

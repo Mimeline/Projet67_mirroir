@@ -13,6 +13,12 @@ namespace Project.Sales
 
         public static string Selected { get; private set; }
 
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void Reset()
+        {
+            Selected = null;
+        }
+
         public static SaveSale[] All
         {
             get
