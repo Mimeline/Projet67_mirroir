@@ -484,11 +484,7 @@ MonoBehaviour:
     situation: 
     variants:
     - context: wreck
-      situation: tuto_wreck
-    - context: damaged
-      situation: tuto_damaged
-    - context: random_boxes
-      situation: tuto_random_boxes
+      situation: tuto_cartons
     handTarget: 
     left: 
     center: 
@@ -501,6 +497,8 @@ MonoBehaviour:
   - place: revelation
     situation: 
     variants:
+    - context: wreck
+      situation: tuto_wreck
     - context: damaged
       situation: tuto_no_repair
     handTarget: 

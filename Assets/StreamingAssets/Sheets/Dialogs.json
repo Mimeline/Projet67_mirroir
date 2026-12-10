@@ -98,6 +98,16 @@
                 "",
                 "[Contexte : le joueur a perdu une vente à cause d'une arnaque, Frank le lui dit (il peut se moquer, à voir).]"
             ]
+        },
+        {
+            "cells": [
+                "tuto_cartons",
+                "a",
+                "Frank",
+                "",
+                "",
+                "[Contexte : pendant l'ouverture des cartons, Frank explique qu'il faut cliquer sur les cartons pour vider la box et récupérer son contenu.]"
+            ]
         }
     ]
 }
