@@ -16,7 +16,7 @@
                 "Frank",
                 "",
                 "",
-                "[Contexte : première box du tuto, une épave. Frank dit au joueur qu'elle est pourrie et de l'envoyer à la casse.]"
+                "[Contexte : à la révélation de la box de l'épave (deuxième box du tuto). Frank dit au joueur qu'elle est pourrie et de l'envoyer à la casse.]"
             ]
         },
         {
@@ -26,7 +26,7 @@
                 "Frank",
                 "",
                 "",
-                "[Contexte : deuxième box du tuto, une voiture cassée. Frank dit qu'elle a besoin d'être un peu réparée pour être rentable et de la confier au garagiste.]"
+                "[Contexte : au garage, la voiture cassée de la première box. Frank dit qu'elle a besoin d'être un peu réparée pour être rentable et de la confier au garagiste.]"
             ]
         },
         {
@@ -46,7 +46,7 @@
                 "Frank",
                 "",
                 "",
-                "[Contexte : fin du tuto. Frank donne trois box random au joueur, qui se débrouille. Dernière intervention de Frank en tant que tuto.]"
+                "[Contexte : pièce Box, après la casse. Frank annonce un cadeau, un pack de 3 box, à ouvrir depuis la boutique de box.]"
             ]
         },
         {
@@ -116,7 +116,7 @@
                 "Frank",
                 "",
                 "",
-                "[Contexte : écran de fin d'ouverture, première box (épave). Frank montre comment mettre la voiture à la casse : toucher le bouton de la voiture pour passer à « Recycler à la casse », puis terminer.]"
+                "[Contexte : écran de fin d'ouverture, deuxième box (épave). Frank montre comment mettre la voiture à la casse : toucher « Recycler à la casse », puis terminer.]"
             ]
         },
         {
@@ -126,7 +126,137 @@
                 "Frank",
                 "",
                 "",
-                "[Contexte : écran de fin d'ouverture, deuxième box (voiture cassée). Frank montre comment la garder au garage : le bouton est déjà sur « Garder au garage », il suffit de terminer.]"
+                "[Contexte : écran de fin d'ouverture, première box (voiture cassée). Frank montre comment la garder au garage : toucher « Garder au garage », puis terminer.]"
+            ]
+        },
+        {
+            "cells": [
+                "tuto_open_box",
+                "a",
+                "Frank",
+                "",
+                "",
+                "[Contexte : pièce Box, début du tuto. Frank dit au joueur d'ouvrir la box gratuite.]"
+            ]
+        },
+        {
+            "cells": [
+                "tuto_cartons_next",
+                "a",
+                "Frank",
+                "",
+                "",
+                "[Contexte : ouverture des cartons d'une box suivante. Frank rappelle de toucher les cartons un par un.]"
+            ]
+        },
+        {
+            "cells": [
+                "tuto_reveal_repair",
+                "a",
+                "Frank",
+                "",
+                "",
+                "[Contexte : révélation de la première box, une voiture cassée. Frank dit qu'elle peut être réparée.]"
+            ]
+        },
+        {
+            "cells": [
+                "tuto_go_garage",
+                "a",
+                "Frank",
+                "",
+                "",
+                "[Contexte : pièce Box, après la première box. Frank envoie le joueur au garage regarder la voiture.]"
+            ]
+        },
+        {
+            "cells": [
+                "tuto_repair",
+                "a",
+                "Frank",
+                "",
+                "",
+                "[Contexte : fiche de la voiture cassée. Frank dit de la confier à un réparateur.]"
+            ]
+        },
+        {
+            "cells": [
+                "tuto_speedup",
+                "a",
+                "Frank",
+                "",
+                "",
+                "[Contexte : écran du réparateur, minuteur en cours. Frank montre comment accélérer la réparation avec des gems.]"
+            ]
+        },
+        {
+            "cells": [
+                "tuto_go_sale",
+                "a",
+                "Frank",
+                "",
+                "",
+                "[Contexte : garage, voiture réparée. Frank envoie le joueur à la page de vente.]"
+            ]
+        },
+        {
+            "cells": [
+                "tuto_sale",
+                "a",
+                "Frank",
+                "",
+                "",
+                "[Contexte : page de vente. Frank explique la vente de la voiture, puis envoie le joueur vers les box.]"
+            ]
+        },
+        {
+            "cells": [
+                "tuto_box_scrap",
+                "a",
+                "Frank",
+                "",
+                "",
+                "[Contexte : pièce Box, deuxième box. Frank dit au joueur d'ouvrir la boutique de box pour la box de l'épave.]"
+            ]
+        },
+        {
+            "cells": [
+                "tuto_pick_box",
+                "a",
+                "Frank",
+                "",
+                "",
+                "[Contexte : boutique de box, deuxième box. Frank montre quelle box choisir.]"
+            ]
+        },
+        {
+            "cells": [
+                "tuto_reveal_gift",
+                "a",
+                "Frank",
+                "",
+                "",
+                "[Contexte : révélation de la box cadeau (pack de 3 box). Frank commente ce que contient la box.]"
+            ]
+        },
+        {
+            "cells": [
+                "tuto_pick_gift",
+                "a",
+                "Frank",
+                "",
+                "",
+                "[Contexte : boutique de box, cadeau. Frank montre le pack de 3 box offert.]"
+            ]
+        },
+        {
+            "cells": [
+                "tuto_gift_end",
+                "a",
+                "Frank",
+                "",
+                "",
+                "[Contexte : fin d'ouverture du cadeau, dernière intervention de Frank. Il termine le tuto.]"
             ]
         }
     ]

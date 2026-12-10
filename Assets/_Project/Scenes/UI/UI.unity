@@ -465,13 +465,20 @@ MonoBehaviour:
   - place: room:2
     situation: 
     variants:
-    - context: wreck
-      situation: tuto_wreck
-    - context: damaged
-      situation: tuto_damaged
-    - context: random_boxes
+    - context: repair_box
+      situation: tuto_open_box
+      handTarget: Rooms/Room Box/Cta 4
+    - context: repair_garage
+      situation: tuto_go_garage
+      handTarget: Frame/Column/BottomBar/Tabs/Garage
+    - context: scrap_box
+      situation: tuto_box_scrap
+      handTarget: Rooms/Room Box/Cta 5
+    - context: gift
       situation: tuto_random_boxes
-    handTarget: Rooms/Room Box/Cta 4
+      handTarget: Rooms/Room Box/Cta 5
+    handTarget: 
+    handEach: 0
     left: 
     center: 
     right: Frank
@@ -480,12 +487,105 @@ MonoBehaviour:
     bottom: 0
     offset: 120
     offsetX: 0
+  - place: room:1
+    situation: 
+    variants:
+    - context: repair_garage
+      situation: tuto_damaged
+      handTarget: Rooms/Room Garage/GarageLevel 1
+    - context: sale
+      situation: tuto_go_sale
+      handTarget: Frame/Column/BottomBar/Tabs/Vente
+    handTarget: 
+    handEach: 0
+    left: 
+    center: 
+    right: Frank
+    alternate: 0
+    bubble: 0
+    bottom: 1
+    offset: 90
+    offsetX: 0
+  - place: room:0
+    situation: 
+    variants:
+    - context: sale
+      situation: tuto_sale
+      handTarget: Frame/Column/BottomBar/Tabs/Box
+    handTarget: 
+    handEach: 0
+    left: 
+    center: 
+    right: Frank
+    alternate: 0
+    bubble: 0
+    bottom: 1
+    offset: 90
+    offsetX: 0
+  - place: fiche
+    situation: 
+    variants:
+    - context: repair_garage
+      situation: tuto_repair
+      handTarget: Screens/fiche/Column/Body/Cta 4
+    handTarget: 
+    handEach: 0
+    left: 
+    center: 
+    right: 
+    alternate: 0
+    bubble: 1
+    bottom: 1
+    offset: 24
+    offsetX: 0
+  - place: reparateur
+    situation: 
+    variants:
+    - context: repair_speedup
+      situation: tuto_speedup
+      handTarget: Screens/reparateur/Column/Body/Panel 1/Cta 2
+    handTarget: 
+    handEach: 0
+    left: 
+    center: 
+    right: 
+    alternate: 0
+    bubble: 1
+    bottom: 1
+    offset: 24
+    offsetX: 0
+  - place: box-choix
+    situation: 
+    variants:
+    - context: scrap_box
+      situation: tuto_pick_box
+      handTarget: Screens/box-choix/Column/Body/Scroll/Content/Rarities/ShopPack
+    - context: gift
+      situation: tuto_pick_gift
+      handTarget: Screens/box-choix/Column/Body/Scroll/Content/OfferRow
+    handTarget: 
+    handEach: 0
+    left: 
+    center: 
+    right: 
+    alternate: 0
+    bubble: 1
+    bottom: 1
+    offset: 24
+    offsetX: 0
   - place: box
     situation: 
     variants:
-    - context: wreck
+    - context: repair_box
       situation: tuto_cartons
-    handTarget: Screens/box/Column/Body/Cartons
+      handTarget: Screens/box/Column/Body/Cartons
+    - context: scrap_box
+      situation: tuto_cartons_next
+      handTarget: Screens/box/Column/Body/Cartons
+    - context: gift
+      situation: tuto_cartons_next
+      handTarget: Screens/box/Column/Body/Cartons
+    handTarget: 
     handEach: 1
     left: 
     center: 
@@ -498,11 +598,17 @@ MonoBehaviour:
   - place: revelation
     situation: 
     variants:
-    - context: wreck
+    - context: repair_box
+      situation: tuto_reveal_repair
+      handTarget: Screens/revelation/Column/Body/Cta 6
+    - context: scrap_box
       situation: tuto_wreck
-    - context: damaged
-      situation: tuto_no_repair
-    handTarget: Screens/revelation/Column/Body/Cta 6
+      handTarget: Screens/revelation/Column/Body/Cta 6
+    - context: gift
+      situation: tuto_reveal_gift
+      handTarget: Screens/revelation/Column/Body/Cta 6
+    handTarget: 
+    handEach: 0
     left: 
     center: 
     right: 
@@ -514,12 +620,15 @@ MonoBehaviour:
   - place: fin
     situation: 
     variants:
-    - context: wreck
-      situation: tuto_casse
-      handTarget: Screens/fin/Column/Body/Voiture/Choice/Scrap;Screens/fin/Column/Body/Cta 4
-    - context: damaged
+    - context: repair_box
       situation: tuto_garder
       handTarget: Screens/fin/Column/Body/Voiture/Choice/Keep;Screens/fin/Column/Body/Cta 4
+    - context: scrap_box
+      situation: tuto_casse
+      handTarget: Screens/fin/Column/Body/Voiture/Choice/Scrap;Screens/fin/Column/Body/Cta 4
+    - context: gift
+      situation: tuto_gift_end
+      handTarget: Screens/fin/Column/Body/Cta 4
     handTarget: 
     handEach: 0
     left: 
@@ -589,20 +698,6 @@ MonoBehaviour:
     bubble: 1
     bottom: 1
     offset: 24
-    offsetX: 0
-  - place: room:1
-    situation: 
-    variants:
-    - context: damaged
-      situation: tuto_damaged
-    handTarget: 
-    left: 
-    center: 
-    right: Frank
-    alternate: 0
-    bubble: 0
-    bottom: 1
-    offset: 90
     offsetX: 0
 --- !u!1001 &1048558988
 PrefabInstance:

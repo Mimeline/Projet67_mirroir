@@ -207,7 +207,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   target: {fileID: 0}
   hidden: {fileID: 282576881830838016}
-  disabledIn: []
+  disabledIn:
+  - repair_box
+  - repair_garage
+  - repair_speedup
+  - sale
+  - scrap_box
+  - gift
 --- !u!1 &4792199843901160870
 GameObject:
   m_ObjectHideFlags: 0
