@@ -7,6 +7,6 @@
 - `Ads/` : pubs (interstitielles, récompensées, annonces maison), fournisseur remplaçable.
 - `Sheets/` : données du Google Sheet (dialogues, poses, expressions), reçues du serveur (`GET /sheets`), qui lit le Sheet.
 - `UI/` : maquette « dépôt en coupe » (pièces, navigation, bulle de dialogue).
-- `Events/` : les events du serveur (le tuto du début) : étapes, passages et scripts de dialogue.
+- `Events/` : les events du serveur (le tuto du début) : une étape = un lieu, une réplique, une action.
 - `Boxes/` : la réserve de box (le cadeau du tuto) et leur ouverture une à une.
 - `Messages/` : la messagerie (boîte du joueur, liste, détail, pastille), accessible par le menu du profil.

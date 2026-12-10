@@ -1,27 +1,35 @@
 // Les classes JSON des events, aux noms de champs du serveur (GET /events, POST /events/advance).
-// Les règles de dialogue sont des DialogRule : le serveur les écrit avec les champs du jeu.
+// Une étape = un lieu, une réplique, une action (la main) et la place de la bulle.
 using System;
 using Project.Save;
-using Project.UI;
 
 namespace Project.Events
 {
     [Serializable]
-    public class EventTransition
+    public class EventStep
     {
         public string step;
-        public string from;
-        public string to;
+        public string place;
+        public string line;
+        public string hand;
+        public bool each;
+        public int bubble;
+        public bool bottom;
+        public float offset;
+        public float offsetX;
+        public string left;
+        public string center;
+        public string right;
+        public bool alternate;
+        public string force;
     }
 
     [Serializable]
     public class EventDef
     {
         public string id;
-        public string[] steps;
+        public EventStep[] steps;
         public string step;
-        public EventTransition[] transitions;
-        public DialogRule[] rules;
     }
 
     [Serializable]

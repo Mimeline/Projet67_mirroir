@@ -3109,6 +3109,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   target: {fileID: 1999000000000000002}
   disabledIn:
-  - wreck
-  - damaged
-  - random_boxes
+  - '*'

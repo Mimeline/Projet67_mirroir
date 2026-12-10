@@ -209,12 +209,7 @@ MonoBehaviour:
   target: {fileID: 0}
   hidden: {fileID: 282576881830838016}
   disabledIn:
-  - repair_box
-  - repair_garage
-  - repair_speedup
-  - sale
-  - scrap_box
-  - gift
+  - '*'
 --- !u!114 &6933820911967115434
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -230,8 +225,8 @@ MonoBehaviour:
   target: {fileID: 0}
   hidden: {fileID: 5547217881490696834}
   disabledIn:
-  - scrap_box
-  - repair_box
+  - scrap_*
+  - repair_*
 --- !u!1 &4792199843901160870
 GameObject:
   m_ObjectHideFlags: 0

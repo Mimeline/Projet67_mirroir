@@ -1,6 +1,6 @@
 // Main du dialogue : désigne un élément à toucher, en se posant au-dessus de lui (la pointe en bas) et en pulsant vers lui.
 // PointAt la montre sur des cibles, l'une après l'autre ; elle se dessine au-dessus de tout et verrouille les entrées sur la cible (InputFocus).
-// Quand la cible est touchée elle passe à la suivante, puis disparaît ; Hide la cache et libère les entrées.
+// Quand la cible est touchée elle passe à la suivante, puis disparaît ; Finished signale que la dernière a été touchée, même si le toucher change aussitôt de lieu et fait cacher la main ; Hide la cache et libère les entrées.
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
@@ -11,6 +11,8 @@ namespace Project.UI
     {
         [SerializeField] float amplitude = 10f;
         [SerializeField] float speed = 5f;
+
+        public static event System.Action Finished;
 
         readonly Queue<RectTransform> pending = new Queue<RectTransform>();
         RectTransform target;
@@ -33,10 +35,20 @@ namespace Project.UI
             {
                 pending.Enqueue(value);
             }
-            Next();
+            Next(false);
         }
 
         public void Hide()
+        {
+            var touched = target != null && pending.Count == 0 && InputFocus.Pressing;
+            Stop();
+            if (touched)
+            {
+                Finished?.Invoke();
+            }
+        }
+
+        void Stop()
         {
             pending.Clear();
             target = null;
@@ -44,11 +56,15 @@ namespace Project.UI
             gameObject.SetActive(false);
         }
 
-        void Next()
+        void Next(bool touched)
         {
             if (pending.Count == 0)
             {
-                Hide();
+                Stop();
+                if (touched)
+                {
+                    Finished?.Invoke();
+                }
                 return;
             }
             target = pending.Dequeue();
@@ -64,7 +80,7 @@ namespace Project.UI
             }
             if (!InputFocus.Locked)
             {
-                Next();
+                Next(true);
                 return;
             }
             var corners = new Vector3[4];
