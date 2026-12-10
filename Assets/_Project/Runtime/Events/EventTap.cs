@@ -42,7 +42,7 @@ namespace Project.Events
             room = index;
         }
 
-        async void Update()
+        void Update()
         {
             var step = EventSteps.Step;
             var pointer = Pointer.current;
@@ -53,7 +53,7 @@ namespace Project.Events
             var place = screen != "" ? screen : "room:" + room;
             if (place == step.place)
             {
-                await EventSteps.Advance(step.step);
+                EventSteps.Advance(step.step);
             }
         }
     }

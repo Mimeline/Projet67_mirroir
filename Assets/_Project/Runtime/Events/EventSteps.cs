@@ -3,7 +3,6 @@
 // Elle se valide quand la main a fini ses cibles (interaction forcée) ; sans main, EventTap la valide au tap.
 using System;
 using Project.Network;
-using Project.Save;
 using Project.UI;
 using UnityEngine;
 
@@ -84,36 +83,53 @@ namespace Project.Events
             }
         }
 
-        public static async Awaitable Advance(string finished)
+        public static void Advance(string finished)
         {
             var active = Active;
-            if (active == null)
+            if (active == null || active.step != finished)
             {
                 return;
             }
-            try
+            active.step = Following(active, finished);
+            Changed?.Invoke();
+            EventSync.Send(active.id, finished);
+        }
+
+        public static void Settle(string eventId, string step)
+        {
+            foreach (var definition in Definitions)
             {
-                var reply = await Api.Post<EventAdvanceReply>("/events/advance", new EventAdvance
+                if (definition.id == eventId && definition.step != step)
                 {
-                    @event = active.id,
-                    step = finished
-                });
-                active.step = reply.step;
-                SaveSync.Apply(reply.save);
-                Changed?.Invoke();
-            }
-            catch (ApiException error)
-            {
-                Debug.LogWarning("Event : étape refusée (" + error.Code + ")");
+                    definition.step = step;
+                    Changed?.Invoke();
+                }
             }
         }
 
-        static async void OnHandFinished()
+        static string Following(EventDef definition, string finished)
+        {
+            for (var index = 0; index < definition.steps.Length; index++)
+            {
+                if (definition.steps[index].step != finished)
+                {
+                    continue;
+                }
+                if (!string.IsNullOrEmpty(definition.steps[index].next))
+                {
+                    return definition.steps[index].next;
+                }
+                return index + 1 < definition.steps.Length ? definition.steps[index + 1].step : Done;
+            }
+            return Done;
+        }
+
+        static void OnHandFinished()
         {
             var step = Step;
             if (step != null && !string.IsNullOrEmpty(step.hand))
             {
-                await Advance(step.step);
+                Advance(step.step);
             }
         }
 
