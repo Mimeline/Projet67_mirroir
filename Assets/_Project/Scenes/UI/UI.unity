@@ -522,6 +522,22 @@ MonoBehaviour:
     bottom: 1
     offset: 90
     offsetX: 0
+  - place: room:3
+    situation: 
+    variants:
+    - context: sale
+      situation: tuto_go_sale
+      handTarget: Frame/Column/BottomBar/Tabs/Vente
+    handTarget: 
+    handEach: 0
+    left: 
+    center: 
+    right: Frank
+    alternate: 0
+    bubble: 0
+    bottom: 1
+    offset: 90
+    offsetX: 0
   - place: fiche
     situation: 
     variants:
@@ -543,7 +559,7 @@ MonoBehaviour:
     variants:
     - context: repair_speedup
       situation: tuto_speedup
-      handTarget: Screens/reparateur/Column/Body/Panel 1/Cta 2
+      handTarget: Screens/reparateur/Column/Body/Panel 1/Cta 2;Screens/reparateur/Column/Back 1
     handTarget: 
     handEach: 0
     left: 
