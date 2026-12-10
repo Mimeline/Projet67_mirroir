@@ -1,0 +1,7 @@
+# Focus
+
+Le verrou d'entrée de l'interface.
+
+- `InputFocus.cs` : `Lock(cible)` ne laisse passer que les appuis sur la cible (filtre de raycast posé sur le canvas, et `Blocking` lu par le glissement des pièces) ; `Release()` le lève ; il se lève aussi dès que la cible est touchée.
+
+Pourquoi : quand une action est désignée au joueur, c'est la seule qu'il peut faire ; le comportement est le même partout, il ne se refait pas bouton par bouton.

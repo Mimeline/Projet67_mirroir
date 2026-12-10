@@ -31,7 +31,8 @@ namespace Project.UI
 
         void Update()
         {
-            Go(current + swipe.Poll());
+            var step = swipe.Poll();
+            Go(InputFocus.Blocking ? current : current + step);
             scroll = Mathf.Lerp(scroll, current, speed * Time.deltaTime);
             Place();
         }
