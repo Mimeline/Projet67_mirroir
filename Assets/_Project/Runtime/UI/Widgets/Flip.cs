@@ -1,4 +1,4 @@
-// Bascule entre deux objets : carton fermé ou ouvert, réglage actif ou non.
+// Bascule entre deux objets (le premier est facultatif) : carton fermé ou ouvert, réglage actif ou non.
 // Un bouton l'appelle par son événement onClick.
 using UnityEngine;
 
@@ -17,8 +17,16 @@ namespace Project.UI
 
         public void Toggle()
         {
-            first.SetActive(!first.activeSelf);
-            if (second != null) second.SetActive(!second.activeSelf);
+            Switch(first);
+            Switch(second);
+        }
+
+        static void Switch(GameObject target)
+        {
+            if (target != null)
+            {
+                target.SetActive(!target.activeSelf);
+            }
         }
     }
 }
