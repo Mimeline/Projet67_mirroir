@@ -59,6 +59,10 @@ namespace Project.UI
             {
                 hand.Hide();
             }
+            else if (rule.handEach)
+            {
+                hand.PointAtEach((RectTransform)target);
+            }
             else
             {
                 hand.PointAt((RectTransform)target);

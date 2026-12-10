@@ -1,5 +1,7 @@
 // Main du dialogue : désigne un élément à toucher, en se posant au-dessus de lui (la pointe en bas) et en pulsant vers lui.
-// PointAt la montre et verrouille les entrées sur la cible (InputFocus), Hide la cache et les libère ; elle disparaît quand la cible est touchée.
+// PointAt la montre sur une cible, PointAtEach sur les enfants d'un élément l'un après l'autre ; elle verrouille les entrées sur la cible (InputFocus).
+// Quand la cible est touchée elle passe à la suivante, puis disparaît ; Hide la cache et libère les entrées.
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace Project.UI
@@ -9,20 +11,44 @@ namespace Project.UI
         [SerializeField] float amplitude = 10f;
         [SerializeField] float speed = 5f;
 
+        readonly Queue<RectTransform> pending = new Queue<RectTransform>();
         RectTransform target;
 
         public void PointAt(RectTransform value)
         {
-            target = value;
-            InputFocus.Lock(value);
-            gameObject.SetActive(true);
+            pending.Clear();
+            pending.Enqueue(value);
+            Next();
+        }
+
+        public void PointAtEach(RectTransform parent)
+        {
+            pending.Clear();
+            foreach (RectTransform child in parent)
+            {
+                pending.Enqueue(child);
+            }
+            Next();
         }
 
         public void Hide()
         {
+            pending.Clear();
             target = null;
             InputFocus.Release();
             gameObject.SetActive(false);
+        }
+
+        void Next()
+        {
+            if (pending.Count == 0)
+            {
+                Hide();
+                return;
+            }
+            target = pending.Dequeue();
+            InputFocus.Lock(target);
+            gameObject.SetActive(true);
         }
 
         void LateUpdate()
@@ -33,7 +59,7 @@ namespace Project.UI
             }
             if (!InputFocus.Locked)
             {
-                Hide();
+                Next();
                 return;
             }
             var corners = new Vector3[4];

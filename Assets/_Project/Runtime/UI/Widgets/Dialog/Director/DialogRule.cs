@@ -18,6 +18,7 @@ namespace Project.UI
         public string situation;
         public DialogVariant[] variants;
         public string handTarget;
+        public bool handEach;
         public string left;
         public string center;
         public string right;
