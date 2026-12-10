@@ -37,7 +37,6 @@ namespace Project.Mailbox
             SaveSync.Changed += OnChange;
             EventSteps.Changed -= Refresh;
             EventSteps.Changed += Refresh;
-            Refresh();
         }
 
         static void OnChange(SaveState state)
