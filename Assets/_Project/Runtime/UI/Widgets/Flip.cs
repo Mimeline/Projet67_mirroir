@@ -15,6 +15,22 @@ namespace Project.UI
             second = secondObject;
         }
 
+        public bool Flipped
+        {
+            get
+            {
+                return second != null && second.activeSelf;
+            }
+        }
+
+        public void Close()
+        {
+            if (second != null)
+            {
+                second.SetActive(false);
+            }
+        }
+
         public void Toggle()
         {
             Switch(first);
