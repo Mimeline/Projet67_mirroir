@@ -20,7 +20,7 @@ namespace Project.Save
 
         public static async Awaitable SyncAtStartup()
         {
-            Current = LocalSave.Read();
+            Current = Application.isEditor ? null : LocalSave.Read();
             if (Current != null) Changed?.Invoke(Current);
             await Refresh();
         }

@@ -4,7 +4,7 @@ Sauvegarde de jeu : un fichier local (`save.json`, dans `Application.persistentD
 
 - `SaveData.cs` : le document de jeu (`coins`, `gems`, `level`, `boxes`, `cars`, `items`, `flags`), les classes `SaveCar`, `SaveItem`, `SaveFlag` (une liste de `key`/`value`, JsonUtility ne gère pas les dictionnaires) et `SaveState` (`version`, `hash`, `data`) : la réponse de `GET /save`, gardée telle quelle dans le fichier local.
 - `LocalSave.cs` : lecture de `save.json` (absent ou illisible : `null`), écriture atomique (fichier `.tmp` puis remplacement).
-- `SaveSync.cs` : `SyncAtStartup()`, `Refresh()`, `Apply(state)`, `Current`, `Changed`.
+- `SaveSync.cs` (dans l'éditeur, le cache local est ignoré : le compte éditeur repart de zéro) : `SyncAtStartup()`, `Refresh()`, `Apply(state)`, `Current`, `Changed`.
 
 ## Qui fait quoi
 

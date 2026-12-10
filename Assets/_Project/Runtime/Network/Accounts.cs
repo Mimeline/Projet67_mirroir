@@ -1,4 +1,5 @@
 // Le joueur côté serveur : invité au premier lancement, création de compte, connexion, profil.
+// Dans l'éditeur, EnsurePlayer prend le compte éditeur du serveur, remis à zéro à chaque Play : le tuto se rejoue sans fin.
 // Providers dit quels modes de connexion sont disponibles (Google et Apple prévus, grisés tant qu'ils sont faux).
 using UnityEngine;
 
@@ -8,6 +9,11 @@ namespace Project.Network
     {
         public static async Awaitable EnsurePlayer()
         {
+            if (Application.isEditor)
+            {
+                Session.Save(await Api.Post<TokenReply>("/account/editor", new Empty()));
+                return;
+            }
             if (Session.HasToken) return;
             Session.Save(await Api.Post<TokenReply>("/players", new Empty()));
         }
