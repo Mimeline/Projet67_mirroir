@@ -268,6 +268,66 @@
                 "",
                 "[Contexte : pièce Box, après l'épave mise à la casse. Frank offre une deuxième box gratuite, la bonne voiture, à ouvrir avec le même bouton.]"
             ]
+        },
+        {
+            "cells": [
+                "msg_tuto_gift",
+                "title",
+                "Frank",
+                "",
+                "",
+                "[Contexte : titre du message de Frank qui offre le pack de 3 box.]"
+            ]
+        },
+        {
+            "cells": [
+                "msg_tuto_gift",
+                "body",
+                "Frank",
+                "",
+                "",
+                "[Contexte : texte du message de Frank qui offre le pack de 3 box au joueur, à récupérer ici.]"
+            ]
+        },
+        {
+            "cells": [
+                "tuto_open_menu",
+                "a",
+                "Frank",
+                "",
+                "",
+                "[Contexte : pièce Box, cadeau. Frank dit d'ouvrir le menu du profil, où se trouve la messagerie.]"
+            ]
+        },
+        {
+            "cells": [
+                "tuto_open_mail",
+                "a",
+                "Frank",
+                "",
+                "",
+                "[Contexte : menu du profil, cadeau. Frank montre la messagerie.]"
+            ]
+        },
+        {
+            "cells": [
+                "tuto_pick_mail",
+                "a",
+                "Frank",
+                "",
+                "",
+                "[Contexte : liste de la messagerie. Frank montre son message.]"
+            ]
+        },
+        {
+            "cells": [
+                "tuto_claim_mail",
+                "a",
+                "Frank",
+                "",
+                "",
+                "[Contexte : message du cadeau. Frank dit de récupérer le pack de 3 box.]"
+            ]
         }
     ]
 }

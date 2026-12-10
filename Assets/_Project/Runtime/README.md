@@ -8,3 +8,4 @@
 - `Sheets/` : données du Google Sheet (dialogues, poses, expressions), lues dans leurs JSON de `StreamingAssets/Sheets/`.
 - `UI/` : maquette « dépôt en coupe » (pièces, navigation, bulle de dialogue).
 - `Tuto/` : tuto du début (étape lue dans la sauvegarde).
+- `Messages/` : la messagerie (boîte du joueur, liste, détail, pastille), accessible par le menu du profil.
