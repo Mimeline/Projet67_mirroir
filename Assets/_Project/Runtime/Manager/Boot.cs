@@ -17,9 +17,9 @@ namespace Project.Manager
         {
             if (UnityEngine.SceneManagement.SceneManager.sceneCount > 1) return;
             var scenes = GetComponent<SceneManager>();
-            await scenes.Load(SceneNames.EnviroLobby);
-            scenes.Activate(SceneNames.EnviroLobby);
-            await scenes.Load(SceneNames.UiLobby);
+            await scenes.Load(SceneNames.Enviro);
+            scenes.Activate(SceneNames.Enviro);
+            await scenes.Load(SceneNames.Ui);
         }
     }
 }

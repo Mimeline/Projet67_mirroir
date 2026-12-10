@@ -13,8 +13,8 @@ namespace Tools.Scenes
         public static void Build()
         {
             if (!File.Exists(SceneNames.Root)) SceneFactories.CreateBoot();
-            if (!File.Exists(SceneNames.EnviroLobby)) SceneFactories.CreateEnviro();
-            if (!File.Exists(SceneNames.UiLobby)) SceneFactories.CreateUi();
+            if (!File.Exists(SceneNames.Enviro)) SceneFactories.CreateEnviro();
+            if (!File.Exists(SceneNames.Ui)) SceneFactories.CreateUi();
             AssetDatabase.SaveAssets();
             Register();
         }

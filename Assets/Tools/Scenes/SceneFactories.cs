@@ -32,7 +32,7 @@ namespace Tools.Scenes
             var sun = new GameObject("Directional Light").AddComponent<Light>();
             sun.type = LightType.Directional;
             sun.transform.rotation = Quaternion.Euler(50f, -30f, 0f);
-            Save(scene, SceneNames.EnviroLobby);
+            Save(scene, SceneNames.Enviro);
         }
 
         public static void CreateUi()
@@ -41,7 +41,7 @@ namespace Tools.Scenes
             var canvas = new GameObject("Canvas", typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
             canvas.GetComponent<Canvas>().renderMode = RenderMode.ScreenSpaceOverlay;
             new GameObject("EventSystem", typeof(EventSystem), typeof(InputSystemUIInputModule));
-            Save(scene, SceneNames.UiLobby);
+            Save(scene, SceneNames.Ui);
         }
 
         static void Save(Scene scene, string path)
