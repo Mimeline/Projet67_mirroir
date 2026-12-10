@@ -163,6 +163,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2384287256741867016}
   - component: {fileID: 3500136359282565431}
+  - component: {fileID: 6933820911967115434}
   m_Layer: 0
   m_Name: Room Garage
   m_TagString: Untagged
@@ -214,6 +215,23 @@ MonoBehaviour:
   - sale
   - scrap_box
   - gift
+--- !u!114 &6933820911967115434
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4334072185596504498}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8dd4c6d798404df78c0fbebcb64e5db9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  target: {fileID: 0}
+  hidden: {fileID: 5547217881490696834}
+  disabledIn:
+  - scrap_box
+  - repair_box
 --- !u!1 &4792199843901160870
 GameObject:
   m_ObjectHideFlags: 0
