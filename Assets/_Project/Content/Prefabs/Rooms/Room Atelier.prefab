@@ -482,7 +482,7 @@ GameObject:
   - component: {fileID: 602035442212616043}
   - component: {fileID: 2764409580594214580}
   - component: {fileID: 2874729342374744291}
-  - component: {fileID: 5913014401921386278}
+  - component: {fileID: 738676526845675638}
   m_Layer: 0
   m_Name: Lift
   m_TagString: Untagged
@@ -607,21 +607,6 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
---- !u!114 &5913014401921386278
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2429555158132295996}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3fd5eed0c3af7a607a3144bb57ff0481, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  kind: 2
-  screen: 
-  room: 1
 --- !u!1 &2946382149202417830
 GameObject:
   m_ObjectHideFlags: 0
@@ -1040,7 +1025,6 @@ GameObject:
   - component: {fileID: 6303575124403529140}
   - component: {fileID: 5520124078685047864}
   - component: {fileID: 5404595473352152099}
-  - component: {fileID: 2884203684070513996}
   m_Layer: 0
   m_Name: Lift
   m_TagString: Untagged
@@ -1063,6 +1047,7 @@ RectTransform:
   - {fileID: 7522377589398304242}
   - {fileID: 4522137910214043737}
   - {fileID: 3552930012056295998}
+  - {fileID: 269745107718592866}
   m_Father: {fileID: 4423425702923428007}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.26966292, y: 1}
@@ -1152,21 +1137,6 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
---- !u!114 &2884203684070513996
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4139509172568467502}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3fd5eed0c3af7a607a3144bb57ff0481, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  kind: 0
-  screen: reparateur
-  room: 0
 --- !u!1 &4351408381034403910
 GameObject:
   m_ObjectHideFlags: 0
@@ -1976,7 +1946,6 @@ GameObject:
   - component: {fileID: 8769077824185208158}
   - component: {fileID: 4624808387942366507}
   - component: {fileID: 6122683129234222689}
-  - component: {fileID: 7649355479136072781}
   m_Layer: 0
   m_Name: Time
   m_TagString: Untagged
@@ -2057,20 +2026,6 @@ MonoBehaviour:
   m_EffectColor: {r: 1, g: 0.77254903, b: 0.19215687, a: 1}
   m_EffectDistance: {x: 2, y: -2}
   m_UseGraphicAlpha: 0
---- !u!114 &7649355479136072781
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8970861256399409832}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d9b3f6626294d681daac001c6c96e7e0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  label: {fileID: 8116188494095340907}
-  seconds: 134
 --- !u!1001 &284074533204424212
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3301,4 +3256,51 @@ RectTransform:
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 5609617981593463682, guid: 076b4bba9efbb439eab6772dd9826cd9, type: 3}
   m_PrefabInstance: {fileID: 8977689225455545089}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &738676526845675638
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2429555158132295996}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb2e8ae7d7184c2f9a9e34bf7ac358a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  slotNumber: 1
+  busyView: {fileID: 4139509172568467502}
+  freeLabel: {fileID: 3285817638386411619}
+  timeLabel: {fileID: 8116188494095340907}
+--- !u!1001 &658202388058535072
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 5611773216303315208}
+    m_Modifications:
+    - target: {fileID: 5296661142824721862, guid: 9aced626bb4246b8c889953d0de9696e, type: 3}
+      propertyPath: m_Name
+      value: Speedup
+      objectReference: {fileID: 0}
+    - target: {fileID: 6121956208335071511, guid: 9aced626bb4246b8c889953d0de9696e, type: 3}
+      propertyPath: m_Text
+      value: "Acc\xE9l\xE9rer : 5 gems"
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 9aced626bb4246b8c889953d0de9696e, type: 3}
+--- !u!1 &386008462741708542 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5296661142824721862, guid: 9aced626bb4246b8c889953d0de9696e, type: 3}
+  m_PrefabInstance: {fileID: 658202388058535072}
+  m_PrefabAsset: {fileID: 0}
+--- !u!224 &269745107718592866 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 7461022185561118080, guid: 9aced626bb4246b8c889953d0de9696e, type: 3}
+  m_PrefabInstance: {fileID: 658202388058535072}
   m_PrefabAsset: {fileID: 0}

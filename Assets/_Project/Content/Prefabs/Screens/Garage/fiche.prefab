@@ -2258,31 +2258,13 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 5296661142824721862, guid: 9aced626bb4246b8c889953d0de9696e, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 2424707636180013967}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 9aced626bb4246b8c889953d0de9696e, type: 3}
 --- !u!1 &2010862641136938436 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 5296661142824721862, guid: 9aced626bb4246b8c889953d0de9696e, type: 3}
   m_PrefabInstance: {fileID: 5938420331478560770}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &2424707636180013967
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2010862641136938436}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3fd5eed0c3af7a607a3144bb57ff0481, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  kind: 0
-  screen: reparateur
-  room: 0
 --- !u!224 &3883054995046753666 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 7461022185561118080, guid: 9aced626bb4246b8c889953d0de9696e, type: 3}

@@ -10,3 +10,4 @@
 - `Events/` : les events du serveur (le tuto du début) : une étape = un lieu, une réplique, une action.
 - `Boxes/` : la réserve de box (le cadeau du tuto) et leur ouverture une à une.
 - `Messages/` : la messagerie (boîte du joueur, liste, détail, pastille), accessible par le menu du profil.
+- `Repairs/` : les réparations du poste 1 de l'Atelier (départ, accélération, minuteur lié à la sauvegarde).
