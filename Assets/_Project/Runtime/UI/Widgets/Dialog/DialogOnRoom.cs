@@ -2,7 +2,7 @@
 // Avec une situation, la réplique vient du Sheet ; sans, la bulle garde son texte.
 using UnityEngine;
 
-namespace Project.Lobby
+namespace Project.UI
 {
     [RequireComponent(typeof(Dialog))]
     public class DialogOnRoom : MonoBehaviour

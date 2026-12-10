@@ -226,7 +226,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 6203680728985799117}
-        m_TargetAssemblyTypeName: Project.Lobby.Flip, Project.Runtime
+        m_TargetAssemblyTypeName: Project.UI.Flip, Project.Runtime
         m_MethodName: Toggle
         m_Mode: 1
         m_Arguments:

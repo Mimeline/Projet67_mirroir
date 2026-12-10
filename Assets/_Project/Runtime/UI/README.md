@@ -1,4 +1,4 @@
-# Lobby
+# UI
 
 Comportements de la maquette « dépôt en coupe » : changer de pièce, ouvrir un écran, basculer deux états.
 

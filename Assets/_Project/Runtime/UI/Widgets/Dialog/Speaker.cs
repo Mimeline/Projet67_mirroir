@@ -5,7 +5,7 @@ using Project.Sheets;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace Project.Lobby
+namespace Project.UI
 {
     public class Speaker : MonoBehaviour
     {

@@ -2,7 +2,7 @@
 // Retrouve les écrans (ScreenPage) dans la scène ; le cadre et le menu sont posés par la scène.
 using UnityEngine;
 
-namespace Project.Lobby
+namespace Project.UI
 {
     public class ScreenRouter : MonoBehaviour
     {

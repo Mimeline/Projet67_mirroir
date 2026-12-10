@@ -1308,7 +1308,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8393966312962409789, guid: 9aced626bb4246b8c889953d0de9696e, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
-      value: Project.Lobby.Flip, Project.Runtime
+      value: Project.UI.Flip, Project.Runtime
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -1684,7 +1684,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8393966312962409789, guid: 9aced626bb4246b8c889953d0de9696e, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
-      value: Project.Lobby.Flip, Project.Runtime
+      value: Project.UI.Flip, Project.Runtime
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -1888,7 +1888,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 18382165205683718, guid: dc861591add2ec75c976ac59de3b5e1d, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
-      value: Project.Lobby.Flip, Project.Runtime
+      value: Project.UI.Flip, Project.Runtime
       objectReference: {fileID: 0}
     - target: {fileID: 875675949591554886, guid: dc861591add2ec75c976ac59de3b5e1d, type: 3}
       propertyPath: m_Text
@@ -2152,7 +2152,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 18382165205683718, guid: dc861591add2ec75c976ac59de3b5e1d, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
-      value: Project.Lobby.Flip, Project.Runtime
+      value: Project.UI.Flip, Project.Runtime
       objectReference: {fileID: 0}
     - target: {fileID: 875675949591554886, guid: dc861591add2ec75c976ac59de3b5e1d, type: 3}
       propertyPath: m_Text

@@ -1,7 +1,7 @@
 // Fondu avec léger zoom d'un objet à CanvasGroup : Set(true) l'affiche, Set(false) le cache.
 using UnityEngine;
 
-namespace Project.Lobby
+namespace Project.UI
 {
     public class Fade : MonoBehaviour
     {

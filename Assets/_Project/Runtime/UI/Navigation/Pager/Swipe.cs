@@ -3,7 +3,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-namespace Project.Lobby
+namespace Project.UI
 {
     public class Swipe
     {

@@ -2,7 +2,7 @@
 // Un bouton l'appelle par son événement onClick.
 using UnityEngine;
 
-namespace Project.Lobby
+namespace Project.UI
 {
     public class Flip : MonoBehaviour
     {

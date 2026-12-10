@@ -3,7 +3,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace Project.Lobby
+namespace Project.UI
 {
     [RequireComponent(typeof(Button))]
     public class NavAction : MonoBehaviour

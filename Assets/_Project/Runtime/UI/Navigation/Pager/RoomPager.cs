@@ -3,7 +3,7 @@
 using System;
 using UnityEngine;
 
-namespace Project.Lobby
+namespace Project.UI
 {
     public class RoomPager : MonoBehaviour
     {

@@ -2,7 +2,7 @@
 // Le routeur retrouve seul les écrans de la scène, même rangés dans des prefabs.
 using UnityEngine;
 
-namespace Project.Lobby
+namespace Project.UI
 {
     public class ScreenPage : MonoBehaviour
     {

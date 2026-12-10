@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace Project.Lobby
+namespace Project.UI
 {
     public class PagerTabs : MonoBehaviour
     {
