@@ -25,7 +25,7 @@ namespace Project.UI
 
         void OnEnable()
         {
-            Select(selected);
+            Paint(selected);
         }
 
         public int Selected
@@ -39,13 +39,18 @@ namespace Project.UI
         public void Select(int index)
         {
             selected = index;
+            Paint(index);
+            Changed?.Invoke(index);
+        }
+
+        void Paint(int index)
+        {
             for (var option = 0; option < options.Length; option++)
             {
                 var chosen = option == index;
                 options[option].targetGraphic.color = chosen ? Palette.Gold : Palette.Secondary;
                 options[option].GetComponentInChildren<Text>().color = chosen ? Palette.OnGold : Palette.OnSecondary;
             }
-            Changed?.Invoke(index);
         }
     }
 }

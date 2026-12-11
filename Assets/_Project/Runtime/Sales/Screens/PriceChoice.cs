@@ -44,6 +44,7 @@ namespace Project.Sales.Screens
                 error);
             if (failure == null)
             {
+                EventCursor.AdvanceAt(ScreenName);
                 ScreenRouter.Instance.Back(garageRoom);
             }
         }

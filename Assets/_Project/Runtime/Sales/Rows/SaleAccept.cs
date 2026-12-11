@@ -27,13 +27,25 @@ namespace Project.Sales.Rows
             {
                 return;
             }
-            await ActionRun.Run(
+            var failure = await ActionRun.Run(
                 EventGate.Watch(SalesCalls.Accept(
                     sale.car,
                     offer.buyer)),
                 GetComponent<Button>(),
                 loading,
                 error);
+            if (failure == null)
+            {
+                Lock();
+            }
+        }
+
+        void Lock()
+        {
+            foreach (var button in transform.parent.GetComponentsInChildren<Button>())
+            {
+                button.interactable = false;
+            }
         }
 
         static SaveOffer FirstOffer(SaveSale sale)

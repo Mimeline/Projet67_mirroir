@@ -3,6 +3,7 @@
     "rootNamespace": "Project.Tests",
     "references": [
         "Project.Runtime",
+        "UnityEngine.UI",
         "UnityEngine.TestRunner",
         "UnityEditor.TestRunner"
     ],
