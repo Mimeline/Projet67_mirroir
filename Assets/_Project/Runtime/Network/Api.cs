@@ -1,5 +1,5 @@
 // Appels HTTP au serveur du jeu : JSON en entrée et en sortie, jeton du joueur s'il existe.
-// Une réponse en erreur lève ApiException avec le code renvoyé par le serveur.
+// Toute erreur (réponse en erreur, délai dépassé, réponse illisible) lève ApiException.
 using System;
 using System.Text;
 using UnityEngine;
@@ -7,37 +7,31 @@ using UnityEngine.Networking;
 
 namespace Project.Network
 {
-    public class ApiException : Exception
-    {
-        public readonly long Status;
-        public readonly string Code;
-
-        public ApiException(long status, string code) : base($"{status} {code}")
-        {
-            Status = status;
-            Code = code;
-        }
-    }
-
     public static class Api
     {
-        public static string BaseUrl = "https://gamesrv.selixy.dev";
+        const int TimeoutSeconds = 10;
 
-        public static Awaitable<T> Get<T>(string path) => Send<T>(path, UnityWebRequest.kHttpVerbGET, null);
+        public static string BaseUrl = "";
 
-        public static Awaitable<T> Post<T>(string path, object body)
+        public static async Awaitable<T> Get<T>(string path)
         {
-            return Send<T>(path, UnityWebRequest.kHttpVerbPOST, JsonUtility.ToJson(body));
+            return Parse<T>(await Text(path, UnityWebRequest.kHttpVerbGET, null));
         }
 
-        public static Awaitable<T> PostJson<T>(string path, string json)
+        public static async Awaitable<T> Post<T>(string path, object body)
         {
-            return Send<T>(path, UnityWebRequest.kHttpVerbPOST, json);
+            return Parse<T>(await Text(path, UnityWebRequest.kHttpVerbPOST, JsonUtility.ToJson(body)));
         }
 
-        static async Awaitable<T> Send<T>(string path, string method, string json)
+        public static async Awaitable<T> PostJson<T>(string path, string json)
+        {
+            return Parse<T>(await Text(path, UnityWebRequest.kHttpVerbPOST, json));
+        }
+
+        public static async Awaitable<string> Text(string path, string method, string json)
         {
             using var request = new UnityWebRequest(BaseUrl + path, method);
+            request.timeout = TimeoutSeconds;
             request.downloadHandler = new DownloadHandlerBuffer();
             if (json != null)
             {
@@ -46,16 +40,20 @@ namespace Project.Network
             }
             if (Session.HasToken) request.SetRequestHeader("Authorization", $"Bearer {Session.Token}");
             await request.SendWebRequest();
-            if (request.result != UnityWebRequest.Result.Success) throw Failure(request);
-            return JsonUtility.FromJson<T>(request.downloadHandler.text);
+            if (request.result != UnityWebRequest.Result.Success) throw ApiException.From(request);
+            return request.downloadHandler.text;
         }
 
-        static ApiException Failure(UnityWebRequest request)
+        static T Parse<T>(string text)
         {
-            var text = request.downloadHandler?.text;
-            var json = !string.IsNullOrEmpty(text) && text.TrimStart().StartsWith("{");
-            var code = json ? JsonUtility.FromJson<ErrorReply>(text).error : request.error;
-            return new ApiException(request.responseCode, code);
+            try
+            {
+                return JsonUtility.FromJson<T>(text);
+            }
+            catch (ArgumentException)
+            {
+                throw new ApiException(0, "invalid_response");
+            }
         }
     }
 }

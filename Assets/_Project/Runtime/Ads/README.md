@@ -8,7 +8,7 @@ Pubs du jeu : interstitielles, pubs récompensées et annonces maison. Le fourni
 - `AdResult.cs` : résultat d'une pub récompensée (`completed`, `nonce`, `signature`).
 - `FakeAdProvider.cs` : fournisseur factice, sans compte de régie : chaque pub attend une seconde et se termine, avec un nonce aléatoire et une signature vide.
 
-Les messages JSON des pubs sont dans `Network/Messages.cs` (fin du fichier).
+Les messages JSON des pubs sont dans `Json/AdsJson.cs`.
 
 ## Pourquoi
 

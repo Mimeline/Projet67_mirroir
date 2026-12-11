@@ -1,6 +1,7 @@
 // Composant de l'objet Boot : lien avec le serveur du jeu. Au démarrage, crée l'invité si besoin
-// et cale l'horloge du jeu sur celle du serveur, qui fait foi pour le temps réel.
+// et cale l'horloge du jeu sur celle du serveur. Chaque étape qui échoue est réessayée à délai croissant.
 using System;
+using Project.Common.Clock;
 using Project.Network;
 using Project.Save;
 using UnityEngine;
@@ -9,22 +10,16 @@ namespace Project.Manager
 {
     public class NetworkManager : MonoBehaviour
     {
+        const float FirstDelaySeconds = 2f;
+        const float MaxDelaySeconds = 30f;
+
         public static NetworkManager Instance { get; private set; }
 
         [SerializeField] string serverUrl = "https://gamesrv.selixy.dev";
 
-        long clockOffsetMs;
-
         public bool Connected { get; private set; }
 
-        public DateTime ServerNow
-        {
-            get
-            {
-                var now = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds() + clockOffsetMs;
-                return DateTimeOffset.FromUnixTimeMilliseconds(now).UtcDateTime;
-            }
-        }
+        public DateTime ServerNow => ServerClock.Now;
 
         void Awake()
         {
@@ -34,40 +29,31 @@ namespace Project.Manager
 
         async void Start()
         {
+            await Attempt(ClockSync.Run);
+            await Attempt(Online);
+            await SaveSync.SyncAtStartup();
+        }
+
+        async Awaitable Online()
+        {
+            await Accounts.EnsurePlayer();
+            Connected = true;
+            await Attempt(Ads.Ads.LoadConfig);
+            await Attempt(Events.EventSteps.Load);
+        }
+
+        async Awaitable Attempt(Func<Awaitable> step, float delay = 0f)
+        {
+            if (delay > 0f) await Awaitable.WaitForSecondsAsync(delay);
+            if (this == null) return;
             try
             {
-                await SyncClock();
-                await Accounts.EnsurePlayer();
-                if (Session.HasToken) await CheckSession();
-                Connected = true;
-                await Ads.Ads.LoadConfig();
-                await Events.EventSteps.Load();
+                await step();
             }
             catch (ApiException error)
             {
                 Debug.LogWarning($"Connexion au serveur incomplète : {error.Message}");
-            }
-            await SaveSync.SyncAtStartup();
-        }
-
-        public async Awaitable SyncClock()
-        {
-            var sent = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
-            var reply = await Api.Get<TimeReply>("/time");
-            var received = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
-            clockOffsetMs = reply.unix_ms - (sent + received) / 2;
-        }
-
-        async Awaitable CheckSession()
-        {
-            try
-            {
-                await Accounts.Me();
-            }
-            catch (ApiException error) when (error.Status == 401)
-            {
-                Session.Clear();
-                await Accounts.EnsurePlayer();
+                _ = Attempt(step, delay == 0f ? FirstDelaySeconds : Mathf.Min(delay * 2f, MaxDelaySeconds));
             }
         }
     }

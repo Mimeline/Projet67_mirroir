@@ -1,4 +1,5 @@
 // Façade des pubs : charge la configuration du serveur, affiche les interstitielles dues et les récompensées.
+using Project.Ads.Json;
 using Project.Network;
 using Project.Save;
 using UnityEngine;
