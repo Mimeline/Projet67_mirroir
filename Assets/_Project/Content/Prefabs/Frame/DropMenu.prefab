@@ -130,6 +130,7 @@ GameObject:
   - component: {fileID: 541220802583009759}
   - component: {fileID: 5614257315320841085}
   - component: {fileID: 5525623111030460762}
+  - component: {fileID: 4798847643254579829}
   m_Layer: 0
   m_Name: Label 0
   m_TagString: Untagged
@@ -197,7 +198,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 1
     m_LineSpacing: 1
-  m_Text: Joueur_042
+  m_Text: Lorem ipsum
 --- !u!1 &1253892568259842309
 GameObject:
   m_ObjectHideFlags: 0
@@ -963,7 +964,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &7891204047359690841
 RectTransform:
   m_ObjectHideFlags: 0
@@ -2224,3 +2225,15 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 2655325133486673108, guid: 99cf55ad893e8c746b7cc1617b928d7e, type: 3}
   m_PrefabInstance: {fileID: 6839598698371966907}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &4798847643254579829
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 703378315335863332}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0d41ad2ba279421abd454d25b0410fea, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 

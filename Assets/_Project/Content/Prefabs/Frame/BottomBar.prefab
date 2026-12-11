@@ -255,7 +255,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &5933190788669009388
 RectTransform:
   m_ObjectHideFlags: 0
@@ -845,7 +845,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &8816384479287437130
 RectTransform:
   m_ObjectHideFlags: 0
@@ -1165,7 +1165,7 @@ MonoBehaviour:
   - {fileID: 4615810757348455725}
   - {fileID: 7057638909275264562}
   activeBackground: {r: 0.22, g: 0.22, b: 0.29, a: 1}
-  activeLabel: {r: 1, g: 0.77, b: 0.19, a: 1}
+  activeLabel: {r: 1, g: 0.77254903, b: 0.19215687, a: 1}
   idleLabel: {r: 1, g: 1, b: 1, a: 0.7}
 --- !u!1 &6481155698433981998
 GameObject:

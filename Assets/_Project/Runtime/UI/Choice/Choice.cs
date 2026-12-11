@@ -1,6 +1,7 @@
 // Choix entre plusieurs boutons : le bouton touché devient actif, les autres deviennent inactifs.
 // L'option de départ est réglée par selected ; Changed prévient à chaque sélection (index du bouton).
 using System;
+using Project.Common.Colors;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -10,8 +11,6 @@ namespace Project.UI
     {
         [SerializeField] Button[] options;
         [SerializeField] int selected;
-        [SerializeField] Color active = new Color(1f, 0.77254903f, 0.19215687f, 1f);
-        [SerializeField] Color idle = new Color(0.35f, 0.35f, 0.35f, 1f);
 
         public event Action<int> Changed;
 
@@ -42,7 +41,9 @@ namespace Project.UI
             selected = index;
             for (var option = 0; option < options.Length; option++)
             {
-                options[option].targetGraphic.color = option == index ? active : idle;
+                var chosen = option == index;
+                options[option].targetGraphic.color = chosen ? Palette.Gold : Palette.Secondary;
+                options[option].GetComponentInChildren<Text>().color = chosen ? Palette.OnGold : Palette.OnSecondary;
             }
             Changed?.Invoke(index);
         }

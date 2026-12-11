@@ -3,6 +3,7 @@
 - `Manager/` : gestionnaires des scènes et du jeu, démarrage.
 - `Performance/` : réglages de performance au démarrage.
 - `Network/` : appels au serveur du jeu (HTTP, JSON), session du joueur.
+- `Common/` : code partagé (`Clock/`, `Colors/`).
 - `Save/` : sauvegarde de jeu, fichier local et synchronisation avec le serveur.
 - `Ads/` : pubs (interstitielles, récompensées, annonces maison), fournisseur remplaçable.
 - `Sheets/` : données du Google Sheet (dialogues, poses, expressions), reçues du serveur (`GET /sheets`), qui lit le Sheet.

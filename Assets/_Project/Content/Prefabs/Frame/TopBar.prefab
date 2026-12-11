@@ -244,6 +244,7 @@ GameObject:
   - component: {fileID: 5316129365774904963}
   - component: {fileID: 2311057253977637904}
   - component: {fileID: 733137823026379271}
+  - component: {fileID: 6845353206579056833}
   m_Layer: 0
   m_Name: Label 1
   m_TagString: Untagged
@@ -311,7 +312,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: 90
+  m_Text: ''
 --- !u!114 &733137823026379271
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -596,6 +597,7 @@ GameObject:
   - component: {fileID: 5604190653587628942}
   - component: {fileID: 8902828565682728542}
   - component: {fileID: 3796236934852943785}
+  - component: {fileID: 6497342207888538962}
   m_Layer: 0
   m_Name: Label 0
   m_TagString: Untagged
@@ -663,7 +665,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: Niv. 3
+  m_Text: ''
 --- !u!1 &3881615566736607386
 GameObject:
   m_ObjectHideFlags: 0
@@ -947,6 +949,7 @@ GameObject:
   - component: {fileID: 2804796873418362660}
   - component: {fileID: 8628366345112886005}
   - component: {fileID: 1392730039805138614}
+  - component: {fileID: 8276161777220511002}
   m_Layer: 0
   m_Name: Label 1
   m_TagString: Untagged
@@ -1014,7 +1017,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: 1 250
+  m_Text: ''
 --- !u!114 &1392730039805138614
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1305,3 +1308,45 @@ MonoBehaviour:
   m_EffectColor: {r: 1, g: 0.77254903, b: 0.19215687, a: 1}
   m_EffectDistance: {x: 3, y: -3}
   m_UseGraphicAlpha: 0
+--- !u!114 &6845353206579056833
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2139429373425773875}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e3be73722c14430c871db6aefa7d13da, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  field: 1
+  prefix: 
+--- !u!114 &8276161777220511002
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5709284759313951695}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e3be73722c14430c871db6aefa7d13da, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  field: 0
+  prefix: 
+--- !u!114 &6497342207888538962
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3735753738077179219}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e3be73722c14430c871db6aefa7d13da, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  field: 2
+  prefix: 'Niv. '
