@@ -1,6 +1,7 @@
 // L'écran de révélation : la voiture tirée, avec son modèle, sa rareté, son état et l'état de ses quatre éléments.
 // Sans voiture tirée, l'écran passe à l'écran de fin à l'image suivante.
 using Project.Boxes.Opening.Data;
+using Project.Events;
 using Project.UI;
 using UnityEngine;
 using UnityEngine.UI;
@@ -9,6 +10,8 @@ namespace Project.Boxes.Opening.Screens
 {
     public class RevealScreen : MonoBehaviour
     {
+        public const string ScreenName = "revelation";
+
         [SerializeField] Text model;
         [SerializeField] Text rarity;
         [SerializeField] Text state;
@@ -22,6 +25,7 @@ namespace Project.Boxes.Opening.Screens
             var car = OpeningData.Car;
             if (car == null)
             {
+                EventCursor.AdvanceAt(ScreenName);
                 await Awaitable.NextFrameAsync();
                 if (this != null && isActiveAndEnabled)
                 {

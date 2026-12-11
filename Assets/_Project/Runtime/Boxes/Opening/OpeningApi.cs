@@ -4,6 +4,7 @@ using System;
 using Project.Boxes.Opening.Data;
 using Project.Events;
 using Project.Save;
+using Project.UI;
 using UnityEngine;
 
 namespace Project.Boxes.Opening
@@ -18,9 +19,14 @@ namespace Project.Boxes.Opening
     {
         public const string GarageFull = "garage_full";
         public const string NoOpening = "no_opening";
+        const int MaxHandFrames = 30;
 
         public static async Awaitable<string> Open(string source)
         {
+            for (var frame = 0; frame < MaxHandFrames && Hand.Busy; frame++)
+            {
+                await Awaitable.NextFrameAsync();
+            }
             await EventSync.Drained();
             var request = new OpenRequest
             {

@@ -34,13 +34,13 @@ RectTransform:
   - {fileID: 3631713279444107363}
   - {fileID: 6934380265409865367}
   - {fileID: 3503055516191416315}
-  m_Father: {fileID: 7729151536968626530}
+  m_Father: {fileID: 5966163194608636541}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: -82}
+  m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 164}
-  m_Pivot: {x: 0.5, y: 0.5}
+  m_Pivot: {x: 0.5, y: 1}
 --- !u!222 &8254438631573938486
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -563,8 +563,6 @@ MonoBehaviour:
   - {fileID: 2797920123776886731}
   - {fileID: 9086855108162856322}
   selected: 0
-  active: {r: 1, g: 0.77254903, b: 0.19215687, a: 1}
-  idle: {r: 0.35, g: 0.35, b: 0.35, a: 1}
 --- !u!1 &3065199574514758747
 GameObject:
   m_ObjectHideFlags: 0
@@ -595,7 +593,6 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 5107203195762979947}
   - {fileID: 2047396056341018481}
   - {fileID: 2835216754195918990}
   m_Father: {fileID: 4463218256165446594}
@@ -915,8 +912,6 @@ MonoBehaviour:
   - {fileID: 3792498543499349139}
   - {fileID: 725281080323214253}
   selected: 0
-  active: {r: 1, g: 0.77254903, b: 0.19215687, a: 1}
-  idle: {r: 0.35, g: 0.35, b: 0.35, a: 1}
 --- !u!1 &3941802218717519465
 GameObject:
   m_ObjectHideFlags: 0
@@ -1190,6 +1185,7 @@ RectTransform:
   - {fileID: 4463218256165446594}
   - {fileID: 3706380722768435832}
   - {fileID: 6059320451259951410}
+  - {fileID: 5107203195762979947}
   m_Father: {fileID: 4589356468570727366}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -1800,8 +1796,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 46}
-  m_SizeDelta: {x: 0, y: -92}
+  m_AnchoredPosition: {x: 0, y: -40}
+  m_SizeDelta: {x: 0, y: -264}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &7813041474694728494
 CanvasRenderer:

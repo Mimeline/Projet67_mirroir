@@ -1,5 +1,7 @@
 // Le déplacement dans les étapes d'un event : l'étape qui suit, et la validation par la main.
 
+using UnityEngine;
+
 namespace Project.Events
 {
     public static class EventCursor
@@ -33,10 +35,29 @@ namespace Project.Events
             return EventSteps.Done;
         }
 
-        internal static void OnHandFinished()
+        internal static async void OnHandFinished()
         {
             var step = EventSteps.Step;
-            if (step != null && !string.IsNullOrEmpty(step.hand))
+            if (step == null || string.IsNullOrEmpty(step.hand))
+            {
+                return;
+            }
+            while (EventGate.Running)
+            {
+                await Awaitable.NextFrameAsync();
+            }
+            if (EventGate.TakeFailure())
+            {
+                EventPublish.Publish();
+                return;
+            }
+            EventSteps.Advance(step.step);
+        }
+
+        public static void AdvanceAt(string place)
+        {
+            var step = EventSteps.Step;
+            if (step != null && step.place == place)
             {
                 EventSteps.Advance(step.step);
             }

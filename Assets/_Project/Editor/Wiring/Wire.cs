@@ -13,6 +13,7 @@ namespace Project.Editor.Wiring
             BoxWiring.Apply();
             RevealWiring.Apply();
             FinWiring.Apply();
+            FinCarPin.Apply();
             InventoryWiring.Apply();
             AssetDatabase.SaveAssets();
             SceneWiring.Apply();

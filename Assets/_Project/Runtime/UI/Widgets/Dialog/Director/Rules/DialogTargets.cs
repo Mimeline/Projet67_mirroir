@@ -6,6 +6,8 @@ namespace Project.UI
 {
     public static class DialogTargets
     {
+        static readonly HashSet<string> Warned = new HashSet<string>();
+
         public static bool WantsHand(DialogRule rule, string context)
         {
             return rule.HandPathFor(context).Length > 0;
@@ -21,6 +23,10 @@ namespace Project.UI
                 var target = path.Length == 0 ? null : root.Find(path);
                 if (target == null)
                 {
+                    if (path.Length > 0 && Warned.Add(path))
+                    {
+                        Debug.LogWarning("Chemin de main introuvable : " + path + " sous " + root.name);
+                    }
                     continue;
                 }
                 if (!each)

@@ -1,5 +1,6 @@
 // Les routes /sales/list et /sales/accept : chaque réponse est la sauvegarde complète, appliquée par SaveCalls.
 // Run entoure un appel de la roue, du bouton désactivé et de l'erreur visible ; il rend vrai si le serveur a accepté.
+using Project.Events;
 using Project.Network;
 using Project.Sales.Requests;
 using Project.Save;
@@ -38,7 +39,7 @@ namespace Project.Sales
             button.interactable = false;
             error.SetActive(false);
             loading.Show();
-            var failure = await call;
+            var failure = await EventGate.Watch(call);
             if (button == null)
             {
                 return failure == null;

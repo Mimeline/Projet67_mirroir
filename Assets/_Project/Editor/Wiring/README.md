@@ -2,7 +2,7 @@
 
 Le câblage des écrans de box et de l'inventaire, fait par script pour être relu et relancé.
 
-- `Wire.cs` : point d'entrée `Run()` ; enchaîne les renommages, `box`, `revelation`, `fin`, `inventaire`, puis la scène.
+- `Wire.cs` : point d'entrée `Run()` ; enchaîne les renommages, `box`, `revelation`, `fin` (puis `FinCarPin`), `inventaire`, puis la scène.
 - `Renaming.cs` : renomme les anciens objets français des prefabs déjà câblés (`Carton modèle`, `Ligne modèle`, `Erreur`, `Garder`, `Vendre`, `Carte modèle`) en `CartonTemplate`, `RowTemplate`, `Error`, `Keep`, `Sell`, `CardTemplate` ; sans effet s'ils sont déjà renommés.
 - `SceneWiring.cs` : pose l'instance de `inventaire` sous `Screens` dans `Scenes/UI/UI.unity`, inactive comme les autres écrans.
 - `Screens/` : un fichier par écran.
@@ -27,4 +27,4 @@ Idempotent : chaque écran est sauté s'il porte déjà son composant (`BoxScree
 
 - L'écran `inventaire` est créé et branché ; aucun bouton ne l'ouvre : son emplacement n'est pas encore décidé.
 - `inventaire.prefab` est une copie de `box-choix.prefab` (titre, `Back`, `Scroll/Content`, grille) : même squelette que les autres écrans.
-- Sur `fin`, `Voiture`, `Items` et `Gains` vont dans un `Scroll/Content` (layout vertical) ; `Spacer` est supprimé et `Finish` est ancré en bas.
+- Sur `fin`, `Items` et `Gains` vont dans un `Scroll/Content` (layout vertical) et `Voiture` est posée au-dessus, directement sous `Body`, pour que les chemins de main du Sheet (`Body/Voiture/Choice/Scrap`, `Keep`) existent ; `Spacer` est supprimé et `Finish` est ancré en bas.

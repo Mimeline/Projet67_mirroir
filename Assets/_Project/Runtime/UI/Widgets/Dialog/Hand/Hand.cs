@@ -14,6 +14,8 @@ namespace Project.UI
 
         public static event System.Action Finished;
 
+        public static bool Busy { get; private set; }
+
         public bool Holding
         {
             get { return holding; }

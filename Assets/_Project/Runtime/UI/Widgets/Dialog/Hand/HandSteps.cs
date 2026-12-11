@@ -11,6 +11,7 @@ namespace Project.UI
             pending.Clear();
             target = null;
             holding = false;
+            Busy = false;
             InputFocus.Release();
             gameObject.SetActive(false);
         }
@@ -39,6 +40,7 @@ namespace Project.UI
             }
             target = pending.Dequeue();
             holding = true;
+            Busy = true;
             InputFocus.Lock(target);
             gameObject.SetActive(true);
         }

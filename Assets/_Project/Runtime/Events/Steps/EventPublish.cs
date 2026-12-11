@@ -18,7 +18,7 @@ namespace Project.Events
             Publish();
         }
 
-        static void Publish()
+        internal static void Publish()
         {
             var step = EventSteps.Step;
             DialogRules.Set(step == null ? new DialogRule[0] : new[] { Rule(step) });

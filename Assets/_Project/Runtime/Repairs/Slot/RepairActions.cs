@@ -1,5 +1,6 @@
 // Les actions d'un poste (choisir la voiture, récupérer, accélérer) : roue pendant l'appel, boutons désactivés, erreur visible en cas d'échec.
 using System;
+using Project.Events;
 using Project.Network;
 using Project.UI;
 using Project.UI.Loading;
@@ -57,7 +58,7 @@ namespace Project.Repairs
             error.SetActive(false);
             acting.Show();
             refresh();
-            var failure = await call;
+            var failure = await EventGate.Watch(call);
             if (acting == null)
             {
                 return;
