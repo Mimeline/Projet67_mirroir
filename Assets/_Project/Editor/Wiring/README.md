@@ -2,7 +2,8 @@
 
 Le câblage des écrans de box et de l'inventaire, fait par script pour être relu et relancé.
 
-- `Wire.cs` : point d'entrée `Run()` ; enchaîne `box`, `revelation`, `fin`, `inventaire`, puis la scène.
+- `Wire.cs` : point d'entrée `Run()` ; enchaîne les renommages, `box`, `revelation`, `fin`, `inventaire`, puis la scène.
+- `Renaming.cs` : renomme les anciens objets français des prefabs déjà câblés (`Carton modèle`, `Ligne modèle`, `Erreur`, `Garder`, `Vendre`, `Carte modèle`) en `CartonTemplate`, `RowTemplate`, `Error`, `Keep`, `Sell`, `CardTemplate` ; sans effet s'ils sont déjà renommés.
 - `SceneWiring.cs` : pose l'instance de `inventaire` sous `Screens` dans `Scenes/UI/UI.unity`, inactive comme les autres écrans.
 - `Screens/` : un fichier par écran.
 - `Tools/` : outils communs (chemins, ouverture de prefab, liens de champs, layouts).
@@ -13,10 +14,10 @@ Idempotent : chaque écran est sauté s'il porte déjà son composant (`BoxScree
 
 ## Champs reliés par le script
 
-- `BoxScreen` : `row` = `Cartons`, `template` = `Carton modèle`, `loading` = `Spinner`.
-- `CartonView` (sur `Carton modèle`) : `content` = `Loot/Label 2`.
+- `BoxScreen` : `row` = `Cartons`, `template` = `CartonTemplate`, `error` = `Error` (créé à la relance si absent), `loading` = `Spinner`.
+- `CartonView` (sur `Carton modèle`) : `kind` = `Loot/Label 1`, `icon` = `Loot/Icon`, `content` = `Loot/Label 2`.
 - `RevealScreen` : `model`, `rarity`, `state`, `windshield`, `engine`, `body`, `tires` vers les `Label` correspondants.
-- `FinScreen` : `coins`, `gems`, `items` (= `Rows`), `itemTemplate` (= `Ligne modèle`), `carPanel` (= `Voiture`), `car` (le `Choice`, options remises dans l'ordre Keep, Scrap, `selected` = 0), `carName`, `carState`.
+- `FinScreen` : `coins`, `gems`, `items` (= `Rows`), `itemTemplate` (= `RowTemplate`), `carPanel` (= `Voiture`), `car` (le `Choice`, options remises dans l'ordre Keep, Scrap, `selected` = 0), `carName`, `carState`.
 - `FinItemRow` (sur `Ligne modèle`) : `label`, `choice` (options Garder, Vendre).
 - `StockNext` (sur `Finish`) : `loading`, `error`.
 - `InventoryScreen` : `grid`, `template`, `counter`, `loading`, `empty`.

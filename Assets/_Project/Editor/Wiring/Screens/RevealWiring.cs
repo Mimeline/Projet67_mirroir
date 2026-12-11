@@ -11,15 +11,12 @@ namespace Project.Editor.Wiring.Screens
         {
             Prefabs.Edit(
                 Paths.Reveal,
-                Wire);
+                Wire,
+                typeof(RevealScreen));
         }
 
         static void Wire(GameObject root)
         {
-            if (root.GetComponent<RevealScreen>() != null)
-            {
-                return;
-            }
             var screen = root.AddComponent<RevealScreen>();
             Text(
                 screen,

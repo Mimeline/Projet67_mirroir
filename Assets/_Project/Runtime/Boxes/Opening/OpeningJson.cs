@@ -1,7 +1,7 @@
 // Corps JSON de POST /boxes/resolve, écrit à la main : JsonUtility ne sait pas écrire un dictionnaire.
 using System.Collections.Generic;
 
-namespace Project.Boxes.Opening.Data
+namespace Project.Boxes.Opening
 {
     public static class OpeningJson
     {

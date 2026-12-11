@@ -6,7 +6,7 @@ using UnityEditor;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace Project.Editor.Wiring.Screens
+namespace Project.Editor.Wiring.Screens.Fin
 {
     public static class FinFields
     {
@@ -32,9 +32,9 @@ namespace Project.Editor.Wiring.Screens
                 body.Find("Voiture/Car/Info/Tags/Tag 0/Label 0").GetComponent<Text>());
         }
 
-        public static Choice ReorderChoice(Transform voiture)
+        public static Choice ReorderChoice(Transform car)
         {
-            var holder = voiture.Find("Choice");
+            var holder = car.Find("Choice");
             var choice = holder.GetComponent<Choice>();
             Prefabs.LinkList(
                 choice,
@@ -66,7 +66,7 @@ namespace Project.Editor.Wiring.Screens
                 Color.white);
             var error = Makers.Label(
                 body,
-                "Erreur",
+                "Error",
                 body.Find("Gains/Gains/Label 0").GetComponent<Text>(),
                 "Lorem ipsum");
             error.fontSize = 14;

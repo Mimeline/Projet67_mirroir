@@ -746,7 +746,7 @@ GameObject:
   - component: {fileID: 5472799233643440880}
   - component: {fileID: 4944110048417002044}
   m_Layer: 0
-  m_Name: Erreur
+  m_Name: Error
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1210,7 +1210,7 @@ GameObject:
   - component: {fileID: 5105277191937103889}
   - component: {fileID: 6841448345137186696}
   m_Layer: 0
-  m_Name: "Ligne mod\xE8le"
+  m_Name: RowTemplate
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2078,7 +2078,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1014619543484625776, guid: dc861591add2ec75c976ac59de3b5e1d, type: 3}
       propertyPath: m_Name
-      value: Vendre
+      value: Sell
       objectReference: {fileID: 0}
     - target: {fileID: 2470950331825835547, guid: dc861591add2ec75c976ac59de3b5e1d, type: 3}
       propertyPath: m_PreferredWidth
@@ -2336,7 +2336,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1014619543484625776, guid: dc861591add2ec75c976ac59de3b5e1d, type: 3}
       propertyPath: m_Name
-      value: Garder
+      value: Keep
       objectReference: {fileID: 0}
     - target: {fileID: 2470950331825835547, guid: dc861591add2ec75c976ac59de3b5e1d, type: 3}
       propertyPath: m_PreferredWidth

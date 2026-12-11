@@ -8,12 +8,16 @@ namespace Project.Editor.Wiring.Tools
     {
         public static void Edit(
             string path,
-            Action<GameObject> change)
+            Action<GameObject> change,
+            Type skipIfPresent = null)
         {
             var root = PrefabUtility.LoadPrefabContents(path);
             try
             {
-                change(root);
+                if (skipIfPresent == null || root.GetComponent(skipIfPresent) == null)
+                {
+                    change(root);
+                }
                 PrefabUtility.SaveAsPrefabAsset(
                     root,
                     path);
@@ -41,6 +45,10 @@ namespace Project.Editor.Wiring.Tools
             string field,
             UnityEngine.Object value)
         {
+            if (value == null)
+            {
+                throw new InvalidOperationException("Valeur nulle pour le champ : " + field);
+            }
             var serialized = new SerializedObject(owner);
             var property = serialized.FindProperty(field);
             if (property == null)
@@ -58,6 +66,17 @@ namespace Project.Editor.Wiring.Tools
         {
             var serialized = new SerializedObject(owner);
             var property = serialized.FindProperty(field);
+            if (property == null)
+            {
+                throw new InvalidOperationException("Champ introuvable : " + field);
+            }
+            foreach (var value in values)
+            {
+                if (value == null)
+                {
+                    throw new InvalidOperationException("Valeur nulle dans la liste : " + field);
+                }
+            }
             property.arraySize = values.Length;
             for (var index = 0; index < values.Length; index++)
             {

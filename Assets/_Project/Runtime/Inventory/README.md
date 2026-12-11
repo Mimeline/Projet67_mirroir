@@ -4,7 +4,7 @@ L'écran `inventaire` : la collection d'items qui se dévoile. Chaque item du ca
 
 - `Data/` : le catalogue croisé avec la sauvegarde (`InventoryCatalog`, `InventoryOwned`, `InventoryEntry`), voir son README.
 - `InventoryCard.cs` : une carte de la grille (`nameLabel`, `rarityLabel`, `quantityLabel`, `silhouette`), posée sur le modèle de carte.
-- `InventoryScreen.cs` : sur l'écran `inventaire`. Charge l'onglet `Items` (`SheetStore.Load`), copie le modèle `template` par item dans `grid`, met à jour `counter` (« x/y collectés ») et se rafraîchit à chaque `SaveSync.Changed`. Roue (`loading`) pendant la lecture du Sheet, objet `empty` quand le catalogue est vide. Aucun bouton n'ouvre l'écran (décision D4 de la passe 1). `InventoryScreen.Open()` ouvre l'écran par `ScreenRouter.Instance.Open("inventaire")`.
+- `InventoryScreen.cs` : sur l'écran `inventaire`. Charge l'onglet `Items` (`SheetStore.Load`), copie le modèle `template` par item dans `grid`, met à jour `counter` (« x/y collectés ») et se rafraîchit à chaque `SaveSync.Changed`. Roue (`loading`) pendant la lecture du Sheet, objet `empty` quand le catalogue est vide. Aucun bouton n'ouvre l'écran (décision D4 de la passe 1). `InventoryScreen.Open()` ouvre l'écran par `ScreenRouter.Instance.Open(ScreenName)`.
 
 ## Pourquoi
 

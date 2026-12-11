@@ -1,4 +1,4 @@
-// Une ligne d'item de l'écran de fin : son nom, sa quantité, et le choix garder (0) ou vendre (1).
+// Une ligne d'item de l'écran de fin : son nom, sa quantité, et le choix garder ou vendre (ordre dans OpeningIndex).
 // Le choix part dans OpeningChoices à chaque changement ; garder est sélectionné au départ.
 using Project.Boxes.Opening.Data;
 using Project.UI;
@@ -17,12 +17,13 @@ namespace Project.Boxes.Opening.Screens
             label.text = quantity > 1 ? name + " x" + quantity : name;
             choice.Changed += index =>
             {
-                var sold = index == 1;
                 OpeningChoices.SetItem(
                     id,
-                    sold ? OpeningChoices.Sell : OpeningChoices.Keep);
+                    OpeningIndex.ToChoice(
+                        index,
+                        OpeningChoices.Sell));
             };
-            choice.Select(0);
+            choice.Select(OpeningIndex.Keep);
         }
     }
 }

@@ -4,7 +4,7 @@ using Project.UI;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace Project.Editor.Wiring.Screens
+namespace Project.Editor.Wiring.Screens.Fin
 {
     public static class FinRows
     {
@@ -64,7 +64,7 @@ namespace Project.Editor.Wiring.Screens
             model.SetParent(
                 rows,
                 false);
-            model.name = "Ligne modèle";
+            model.name = "RowTemplate";
             Layouts.Horizontal(
                 model.gameObject,
                 8f).padding = new RectOffset(12, 12, 0, 0);
@@ -108,9 +108,11 @@ namespace Project.Editor.Wiring.Screens
                 -1f);
             var keep = Pill(
                 holder,
+                "Keep",
                 "Garder");
             var sell = Pill(
                 holder,
+                "Sell",
                 "Vendre");
             var choice = holder.gameObject.AddComponent<Choice>();
             Prefabs.LinkList(
@@ -122,7 +124,8 @@ namespace Project.Editor.Wiring.Screens
 
         static Button Pill(
             Transform holder,
-            string name)
+            string name,
+            string text)
         {
             var pill = Makers.Instance(
                 Paths.Pill,
@@ -133,7 +136,7 @@ namespace Project.Editor.Wiring.Screens
                 90f,
                 44f,
                 -1f);
-            pill.transform.Find("Label 0").GetComponent<Text>().text = name;
+            pill.transform.Find("Label 0").GetComponent<Text>().text = text;
             return pill.GetComponent<Button>();
         }
     }

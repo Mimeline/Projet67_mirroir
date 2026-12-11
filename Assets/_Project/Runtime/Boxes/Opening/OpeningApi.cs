@@ -1,5 +1,5 @@
 // Les deux appels de l'ouverture : POST /boxes/open tire la box, POST /boxes/resolve garde ou vend ce qui est sorti.
-// Resolve rend le code d'erreur du serveur (null si tout est passé) ; garage_full force le recyclage de la voiture.
+// Open et Resolve rendent le code d'erreur du serveur (null si tout est passé) ; garage_full force le recyclage de la voiture.
 using System;
 using Project.Boxes.Opening.Data;
 using Project.Network;
@@ -19,7 +19,7 @@ namespace Project.Boxes.Opening
         public const string GarageFull = "garage_full";
         public const string NoOpening = "no_opening";
 
-        public static async Awaitable<bool> Open(string source)
+        public static async Awaitable<string> Open(string source)
         {
             try
             {
@@ -31,12 +31,13 @@ namespace Project.Boxes.Opening
                     "/boxes/open",
                     request);
                 SaveSync.Apply(save);
-                return true;
+                return null;
             }
             catch (ApiException error)
             {
-                Debug.LogWarning("Box : ouverture refusée (" + error.Code + ")");
-                return false;
+                var code = error.Code ?? error.Status.ToString();
+                Debug.LogWarning("Box : ouverture refusée (" + code + ")");
+                return code;
             }
         }
 
@@ -64,8 +65,9 @@ namespace Project.Boxes.Opening
             }
             catch (ApiException error)
             {
-                Debug.LogWarning("Box : résolution refusée (" + error.Code + ")");
-                return error.Code;
+                var code = error.Code ?? error.Status.ToString();
+                Debug.LogWarning("Box : résolution refusée (" + code + ")");
+                return code;
             }
         }
     }

@@ -470,7 +470,7 @@ GameObject:
   - component: {fileID: 2205756410137251069}
   - component: {fileID: 8705099812334097135}
   m_Layer: 0
-  m_Name: "Carte mod\xE8le"
+  m_Name: CardTemplate
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

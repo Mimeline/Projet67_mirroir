@@ -10,6 +10,8 @@ namespace Project.Boxes.Opening.Screens
 {
     public class FinScreen : MonoBehaviour
     {
+        public const string ScreenName = "fin";
+
         [SerializeField] Text coins;
         [SerializeField] Text gems;
         [SerializeField] Transform items;
@@ -32,9 +34,9 @@ namespace Project.Boxes.Opening.Screens
                 carName.text = OpeningCatalog.CarName(OpeningData.Car.model);
                 carState.text = OpeningData.Car.state;
             }
-            car.Select(0);
-            coins.text = $"+{OpeningData.Total(OpeningData.KindCoins)} {OpeningData.KindCoins}";
-            gems.text = $"+{OpeningData.Total(OpeningData.KindGems)} {OpeningData.KindGems}";
+            car.Select(OpeningIndex.Keep);
+            coins.text = $"+{OpeningCounts.Total(OpeningData.KindCoins)} {OpeningData.KindCoins}";
+            gems.text = $"+{OpeningCounts.Total(OpeningData.KindGems)} {OpeningData.KindGems}";
             Fill();
         }
 
@@ -51,7 +53,7 @@ namespace Project.Boxes.Opening.Screens
                 Destroy(row);
             }
             rows.Clear();
-            foreach (var id in OpeningData.ItemIds())
+            foreach (var id in OpeningCounts.ItemIds())
             {
                 var copy = Instantiate(itemTemplate, items);
                 copy.SetActive(true);
@@ -60,18 +62,20 @@ namespace Project.Boxes.Opening.Screens
                 row.Show(
                     id,
                     OpeningCatalog.ItemName(id),
-                    OpeningData.Quantity(id));
+                    OpeningCounts.Quantity(id));
             }
         }
 
         void ShowCar(string choice)
         {
-            car.Select(choice == OpeningChoices.Recycle ? 1 : 0);
+            car.Select(OpeningIndex.FromChoice(choice));
         }
 
         void PickCar(int index)
         {
-            OpeningChoices.SetCar(index == 1 ? OpeningChoices.Recycle : OpeningChoices.Keep);
+            OpeningChoices.SetCar(OpeningIndex.ToChoice(
+                index,
+                OpeningChoices.Recycle));
         }
     }
 }

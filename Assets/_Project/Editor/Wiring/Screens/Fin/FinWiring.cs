@@ -6,7 +6,7 @@ using UnityEditor;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace Project.Editor.Wiring.Screens
+namespace Project.Editor.Wiring.Screens.Fin
 {
     public static class FinWiring
     {
@@ -14,15 +14,12 @@ namespace Project.Editor.Wiring.Screens
         {
             Prefabs.Edit(
                 Paths.Fin,
-                Wire);
+                Wire,
+                typeof(FinScreen));
         }
 
         static void Wire(GameObject root)
         {
-            if (root.GetComponent<FinScreen>() != null)
-            {
-                return;
-            }
             var body = Prefabs.Find(
                 root.transform,
                 "Column/Body");
@@ -30,14 +27,14 @@ namespace Project.Editor.Wiring.Screens
             FinFields.Texts(
                 screen,
                 body);
-            var voiture = body.Find("Voiture");
+            var car = body.Find("Voiture");
             var items = body.Find("Items");
             var gains = body.Find("Gains");
             Prefabs.Link(
                 screen,
                 "carPanel",
-                voiture.gameObject);
-            var choice = FinFields.ReorderChoice(voiture);
+                car.gameObject);
+            var choice = FinFields.ReorderChoice(car);
             Prefabs.Link(
                 screen,
                 "car",
@@ -60,19 +57,19 @@ namespace Project.Editor.Wiring.Screens
             FinFields.Finish(body);
             Stack(
                 body,
-                voiture,
+                car,
                 items,
                 gains);
         }
 
         static void Stack(
             Transform body,
-            Transform voiture,
+            Transform car,
             Transform items,
             Transform gains)
         {
             var content = FinRows.Scroll(body);
-            voiture.SetParent(
+            car.SetParent(
                 content,
                 false);
             items.SetParent(
@@ -82,7 +79,7 @@ namespace Project.Editor.Wiring.Screens
                 content,
                 false);
             Rects.Element(
-                voiture.gameObject,
+                car.gameObject,
                 -1f,
                 164f,
                 -1f);

@@ -17,7 +17,7 @@ namespace Project.Editor.Wiring.Screens
         {
             var rect = Rects.Child(
                 grid,
-                "Carte modèle");
+                "CardTemplate");
             var image = rect.gameObject.AddComponent<Image>();
             image.sprite = model.sprite;
             image.type = model.type;

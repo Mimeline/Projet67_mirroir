@@ -1,5 +1,4 @@
-// Le tirage en cours (opening de la sauvegarde) : cartons, voiture, totaux des coins et des gems, items distincts.
-using System.Collections.Generic;
+// Le tirage en cours (opening de la sauvegarde) : cartons, voiture.
 using Project.Save;
 
 namespace Project.Boxes.Opening.Data
@@ -35,51 +34,20 @@ namespace Project.Boxes.Opening.Data
             }
         }
 
+        public static bool HasDraw
+        {
+            get
+            {
+                return Cartons.Length > 0 || HasCar;
+            }
+        }
+
         public static SaveDrawnCar Car
         {
             get
             {
                 return HasCar ? Current.car : null;
             }
-        }
-
-        public static int Total(string kind)
-        {
-            var total = 0;
-            foreach (var carton in Cartons)
-            {
-                if (carton.kind == kind)
-                {
-                    total += carton.amount;
-                }
-            }
-            return total;
-        }
-
-        public static List<string> ItemIds()
-        {
-            var ids = new List<string>();
-            foreach (var carton in Cartons)
-            {
-                if (carton.kind == KindItem && !ids.Contains(carton.id))
-                {
-                    ids.Add(carton.id);
-                }
-            }
-            return ids;
-        }
-
-        public static int Quantity(string id)
-        {
-            var quantity = 0;
-            foreach (var carton in Cartons)
-            {
-                if (carton.kind == KindItem && carton.id == id)
-                {
-                    quantity++;
-                }
-            }
-            return quantity;
         }
     }
 }

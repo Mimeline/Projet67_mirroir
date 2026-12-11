@@ -26,17 +26,14 @@ namespace Project.Editor.Wiring.Screens
             }
             Prefabs.Edit(
                 Paths.Inventory,
-                Wire);
+                Wire,
+                typeof(InventoryScreen));
         }
 
         static void Wire(GameObject root)
         {
-            if (root.GetComponent<InventoryScreen>() != null)
-            {
-                return;
-            }
-            root.name = "inventaire";
-            root.GetComponent<ScreenPage>().Setup("inventaire");
+            root.name = InventoryScreen.ScreenName;
+            root.GetComponent<ScreenPage>().Setup(InventoryScreen.ScreenName);
             var body = Prefabs.Find(
                 root.transform,
                 "Column/Body");

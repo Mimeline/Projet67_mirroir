@@ -1,4 +1,5 @@
 // L'écran des cartons : à l'arrivée, il ouvre la box sur le serveur (une seule fois), puis pose un carton par entrée du tirage.
+// Si l'ouverture échoue, la sauvegarde est relue, l'objet d'erreur s'affiche et le toucher ramène à la pièce.
 // Le modèle de carton est hors de la rangée (Cartons) : il sert de copie, et le nombre de cartons vient du tirage.
 using Project.Boxes.Opening.Data;
 using Project.Save;
@@ -10,9 +11,12 @@ namespace Project.Boxes.Opening.Screens
 {
     public class BoxScreen : MonoBehaviour
     {
+        public const string ScreenName = "box";
+
         [SerializeField] Transform row;
         [SerializeField] GameObject template;
         [SerializeField] Spinner loading;
+        [SerializeField] GameObject error;
         [SerializeField] int room = 2;
 
         bool catalogReady;
@@ -23,13 +27,19 @@ namespace Project.Boxes.Opening.Screens
         {
             var mine = ++generation;
             Clear();
+            error.SetActive(false);
             loading.Show();
             catalogReady = false;
             StartCoroutine(OpeningCatalog.Load(() => catalogReady = true));
-            if (!requesting && OpeningData.Cartons.Length == 0)
+            string failure = null;
+            if (!requesting && !OpeningData.HasDraw)
             {
                 requesting = true;
-                await OpeningApi.Open(OpenSource.Take());
+                failure = await OpeningApi.Open(OpenSource.Take());
+                if (failure != null)
+                {
+                    await SaveSync.Refresh();
+                }
                 requesting = false;
             }
             while ((requesting || !catalogReady) && Alive(mine))
@@ -41,13 +51,18 @@ namespace Project.Boxes.Opening.Screens
                 return;
             }
             loading.Hide();
-            if (OpeningData.Cartons.Length == 0)
+            if (OpeningData.HasDraw)
             {
-                Stock.End();
-                ScreenRouter.Instance.Back(room);
+                Build();
                 return;
             }
-            Build();
+            Stock.End();
+            if (failure != null)
+            {
+                error.SetActive(true);
+                return;
+            }
+            ScreenRouter.Instance.Back(room);
         }
 
         bool Alive(int mine)
@@ -63,7 +78,9 @@ namespace Project.Boxes.Opening.Screens
                     template,
                     row);
                 copy.SetActive(true);
-                copy.GetComponent<CartonView>().Show(Describe(carton));
+                copy.GetComponent<CartonView>().Show(
+                    carton.kind,
+                    Describe(carton));
             }
         }
 
@@ -83,7 +100,7 @@ namespace Project.Boxes.Opening.Screens
                     return OpeningCatalog.ItemName(carton.id);
                 case OpeningData.KindCoins:
                 case OpeningData.KindGems:
-                    return carton.amount.ToString();
+                    return "+" + carton.amount;
                 default:
                     return "";
             }

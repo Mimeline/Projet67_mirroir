@@ -1,6 +1,7 @@
 // Une offre de la boutique de box (pack ou ligne d'offre) : toucher l'offre ouvre l'écran d'achat, le confirmer ouvre la box.
 // Le nom et le prix sont lus dans les textes de l'offre elle-même.
 using Project.Boxes.Opening;
+using Project.Boxes.Opening.Screens;
 using Project.UI;
 using UnityEngine;
 using UnityEngine.UI;
@@ -33,7 +34,7 @@ namespace Project.Boxes
         void Confirm()
         {
             OpenSource.Set(OpenSource.Shop);
-            ScreenRouter.Instance.Open("box");
+            ScreenRouter.Instance.Open(BoxScreen.ScreenName);
         }
     }
 }

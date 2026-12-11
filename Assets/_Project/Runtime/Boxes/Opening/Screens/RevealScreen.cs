@@ -25,7 +25,7 @@ namespace Project.Boxes.Opening.Screens
                 await Awaitable.NextFrameAsync();
                 if (this != null && isActiveAndEnabled)
                 {
-                    ScreenRouter.Instance.Open("fin");
+                    ScreenRouter.Instance.Open(FinScreen.ScreenName);
                 }
                 return;
             }
