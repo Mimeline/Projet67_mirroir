@@ -3,6 +3,7 @@
 using System;
 using Project.Manager;
 using Project.UI;
+using Project.UI.Loading;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -11,12 +12,14 @@ namespace Project.Repairs
     public class RepairSlot : MonoBehaviour
     {
         const int AtelierRoom = 3;
+        const long RecheckMinMs = 2000L;
         const string CollectText = "Récupérer";
 
         [SerializeField] int slotNumber = 1;
         [SerializeField] GameObject busyView;
         [SerializeField] GameObject freeLabel;
         [SerializeField] Text timeLabel;
+        [SerializeField] Spinner loading;
         [SerializeField] Button speedup;
         [SerializeField] GameObject[] withBusy;
 
@@ -27,6 +30,8 @@ namespace Project.Repairs
         bool finished;
         bool checking;
         float deadline;
+        long minLeftMs;
+        int generation;
 
         void Awake()
         {
@@ -49,6 +54,10 @@ namespace Project.Repairs
         {
             finished = false;
             checking = false;
+            minLeftMs = 0L;
+            generation++;
+            loading.Hide();
+            timeLabel.enabled = true;
             Repairs.Changed += Refresh;
             Repairs.Load();
             Refresh();
@@ -73,13 +82,25 @@ namespace Project.Repairs
                 return;
             }
             checking = true;
-            var answer = await RepairCalls.Check(slotNumber);
-            if (answer == null)
+            var session = generation;
+            loading.Show();
+            timeLabel.enabled = false;
+            var answer = await RepairCalls.Check(
+                slotNumber,
+                () => this != null && isActiveAndEnabled && session == generation);
+            if (this == null || session != generation)
             {
                 return;
             }
             checking = false;
+            loading.Hide();
+            timeLabel.enabled = true;
+            if (answer == null)
+            {
+                return;
+            }
             finished = answer.Value;
+            minLeftMs = finished ? 0L : RecheckMinMs;
             Refresh();
         }
 
@@ -90,7 +111,7 @@ namespace Project.Repairs
             {
                 var now = NetworkManager.Instance == null ? DateTime.UtcNow : NetworkManager.Instance.ServerNow;
                 var end = slot.started_ms + slot.duration_ms;
-                var left = Math.Max(0L, end - new DateTimeOffset(now).ToUnixTimeMilliseconds());
+                var left = Math.Max(minLeftMs, end - new DateTimeOffset(now).ToUnixTimeMilliseconds());
                 deadline = Time.realtimeSinceStartup + left / 1000f;
             }
             else

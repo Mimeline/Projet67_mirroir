@@ -1,11 +1,15 @@
 // Les appels de l'Atelier au serveur : démarrer une réparation, l'accélérer, récupérer la voiture.
 // Chaque réponse est la sauvegarde complète, appliquée par Repairs.
+using System;
 using UnityEngine;
 
 namespace Project.Repairs
 {
     public static class RepairCalls
     {
+        const float FirstRetrySeconds = 2f;
+        const float MaxRetrySeconds = 16f;
+
         public static Awaitable<string> Start(int slot, string car)
         {
             var body = new RepairStart();
@@ -24,14 +28,20 @@ namespace Project.Repairs
             return Post("/repairs/collect", slot);
         }
 
-        public static async Awaitable<bool?> Check(int slot)
+        public static async Awaitable<bool?> Check(int slot, Func<bool> stillWanted)
         {
-            var json = await Post("/repairs/check", slot);
-            if (json == null)
+            var delay = FirstRetrySeconds;
+            while (stillWanted())
             {
-                return null;
+                var json = await Post("/repairs/check", slot);
+                if (json != null)
+                {
+                    return JsonUtility.FromJson<RepairCheck>(json).finished;
+                }
+                await Awaitable.WaitForSecondsAsync(delay);
+                delay = Math.Min(delay * 2f, MaxRetrySeconds);
             }
-            return JsonUtility.FromJson<RepairCheck>(json).finished;
+            return null;
         }
 
         static Awaitable<string> Post(string path, int slot)
