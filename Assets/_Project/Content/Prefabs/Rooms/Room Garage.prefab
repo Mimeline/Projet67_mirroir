@@ -115,7 +115,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 1
     m_LineSpacing: 1
-  m_Text: Berline 1987
+  m_Text: Lorem ipsum
 --- !u!1 &4020873018165599286
 GameObject:
   m_ObjectHideFlags: 0
@@ -164,6 +164,7 @@ GameObject:
   - component: {fileID: 2384287256741867016}
   - component: {fileID: 3500136359282565431}
   - component: {fileID: 6933820911967115434}
+  - component: {fileID: 2459486868900728063}
   m_Layer: 0
   m_Name: Room Garage
   m_TagString: Untagged
@@ -187,6 +188,7 @@ RectTransform:
   - {fileID: 7893640228591731851}
   - {fileID: 7687363559004329281}
   - {fileID: 768832391897787548}
+  - {fileID: 922621758808035250}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
@@ -227,6 +229,22 @@ MonoBehaviour:
   disabledIn:
   - scrap_*
   - repair_*
+--- !u!114 &2459486868900728063
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4334072185596504498}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e4e5e9a4ff6b3b6f79c003ae03ab006d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  slots:
+  - {fileID: 1135971810728610033}
+  - {fileID: 8181082257445279501}
+  empty: {fileID: 6401373201224086889}
 --- !u!1 &4792199843901160870
 GameObject:
   m_ObjectHideFlags: 0
@@ -301,6 +319,85 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 90}
   m_Pivot: {x: 1, y: 0.5}
+--- !u!1 &6401373201224086889
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 922621758808035250}
+  - component: {fileID: 1912781786319585059}
+  - component: {fileID: 1781673864105782090}
+  m_Layer: 0
+  m_Name: Empty
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &922621758808035250
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6401373201224086889}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2384287256741867016}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.1, y: 0.5}
+  m_AnchorMax: {x: 0.9, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: -160}
+  m_SizeDelta: {x: 0, y: 60}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &1912781786319585059
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6401373201224086889}
+  m_CullTransparentMesh: 1
+--- !u!114 &1781673864105782090
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6401373201224086889}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_FontData:
+    m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+    m_FontSize: 20
+    m_FontStyle: 0
+    m_BestFit: 0
+    m_MinSize: 10
+    m_MaxSize: 40
+    m_Alignment: 4
+    m_AlignByGeometry: 0
+    m_RichText: 1
+    m_HorizontalOverflow: 0
+    m_VerticalOverflow: 0
+    m_LineSpacing: 1
+  m_Text: Lorem ipsum
 --- !u!1 &8454192438061089680
 GameObject:
   m_ObjectHideFlags: 0
@@ -379,7 +476,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 1
     m_LineSpacing: 1
-  m_Text: Citadine 1994
+  m_Text: Lorem ipsum
 --- !u!1001 &515778610853514024
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -485,6 +582,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 5463927016604148138, guid: 5576ec64f745558e19b39adde332c476, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1021813042585815553}
+    - targetCorrespondingSourceObject: {fileID: 5463927016604148138, guid: 5576ec64f745558e19b39adde332c476, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1135971810728610033}
   m_SourcePrefab: {fileID: 100100000, guid: 5576ec64f745558e19b39adde332c476, type: 3}
 --- !u!224 &2493745833992818953 stripped
 RectTransform:
@@ -555,6 +655,21 @@ MonoBehaviour:
   kind: 0
   screen: fiche
   room: 0
+--- !u!114 &1135971810728610033
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5547217881490696834}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 092e4de6bf5abb50fa3438f6555a18cb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  nameLabel: {fileID: 6927504243581590765}
+  rarityLabel: {fileID: 2889320721254223737}
+  stateLabel: {fileID: 1940277396435985117}
 --- !u!114 &5988699875534496314 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 6067557230344136978, guid: 5576ec64f745558e19b39adde332c476, type: 3}
@@ -672,7 +787,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4394797412885878006, guid: 7f4e0572e0bcc27369b3539313daf5fc, type: 3}
       propertyPath: m_Text
-      value: Rare
+      value: Lorem ipsum
       objectReference: {fileID: 0}
     - target: {fileID: 4394797412885878006, guid: 7f4e0572e0bcc27369b3539313daf5fc, type: 3}
       propertyPath: m_Color.b
@@ -695,6 +810,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 7f4e0572e0bcc27369b3539313daf5fc, type: 3}
+--- !u!114 &2889320721254223737 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4394797412885878006, guid: 7f4e0572e0bcc27369b3539313daf5fc, type: 3}
+  m_PrefabInstance: {fileID: 1505777966407670671}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!224 &3347740340822042872 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 4219882812094264183, guid: 7f4e0572e0bcc27369b3539313daf5fc, type: 3}
@@ -806,7 +932,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4394797412885878006, guid: 7f4e0572e0bcc27369b3539313daf5fc, type: 3}
       propertyPath: m_Text
-      value: Commune
+      value: Lorem ipsum
       objectReference: {fileID: 0}
     - target: {fileID: 4394797412885878006, guid: 7f4e0572e0bcc27369b3539313daf5fc, type: 3}
       propertyPath: m_Color.b
@@ -838,6 +964,17 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 4219882812094264183, guid: 7f4e0572e0bcc27369b3539313daf5fc, type: 3}
   m_PrefabInstance: {fileID: 2538585655116739331}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &2289986687150647285 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4394797412885878006, guid: 7f4e0572e0bcc27369b3539313daf5fc, type: 3}
+  m_PrefabInstance: {fileID: 2538585655116739331}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &2742750401191687723
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -936,7 +1073,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4394797412885878006, guid: 7f4e0572e0bcc27369b3539313daf5fc, type: 3}
       propertyPath: m_Text
-      value: "Cass\xE9e"
+      value: Lorem ipsum
       objectReference: {fileID: 0}
     - target: {fileID: 4394797412885878006, guid: 7f4e0572e0bcc27369b3539313daf5fc, type: 3}
       propertyPath: m_FontData.m_FontSize
@@ -947,6 +1084,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 7f4e0572e0bcc27369b3539313daf5fc, type: 3}
+--- !u!114 &1940277396435985117 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4394797412885878006, guid: 7f4e0572e0bcc27369b3539313daf5fc, type: 3}
+  m_PrefabInstance: {fileID: 2742750401191687723}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!224 &2053709574068798812 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 4219882812094264183, guid: 7f4e0572e0bcc27369b3539313daf5fc, type: 3}
@@ -1050,7 +1198,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4394797412885878006, guid: 7f4e0572e0bcc27369b3539313daf5fc, type: 3}
       propertyPath: m_Text
-      value: "\xC9pave"
+      value: Lorem ipsum
       objectReference: {fileID: 0}
     - target: {fileID: 4394797412885878006, guid: 7f4e0572e0bcc27369b3539313daf5fc, type: 3}
       propertyPath: m_FontData.m_FontSize
@@ -1061,6 +1209,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 7f4e0572e0bcc27369b3539313daf5fc, type: 3}
+--- !u!114 &240096806411032728 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4394797412885878006, guid: 7f4e0572e0bcc27369b3539313daf5fc, type: 3}
+  m_PrefabInstance: {fileID: 4587349649904077934}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!224 &376476341604466457 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 4219882812094264183, guid: 7f4e0572e0bcc27369b3539313daf5fc, type: 3}
@@ -1175,6 +1334,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 5463927016604148138, guid: 5576ec64f745558e19b39adde332c476, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1543938564683196820}
+    - targetCorrespondingSourceObject: {fileID: 5463927016604148138, guid: 5576ec64f745558e19b39adde332c476, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8181082257445279501}
   m_SourcePrefab: {fileID: 100100000, guid: 5576ec64f745558e19b39adde332c476, type: 3}
 --- !u!1 &282576881830838016 stripped
 GameObject:
@@ -1240,6 +1402,21 @@ MonoBehaviour:
   kind: 0
   screen: fiche
   room: 0
+--- !u!114 &8181082257445279501
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 282576881830838016}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 092e4de6bf5abb50fa3438f6555a18cb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  nameLabel: {fileID: 8277947268039925392}
+  rarityLabel: {fileID: 2289986687150647285}
+  stateLabel: {fileID: 240096806411032728}
 --- !u!114 &2021102097379489720 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 6067557230344136978, guid: 5576ec64f745558e19b39adde332c476, type: 3}
