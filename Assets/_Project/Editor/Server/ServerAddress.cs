@@ -1,4 +1,4 @@
-// Adresse du serveur pour les essais dans l'éditeur : lit SERVER_URL dans .tools/config.env à chaque chargement du code.
+// Adresse du serveur pour les essais dans l'éditeur : lit SERVER_URL dans .tools/config.env au chargement du code et à chaque entrée en mode Play.
 // Vide ou absente : le jeu garde l'adresse de la prod.
 using System.IO;
 using Project.Manager;
@@ -14,6 +14,20 @@ namespace Project.Editor.Server
         const string Key = "SERVER_URL=";
 
         static ServerAddress()
+        {
+            Apply();
+            EditorApplication.playModeStateChanged += OnPlayMode;
+        }
+
+        static void OnPlayMode(PlayModeStateChange change)
+        {
+            if (change == PlayModeStateChange.ExitingEditMode)
+            {
+                Apply();
+            }
+        }
+
+        static void Apply()
         {
             NetworkManager.TestUrl = Read();
             if (!string.IsNullOrEmpty(NetworkManager.TestUrl))

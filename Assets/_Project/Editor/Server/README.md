@@ -2,7 +2,7 @@
 
 L'adresse du serveur de jeu utilisée par l'éditeur.
 
-- `ServerAddress.cs` : à chaque chargement du code, lit `SERVER_URL` dans `.tools/config.env` et la donne à `NetworkManager.TestUrl`. Vide : le jeu garde l'adresse de la prod. Une adresse d'essai est annoncée dans la console.
+- `ServerAddress.cs` : au chargement du code et à chaque entrée en mode Play, lit `SERVER_URL` dans `.tools/config.env` et la donne à `NetworkManager.TestUrl`. Vide : le jeu garde l'adresse de la prod. Une adresse d'essai est annoncée dans la console.
 
 ## Pourquoi
 
