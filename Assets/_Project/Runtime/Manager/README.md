@@ -1,6 +1,6 @@
 # Manager
 
-- `SceneManager.cs` : charge les scènes (`Unload` les décharge) en additif.
+- `SceneManager.cs` : charge les scènes en additif.
 - `SceneNames.cs` : chemins des scènes.
 - `GameManager.cs` : composant de l'objet `Boot`, classe vide.
 - `Boot.cs` : objet indestructible de la scène `Root`, porte les gestionnaires et charge le lobby au démarrage.

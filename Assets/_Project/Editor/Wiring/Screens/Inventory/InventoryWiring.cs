@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Project.Common.Colors;
 using Project.Editor.Wiring.Tools;
 using Project.Inventory;
 using Project.UI;
@@ -6,7 +7,7 @@ using UnityEditor;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace Project.Editor.Wiring.Screens
+namespace Project.Editor.Wiring.Screens.Inventory
 {
     public static class InventoryWiring
     {
@@ -112,7 +113,7 @@ namespace Project.Editor.Wiring.Screens
                     body,
                     new Vector2(0.5f, 0.5f),
                     Vector2.zero,
-                    new Color(1f, 0.77254903f, 0.19215687f, 1f)));
+                    Palette.Gold));
             var empty = Makers.Label(
                 body,
                 "Empty",

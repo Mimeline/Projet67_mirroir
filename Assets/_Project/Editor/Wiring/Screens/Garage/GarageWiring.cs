@@ -5,7 +5,7 @@ using UnityEditor;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace Project.Editor
+namespace Project.Editor.Wiring.Screens.Garage
 {
     public static class GarageWiring
     {

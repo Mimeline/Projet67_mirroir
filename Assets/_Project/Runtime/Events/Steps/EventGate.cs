@@ -1,7 +1,7 @@
 using Project.Network;
 using UnityEngine;
 
-namespace Project.Events
+namespace Project.Events.Steps
 {
     public static class EventGate
     {

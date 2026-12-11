@@ -1,6 +1,6 @@
 // Les actions d'un poste (choisir la voiture, récupérer, accélérer) : roue pendant l'appel, boutons désactivés, erreur visible en cas d'échec.
 using System;
-using Project.Events;
+using Project.Common.Actions;
 using Project.Network;
 using Project.UI;
 using Project.UI.Loading;
@@ -22,7 +22,13 @@ namespace Project.Repairs.Slot
 
         public bool Finished { get; set; }
 
-        public RepairActions(int slot, Button free, Button speedup, Spinner acting, GameObject error, Action refresh)
+        public RepairActions(
+            int slot,
+            Button free,
+            Button speedup,
+            Spinner acting,
+            GameObject error,
+            Action refresh)
         {
             this.slot = slot;
             this.acting = acting;
@@ -39,7 +45,10 @@ namespace Project.Repairs.Slot
                 Run(RepairCalls.Collect(slot));
                 return;
             }
-            ItemSelect.Open(RepairCars.Items(), OnChosen, AtelierRoom);
+            ItemSelect.Open(
+                RepairCars.Items(),
+                OnChosen,
+                AtelierRoom);
         }
 
         void OnChosen(string car)
@@ -55,17 +64,17 @@ namespace Project.Repairs.Slot
         async void Run(Awaitable<ApiException> call)
         {
             Busy = true;
-            error.SetActive(false);
-            acting.Show();
             refresh();
-            var failure = await EventGate.Watch(call);
+            await ActionRun.Run(
+                call,
+                null,
+                acting,
+                error);
             if (acting == null)
             {
                 return;
             }
             Busy = false;
-            acting.Hide();
-            error.SetActive(failure != null);
             refresh();
         }
     }

@@ -6,6 +6,8 @@ namespace Project.Sales.Screens
 {
     public class OfferDetail : MonoBehaviour
     {
+        public const string ScreenName = "offre-1";
+
         [SerializeField] Text[] buyerLabels;
         [SerializeField] Text priceLabel;
         [SerializeField] Text startLabel;

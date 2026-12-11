@@ -1,4 +1,5 @@
 // Bouton Accepter d'une ligne de vente : accepte l'offre affichée sur la ligne.
+using Project.Common.Actions;
 using Project.UI.Loading;
 using UnityEngine;
 using UnityEngine.UI;
@@ -23,7 +24,11 @@ namespace Project.Sales.Rows
             {
                 return;
             }
-            await SalesCalls.Run(SalesCalls.Accept(row.Sale.car, row.Offer.buyer), GetComponent<Button>(), loading, error);
+            await ActionRun.Run(
+                SalesCalls.Accept(row.Sale.car, row.Offer.buyer),
+                GetComponent<Button>(),
+                loading,
+                error);
         }
     }
 }

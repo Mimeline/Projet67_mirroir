@@ -33,7 +33,10 @@ namespace Project.UI
         {
             var step = swipe.Poll();
             Go(FocusState.Blocking ? current : current + step);
-            scroll = Mathf.Lerp(scroll, current, speed * Time.deltaTime);
+            scroll = Mathf.Lerp(
+                scroll,
+                current,
+                speed * Time.deltaTime);
             Place();
         }
 
@@ -47,7 +50,10 @@ namespace Project.UI
 
         public void Go(int room)
         {
-            var next = Mathf.Clamp(room, 0, strip.childCount - 1);
+            var next = Mathf.Clamp(
+                room,
+                0,
+                strip.childCount - 1);
             if (next == current) return;
             current = next;
             Changed?.Invoke(current);

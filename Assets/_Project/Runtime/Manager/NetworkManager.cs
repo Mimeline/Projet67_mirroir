@@ -2,6 +2,7 @@
 // et cale l'horloge du jeu sur celle du serveur, puis lit la sauvegarde. Chaque étape qui échoue est réessayée à délai croissant.
 using System;
 using Project.Common.Clock;
+using Project.Events.Steps;
 using Project.Network;
 using Project.Save;
 using UnityEngine;
@@ -37,7 +38,7 @@ namespace Project.Manager
             Connected = true;
             await SaveSync.SyncAtStartup();
             await Attempt(Ads.Ads.LoadConfig);
-            await Attempt(Events.EventSteps.Load);
+            await Attempt(EventSteps.Load);
         }
 
         async Awaitable Attempt(Func<Awaitable> step, float delay = 0f)

@@ -23,7 +23,10 @@ namespace Project.Inventory.Data
             var data = state != null ? state.data : null;
             for (var row = 0; row < table.Count; row++)
             {
-                entries.Add(Read(table, row, data));
+                entries.Add(Read(
+                    table,
+                    row,
+                    data));
             }
             return entries;
         }
@@ -41,7 +44,10 @@ namespace Project.Inventory.Data
             return count;
         }
 
-        static InventoryEntry Read(SheetTable table, int row, SaveData data)
+        static InventoryEntry Read(
+            SheetTable table,
+            int row,
+            SaveData data)
         {
             var id = table.Cell(row, "id");
             var seen = InventoryOwned.IsSeen(data, id);

@@ -8,4 +8,4 @@ Les ventes du joueur : mettre une voiture en vente avec un prix, voir l'offre d'
 - `Rows/` : les lignes de la pièce Vente (`SaleRowView`, `SaleSee`, `SaleAccept`).
 - `Screens/` : les écrans de la vente (`SaleStart` sur la fiche, `PriceChoice` sur l'écran prix, `OfferDetail` sur l'écran offre-1).
 
-Pourquoi : elle a demandé, depuis la fiche d'une voiture du garage, de la mettre en vente avec le choix du prix, puis de voir l'offre d'un acheteur dans l'onglet Vente. Décision D16 : l'échec d'une vente s'affiche par un objet d'erreur « Lorem ipsum ».
+Pourquoi : elle a demandé, depuis la fiche d'une voiture du garage, de la mettre en vente avec le choix du prix, puis de voir l'offre d'un acheteur dans l'onglet Vente. Décision de la nuit, à valider par Selixy : l'échec d'une vente s'affiche par un objet d'erreur « Lorem ipsum ».

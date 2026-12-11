@@ -15,20 +15,32 @@ namespace Project.Network
 
         public static async Awaitable<T> Get<T>(string path)
         {
-            return Parse<T>(await Text(path, UnityWebRequest.kHttpVerbGET, null));
+            return Parse<T>(await Text(
+                path,
+                UnityWebRequest.kHttpVerbGET,
+                null));
         }
 
         public static async Awaitable<T> Post<T>(string path, object body)
         {
-            return Parse<T>(await Text(path, UnityWebRequest.kHttpVerbPOST, JsonUtility.ToJson(body)));
+            return Parse<T>(await Text(
+                path,
+                UnityWebRequest.kHttpVerbPOST,
+                JsonUtility.ToJson(body)));
         }
 
         public static async Awaitable<T> PostJson<T>(string path, string json)
         {
-            return Parse<T>(await Text(path, UnityWebRequest.kHttpVerbPOST, json));
+            return Parse<T>(await Text(
+                path,
+                UnityWebRequest.kHttpVerbPOST,
+                json));
         }
 
-        public static async Awaitable<string> Text(string path, string method, string json)
+        public static async Awaitable<string> Text(
+            string path,
+            string method,
+            string json)
         {
             using var request = new UnityWebRequest(BaseUrl + path, method);
             request.timeout = TimeoutSeconds;

@@ -30,7 +30,11 @@ namespace Project.Save
 
         public static async Awaitable Refresh()
         {
-            await SaveCalls.Run("/save", "GET", null, ApplyText);
+            await SaveCalls.Run(
+                "/save",
+                "GET",
+                null,
+                ApplyText);
         }
 
         public static void ApplyText(string json)

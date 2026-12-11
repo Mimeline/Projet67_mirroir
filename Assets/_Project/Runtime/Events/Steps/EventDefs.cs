@@ -3,7 +3,7 @@
 using System;
 using Project.Save;
 
-namespace Project.Events
+namespace Project.Events.Steps
 {
     [Serializable]
     public class EventStep

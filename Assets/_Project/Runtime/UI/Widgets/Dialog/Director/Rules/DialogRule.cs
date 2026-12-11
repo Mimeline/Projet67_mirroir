@@ -36,15 +36,25 @@ namespace Project.UI
 
         public string SituationFor(string context)
         {
-            return Pick(context, DialogVariant.SituationOf, situation);
+            return Pick(
+                context,
+                DialogVariant.SituationOf,
+                situation);
         }
 
         public string HandPathFor(string context)
         {
-            return Pick(context, DialogVariant.HandTargetOf, handTarget ?? "");
+            return Pick(
+                context,
+                DialogVariant.HandTargetOf,
+                handTarget ?? "");
         }
 
-        string Pick(string context, Func<DialogVariant, string> field, string fallback)
+        string Pick(
+            string context,
+            Func<DialogVariant,
+            string> field,
+            string fallback)
         {
             foreach (var variant in variants)
             {

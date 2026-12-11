@@ -16,15 +16,24 @@ namespace Project.UI
         [SerializeField] Button buy;
         [SerializeField] Button back;
 
-        public static void Open(ItemOffer offer, Action confirmed, string backScreen)
+        public static void Open(
+            ItemOffer offer,
+            Action confirmed,
+            string backScreen)
         {
             var screen = FindFirstObjectByType<ItemBuy>(FindObjectsInactive.Include);
             ScreenRouter.Instance.Open(ScreenName);
-            screen.Show(offer, confirmed, backScreen);
+            screen.Show(
+                offer,
+                confirmed,
+                backScreen);
             DialogRules.Set(DialogRules.Remote);
         }
 
-        void Show(ItemOffer offer, Action confirmed, string backScreen)
+        void Show(
+            ItemOffer offer,
+            Action confirmed,
+            string backScreen)
         {
             photo.sprite = offer.image;
             title.text = offer.title;

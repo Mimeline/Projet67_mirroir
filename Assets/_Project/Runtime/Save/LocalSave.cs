@@ -28,7 +28,10 @@ namespace Project.Save
             {
                 var temporary = FilePath + ".tmp";
                 File.WriteAllText(temporary, JsonUtility.ToJson(file));
-                if (File.Exists(FilePath)) File.Replace(temporary, FilePath, null);
+                if (File.Exists(FilePath)) File.Replace(
+                    temporary,
+                    FilePath,
+                    null);
                 else File.Move(temporary, FilePath);
             }
             catch (Exception error) when (error is IOException || error is UnauthorizedAccessException)

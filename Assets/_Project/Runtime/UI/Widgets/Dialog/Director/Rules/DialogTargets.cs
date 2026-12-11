@@ -13,7 +13,10 @@ namespace Project.UI
             return rule.HandPathFor(context).Length > 0;
         }
 
-        public static RectTransform[] Targets(DialogRule rule, Transform root, string context)
+        public static RectTransform[] Targets(
+            DialogRule rule,
+            Transform root,
+            string context)
         {
             var targets = new List<RectTransform>();
             foreach (var entry in rule.HandPathFor(context).Split(';'))

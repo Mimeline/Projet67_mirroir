@@ -31,6 +31,12 @@ class CliTest(FakeProject):
         self.assertEqual(code, 1)
         self.assertIn("Assets/_Project/Runtime/A.cs:3: commentaire", output)
 
+    def test_packed_definition_fails_the_audit(self) -> None:
+        self.write("Runtime/A.cs", "class A\n{\n    void B()\n    {\n        Run(a, b, c);\n    }\n}\n")
+        code, output = self.run_main()
+        self.assertEqual(code, 1)
+        self.assertIn("Assets/_Project/Runtime/A.cs:5: appel ou signature de 3 arguments", output)
+
     def test_packed_option_lists_without_failing(self) -> None:
         self.write("Runtime/A.cs", "class A\n{\n    void B()\n    {\n        Run(a, b, c);\n    }\n}\n")
         code, output = self.run_main("--tassees")

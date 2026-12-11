@@ -3,7 +3,7 @@
 using Project.UI;
 using UnityEngine;
 
-namespace Project.Events
+namespace Project.Events.Steps
 {
     public static class EventPublish
     {

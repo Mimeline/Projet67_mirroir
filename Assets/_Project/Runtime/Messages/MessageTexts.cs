@@ -9,24 +9,42 @@ namespace Project.Messages
     {
         public static string Title(MailMessage message)
         {
-            return Dialogs.Find("msg_" + message.kind, "title", out var line) ? line.text : message.kind;
+            return Dialogs.Find(
+                "msg_" + message.kind,
+                "title",
+                out var line) ? line.text : message.kind;
         }
 
         public static string Body(MailMessage message)
         {
-            return Dialogs.Find("msg_" + message.kind, "body", out var line) ? line.text : "";
+            return Dialogs.Find(
+                "msg_" + message.kind,
+                "body",
+                out var line) ? line.text : "";
         }
 
         public static string Reward(MailReward reward)
         {
             var parts = new List<string>();
-            Add(parts, reward.boxes, "box");
-            Add(parts, reward.coins, "coins");
-            Add(parts, reward.gems, "gems");
+            Add(
+                parts,
+                reward.boxes,
+                "box");
+            Add(
+                parts,
+                reward.coins,
+                "coins");
+            Add(
+                parts,
+                reward.gems,
+                "gems");
             return string.Join(", ", parts);
         }
 
-        static void Add(List<string> parts, int amount, string unit)
+        static void Add(
+            List<string> parts,
+            int amount,
+            string unit)
         {
             if (amount > 0)
             {

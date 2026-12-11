@@ -15,7 +15,11 @@ namespace Project.Save
 
         public static Awaitable<ApiException> PostJson(string path, string json)
         {
-            return Run(path, "POST", json, SaveSync.ApplyText);
+            return Run(
+                path,
+                "POST",
+                json,
+                SaveSync.ApplyText);
         }
 
         public static string Code(ApiException error)
@@ -23,12 +27,19 @@ namespace Project.Save
             return error == null ? null : error.Code ?? error.Status.ToString();
         }
 
-        internal static async Awaitable<ApiException> Run(string path, string method, string json, Action<string> apply)
+        internal static async Awaitable<ApiException> Run(
+            string path,
+            string method,
+            string json,
+            Action<string> apply)
         {
             ApiException failure;
             try
             {
-                apply(await Api.Text(path, method, json));
+                apply(await Api.Text(
+                    path,
+                    method,
+                    json));
                 return null;
             }
             catch (ApiException error)

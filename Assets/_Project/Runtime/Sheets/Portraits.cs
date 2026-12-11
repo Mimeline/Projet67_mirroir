@@ -11,15 +11,24 @@ namespace Project.Sheets
 
         public static Sprite Pose(string speaker, string id)
         {
-            return Find(PoseTab, speaker, id);
+            return Find(
+                PoseTab,
+                speaker,
+                id);
         }
 
         public static Sprite Expression(string speaker, string id)
         {
-            return Find(ExpressionTab, speaker, id);
+            return Find(
+                ExpressionTab,
+                speaker,
+                id);
         }
 
-        static Sprite Find(string tab, string speaker, string id)
+        static Sprite Find(
+            string tab,
+            string speaker,
+            string id)
         {
             var table = SheetStore.Table(tab);
             if (table == null || string.IsNullOrEmpty(id))
@@ -29,7 +38,10 @@ namespace Project.Sheets
             foreach (var row in table.Where("id", id))
             {
                 var owner = table.Cell(row, "speaker");
-                if (owner == "" || string.Equals(owner, speaker, System.StringComparison.OrdinalIgnoreCase))
+                if (owner == "" || string.Equals(
+                    owner,
+                    speaker,
+                    System.StringComparison.OrdinalIgnoreCase))
                 {
                     return Resources.Load<Sprite>("Characters/" + table.Cell(row, "sprite"));
                 }

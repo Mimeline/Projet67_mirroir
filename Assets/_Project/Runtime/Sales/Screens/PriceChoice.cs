@@ -1,4 +1,6 @@
 // Écran prix : écrit le prix de chaque palier, puis met en vente la voiture désignée au palier choisi et revient au garage.
+using Project.Common.Actions;
+using Project.Events.Steps;
 using Project.UI;
 using Project.UI.Loading;
 using UnityEngine;
@@ -8,6 +10,8 @@ namespace Project.Sales.Screens
 {
     public class PriceChoice : MonoBehaviour
     {
+        public const string ScreenName = "prix";
+
         [SerializeField] Choice choice;
         [SerializeField] int[] prices;
         [SerializeField] Text[] labels;
@@ -32,8 +36,14 @@ namespace Project.Sales.Screens
             {
                 return;
             }
-            if (await SalesCalls.Run(SalesCalls.List(car, prices[choice.Selected]), validate, loading, error))
+            var failure = await ActionRun.Run(
+                SalesCalls.List(car, prices[choice.Selected]),
+                validate,
+                loading,
+                error);
+            if (failure == null)
             {
+                EventCursor.AdvanceAt(ScreenName);
                 ScreenRouter.Instance.Back(garageRoom);
             }
         }

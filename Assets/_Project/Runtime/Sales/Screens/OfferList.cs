@@ -7,6 +7,8 @@ namespace Project.Sales.Screens
 {
     public class OfferList : MonoBehaviour
     {
+        public const string ScreenName = "offres";
+
         [Serializable]
         class OfferSlot
         {

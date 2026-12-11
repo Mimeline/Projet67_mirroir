@@ -12,7 +12,10 @@ namespace Project.Boxes.Opening.Screens
         [SerializeField] Text label;
         [SerializeField] Choice choice;
 
-        public void Show(string id, string name, int quantity)
+        public void Show(
+            string id,
+            string name,
+            int quantity)
         {
             label.text = quantity > 1 ? name + " x" + quantity : name;
             choice.Changed += index =>

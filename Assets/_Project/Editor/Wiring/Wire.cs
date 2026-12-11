@@ -1,6 +1,7 @@
 using Project.Editor.Wiring.Screens;
 using Project.Editor.Wiring.Screens.Box;
 using Project.Editor.Wiring.Screens.Fin;
+using Project.Editor.Wiring.Screens.Inventory;
 using UnityEditor;
 
 namespace Project.Editor.Wiring

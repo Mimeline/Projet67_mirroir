@@ -1,4 +1,5 @@
 // Bouton Voir d'une ligne de vente : désigne la vente et ouvre l'écran offre-1 sur son offre.
+using Project.Sales.Screens;
 using Project.UI;
 using UnityEngine;
 using UnityEngine.UI;
@@ -22,7 +23,7 @@ namespace Project.Sales.Rows
                 return;
             }
             Sales.Select(row.Sale.car);
-            ScreenRouter.Instance.Open("offre-1");
+            ScreenRouter.Instance.Open(OfferDetail.ScreenName);
         }
     }
 }

@@ -36,7 +36,13 @@ namespace Project.Repairs.Slot
             freeButton = GetComponent<Button>();
             freeText = freeLabel.GetComponent<Text>();
             freeDefault = freeText.text;
-            actions = new RepairActions(slotNumber, freeButton, speedup, acting, error, Refresh);
+            actions = new RepairActions(
+                slotNumber,
+                freeButton,
+                speedup,
+                acting,
+                error,
+                Refresh);
         }
 
         void OnEnable()

@@ -3,5 +3,5 @@
 Code partagé par plusieurs modules.
 
 - `Clock/` : horloge du serveur (`ServerClock.Now`).
-- `Colors/` : couleurs du jeu définies une seule fois (`Palette` : doré, secondaire, erreur et leurs textes).
-- `Offline/` : l'objet « hors ligne » de la scène `UI` (`OfflineNotice`).
+- `Actions/` : `ActionRun`, la séquence commune « bloquer le bouton, roue, appeler, erreur ».
+- `Colors/` : couleurs du jeu définies une seule fois (`Palette`, `StateColor`).

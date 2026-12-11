@@ -1,7 +1,8 @@
 // L'écran de révélation : la voiture tirée, avec son modèle, sa rareté, son état et l'état de ses quatre éléments.
 // Sans voiture tirée, il attend que la main et les appels suivis soient terminés, valide l'étape du tuto dont le lieu est « revelation », puis passe à l'écran de fin.
 using Project.Boxes.Opening.Data;
-using Project.Events;
+using Project.Common.Colors;
+using Project.Events.Steps;
 using Project.UI;
 using UnityEngine;
 using UnityEngine.UI;
@@ -41,10 +42,20 @@ namespace Project.Boxes.Opening.Screens
             model.text = OpeningCatalog.CarName(car.model);
             rarity.text = car.rarity;
             state.text = car.state;
-            windshield.text = car.windshield;
-            engine.text = car.engine;
-            body.text = car.body;
-            tires.text = car.tires;
+            Show(windshield, car.windshield);
+            Show(engine, car.engine);
+            Show(body, car.body);
+            Show(tires, car.tires);
+        }
+
+        static void Show(Text label, string elementState)
+        {
+            label.text = elementState;
+            var tag = label.GetComponentInParent<Image>();
+            if (tag != null && StateColor.TryOf(elementState, out var color))
+            {
+                tag.color = color;
+            }
         }
     }
 }

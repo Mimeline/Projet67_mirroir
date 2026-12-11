@@ -1,6 +1,6 @@
 # Repairs
 
-Les réparations de l'Atelier : confier une voiture, accélérer, voir le minuteur, récupérer la voiture finie. Il n'y a plus d'écran `reparateur` : l'Atelier est le seul endroit où l'on répare et accélère.
+Les réparations de l'Atelier : confier une voiture, accélérer, voir le minuteur, récupérer la voiture finie. L'Atelier est le seul endroit où l'on répare et accélère.
 
 - `Repairs.cs` : `Slots` (les réparations par numéro de poste, finies comprises tant qu'elles ne sont pas récupérées) et `Changed`. Les postes sont relus dans `state.raw` à chaque sauvegarde reçue du serveur par `SaveCalls` ou `SaveSync.Refresh`, d'où qu'elle vienne.
 - `RepairCalls.cs` : `Start(slot, car)`, `Speedup(slot)`, `Collect(slot)` (via `SaveCalls`, qui rend l'erreur du serveur ou `null`) et `Check(slot, stillWanted)` (`POST /repairs/check`). `Check` lit `finished` dans la réponse du serveur (pas dans `SaveSync.Current`) ; il relance sur une absence de réponse ou un 5xx (délai doublé de 2 s à 16 s), s'arrête sur un 4xx après avoir relu la sauvegarde (`slot_empty` libère le poste), et recale l'horloge (`ClockSync`) quand la réparation n'est pas finie.

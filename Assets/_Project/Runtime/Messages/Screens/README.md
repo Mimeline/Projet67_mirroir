@@ -8,4 +8,4 @@ Les composants des écrans de la messagerie, branchés sur les prefabs `messager
 
 ## Pourquoi
 
-- Décision D16 du plan : un message d'erreur visible réutilise « Lorem ipsum » dans un objet d'erreur unique par écran ; le code serveur est journalisé par `Inbox`.
+- Décision de la nuit, à valider par Selixy : un message d'erreur visible réutilise « Lorem ipsum » dans un objet d'erreur unique par écran ; le code serveur est journalisé par `Inbox`.

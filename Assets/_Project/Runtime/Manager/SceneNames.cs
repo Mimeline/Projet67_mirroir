@@ -7,6 +7,11 @@ namespace Project.Manager
         public const string Enviro = "Assets/_Project/Scenes/Enviro/Env.unity";
         public const string Ui = "Assets/_Project/Scenes/UI/UI.unity";
 
-        public static readonly string[] All = { Root, Enviro, Ui };
+        public static readonly string[] All =
+        {
+            Root,
+            Enviro,
+            Ui
+        };
     }
 }

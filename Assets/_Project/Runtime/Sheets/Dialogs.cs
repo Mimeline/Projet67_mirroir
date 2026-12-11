@@ -17,7 +17,10 @@ namespace Project.Sheets
     {
         public const string Tab = "Dialogs";
 
-        public static bool Find(string situation, string variant, out DialogLine line)
+        public static bool Find(
+            string situation,
+            string variant,
+            out DialogLine line)
         {
             line = default;
             var table = SheetStore.Table(Tab);

@@ -1,5 +1,6 @@
 // Ligne de la pièce Vente : la vente d'index donné de la sauvegarde, son prix, et son offre (acheteur, prix) s'il y en a une.
 // Sans vente, la ligne est cachée ; un clic sur la ligne désigne la vente et ouvre l'écran offres.
+using Project.Sales.Screens;
 using Project.Save;
 using Project.UI;
 using UnityEngine;
@@ -39,7 +40,7 @@ namespace Project.Sales.Rows
         void Open()
         {
             Sales.Select(Sale.car);
-            ScreenRouter.Instance.Open("offres");
+            ScreenRouter.Instance.Open(OfferList.ScreenName);
         }
 
         void Show(SaveState state)

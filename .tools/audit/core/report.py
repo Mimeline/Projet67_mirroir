@@ -19,6 +19,7 @@ def audit(root: Path) -> list[Violation]:
         + check_comments(root)
         + check_folders(root)
         + check_metas(root)
+        + check_packed(root)
         + check_references(root)
     )
     return sorted(found)

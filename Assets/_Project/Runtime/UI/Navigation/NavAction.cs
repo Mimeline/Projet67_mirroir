@@ -20,7 +20,10 @@ namespace Project.UI
         [SerializeField] string screen;
         [SerializeField] int room;
 
-        public void Setup(Kind value, string screenName, int roomIndex)
+        public void Setup(
+            Kind value,
+            string screenName,
+            int roomIndex)
         {
             kind = value;
             screen = screenName;

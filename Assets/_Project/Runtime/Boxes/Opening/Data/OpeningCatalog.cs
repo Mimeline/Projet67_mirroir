@@ -32,7 +32,10 @@ namespace Project.Boxes.Opening.Data
                 "name");
         }
 
-        static string Cell(string tab, string id, string column)
+        static string Cell(
+            string tab,
+            string id,
+            string column)
         {
             var table = SheetStore.Table(tab);
             if (table == null)

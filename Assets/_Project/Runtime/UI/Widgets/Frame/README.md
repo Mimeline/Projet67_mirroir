@@ -6,4 +6,4 @@
 
 ## Pourquoi
 
-- Plan de la passe 2, I-C3 : le joueur voyait des valeurs figées. Ce que le serveur ne donne pas (barre d'expérience) est masqué plutôt qu'inventé.
+- Le joueur voyait des valeurs figées. Ce que le serveur ne donne pas (barre d'expérience) est masqué plutôt qu'inventé.

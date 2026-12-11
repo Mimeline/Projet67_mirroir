@@ -6,7 +6,7 @@ La pièce garage affiche les voitures de la sauvegarde (`SaveState.data.cars`).
 - `GarageSlot.cs` : sur `GarageLevel 1` et `GarageLevel 2` (champs `nameLabel`, `rarityLabel`, `stateLabel`). Une place sans voiture est masquée.
 - `GarageLabels.cs` : le nom vient de `OpeningCatalog.CarName` (onglet `Cars`) ; rareté et état viennent de la sauvegarde. Les mots sont ceux déjà présents dans le prefab : `common` Commune, `rare` Rare, `damaged` Cassée, `wreck` Épave. Les autres valeurs (`epic`, `new`) n'ont pas de mot dans le projet : « Lorem ipsum » (`InventoryCatalog.Missing`).
 
-Le branchement dans `Room Garage.prefab` se fait par `Project.Editor.GarageWiring.Apply` (dans `Editor/`), qui retire aussi les textes des voitures factices.
+Le branchement dans `Room Garage.prefab` se fait par `Project.Editor.Wiring.Screens.Garage.GarageWiring.Apply` (dans `Editor/Wiring/Screens/Garage/`), qui retire aussi les textes des voitures factices.
 
 ## Pourquoi
 

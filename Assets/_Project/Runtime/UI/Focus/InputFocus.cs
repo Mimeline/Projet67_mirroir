@@ -25,7 +25,10 @@ namespace Project.UI
 
         public bool IsRaycastLocationValid(Vector2 point, Camera camera)
         {
-            return !FocusState.Blocking || RectTransformUtility.RectangleContainsScreenPoint(FocusState.target, point, camera);
+            return !FocusState.Blocking || RectTransformUtility.RectangleContainsScreenPoint(
+                FocusState.target,
+                point,
+                camera);
         }
 
         void LateUpdate()
@@ -47,7 +50,10 @@ namespace Project.UI
 
         static bool Touching(Pointer pointer)
         {
-            return RectTransformUtility.RectangleContainsScreenPoint(FocusState.target, pointer.position.ReadValue(), null);
+            return RectTransformUtility.RectangleContainsScreenPoint(
+                FocusState.target,
+                pointer.position.ReadValue(),
+                null);
         }
     }
 }

@@ -14,14 +14,23 @@ namespace Project.Performance
         public static int RefreshRate()
         {
             var hz = Mathf.RoundToInt((float)Screen.currentResolution.refreshRateRatio.value);
-            return Mathf.Clamp(hz > 0 ? hz : FallbackRefresh, 30, MaxFrameRate);
+            return Mathf.Clamp(
+                hz > 0 ? hz : FallbackRefresh,
+                30,
+                MaxFrameRate);
         }
 
         public static float RenderScale()
         {
             float byDpi = Screen.dpi > 0 ? TargetDpi / Screen.dpi : 1f;
-            float byPixels = (float)MaxRenderedLongSide / Mathf.Max(Screen.width, Screen.height, 1);
-            return Mathf.Clamp(Mathf.Min(byDpi, byPixels), MinScale, 1f);
+            float byPixels = (float)MaxRenderedLongSide / Mathf.Max(
+                Screen.width,
+                Screen.height,
+                1);
+            return Mathf.Clamp(
+                Mathf.Min(byDpi, byPixels),
+                MinScale,
+                1f);
         }
     }
 }

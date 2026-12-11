@@ -4,7 +4,7 @@ using Project.Sheets;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace Project.Common.Offline
+namespace Project.Offline
 {
     public class OfflineNotice : MonoBehaviour
     {

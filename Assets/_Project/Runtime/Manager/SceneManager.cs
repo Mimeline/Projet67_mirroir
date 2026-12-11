@@ -20,12 +20,6 @@ namespace Project.Manager
             await UnitySceneManager.LoadSceneAsync(path, LoadSceneMode.Additive);
         }
 
-        public async Awaitable Unload(string path)
-        {
-            if (!IsLoaded(path)) return;
-            await UnitySceneManager.UnloadSceneAsync(path);
-        }
-
         public void Activate(string path) => UnitySceneManager.SetActiveScene(UnitySceneManager.GetSceneByPath(path));
     }
 }

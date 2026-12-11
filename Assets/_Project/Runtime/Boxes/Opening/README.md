@@ -10,7 +10,7 @@ L'ouverture d'une box : le tirage du serveur (`opening` de la sauvegarde) affich
 
 ## Qui fait quoi
 
-- `Stock` (dossier parent) garde seulement la réserve (`Count`, `Begin`, `End`, `HasNext`) : l'appel au serveur n'est plus fait à l'ouverture de la révélation.
+- `Stock` (dossier parent) garde seulement la réserve (`Count`, `Begin`, `End`, `HasNext`).
 - La box s'ouvre à l'arrivée sur l'écran `box` ; ses cartons sont posés d'après `opening.cartons`, un par entrée.
 - Le bouton « Terminer » de l'écran `fin` est un `StockNext` : il envoie `resolve`, puis ouvre la box suivante de la réserve ou revient à la pièce.
 

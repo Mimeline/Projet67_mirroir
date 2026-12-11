@@ -25,7 +25,10 @@ namespace Project.UI
 
         void Update()
         {
-            progress = Mathf.MoveTowards(progress, visible ? 1f : 0f, Time.unscaledDeltaTime / duration);
+            progress = Mathf.MoveTowards(
+                progress,
+                visible ? 1f : 0f,
+                Time.unscaledDeltaTime / duration);
             Apply();
         }
 
@@ -33,7 +36,10 @@ namespace Project.UI
         {
             group.alpha = progress;
             group.blocksRaycasts = false;
-            transform.localScale = Vector3.one * Mathf.Lerp(hiddenScale, 1f, progress);
+            transform.localScale = Vector3.one * Mathf.Lerp(
+                hiddenScale,
+                1f,
+                progress);
         }
     }
 }

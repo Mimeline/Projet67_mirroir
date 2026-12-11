@@ -19,8 +19,14 @@ namespace Project.UI
             for (var index = 0; index < helper.currentVertCount; index++)
             {
                 helper.PopulateUIVertex(ref vertex, index);
-                var height = Mathf.InverseLerp(rect.yMin, rect.yMax, vertex.position.y);
-                vertex.color = vertex.color * Color.Lerp(bottom, top, height);
+                var height = Mathf.InverseLerp(
+                    rect.yMin,
+                    rect.yMax,
+                    vertex.position.y);
+                vertex.color = vertex.color * Color.Lerp(
+                    bottom,
+                    top,
+                    height);
                 helper.SetUIVertex(vertex, index);
             }
         }

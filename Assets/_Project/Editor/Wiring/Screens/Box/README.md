@@ -7,4 +7,4 @@ Câblage de `box.prefab`.
 
 ## Pourquoi
 
-- Décision D16 (plan de la passe 2) : un message d'erreur visible réutilise « Lorem ipsum » dans un objet d'erreur unique par écran.
+- Décision de la nuit, à valider par Selixy : un message d'erreur visible réutilise « Lorem ipsum » dans un objet d'erreur unique par écran.

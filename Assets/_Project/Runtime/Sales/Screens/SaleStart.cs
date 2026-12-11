@@ -22,7 +22,7 @@ namespace Project.Sales.Screens
             var selected = string.IsNullOrEmpty(car) ? FirstCar() : car;
             Sales.Select(selected);
             SaleNames.Remember(selected);
-            ScreenRouter.Instance.Open("prix");
+            ScreenRouter.Instance.Open(PriceChoice.ScreenName);
         }
 
         static string FirstCar()

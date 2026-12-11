@@ -35,7 +35,10 @@ namespace Project.UI
                 return;
             }
             nextRetry = Time.unscaledTime + 0.3f;
-            hand.PointAt(DialogTargets.Targets(current, transform.parent, DialogContext.Current));
+            hand.PointAt(DialogTargets.Targets(
+                current,
+                transform.parent,
+                DialogContext.Current));
         }
 
         void Refresh()
@@ -47,19 +50,36 @@ namespace Project.UI
             if (string.IsNullOrEmpty(situation))
             {
                 dialog.Hide();
-                stage.Present("", "", "", false);
+                stage.Present(
+                    "",
+                    "",
+                    "",
+                    false);
                 hand.Hide();
                 return;
             }
-            var targets = DialogTargets.Targets(rule, transform.parent, DialogContext.Current);
+            var targets = DialogTargets.Targets(
+                rule,
+                transform.parent,
+                DialogContext.Current);
             if (rule.auto)
             {
-                DialogAuto.Place(rule, targets, (RectTransform)transform.parent);
+                DialogAuto.Place(
+                    rule,
+                    targets,
+                    (RectTransform)transform.parent);
             }
             rule.PlaceOn(dialog.Use(rule.bubble).Rect);
-            stage.Present(rule.left, rule.center, rule.right, rule.alternate);
+            stage.Present(
+                rule.left,
+                rule.center,
+                rule.right,
+                rule.alternate);
             hand.PointAt(targets);
-            dialog.Say(situation, null, rule.auto && rule.bubble == BubbleKind.Speech);
+            dialog.Say(
+                situation,
+                null,
+                rule.auto && rule.bubble == BubbleKind.Speech);
         }
     }
 }

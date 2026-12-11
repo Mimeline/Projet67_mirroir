@@ -1,5 +1,4 @@
 // La liste des messages : une ligne par message, copiée du modèle, qui ouvre son détail.
-using Project.Messages;
 using Project.Messages.Json;
 using Project.Sheets;
 using Project.UI;
@@ -57,7 +56,7 @@ namespace Project.Messages.Screens
         static void Open(MailMessage message)
         {
             Inbox.Selected = message;
-            ScreenRouter.Instance.Open("message");
+            ScreenRouter.Instance.Open(MessageDetail.ScreenName);
         }
     }
 }

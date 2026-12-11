@@ -8,12 +8,42 @@ namespace Project.Editor.Wiring
     {
         static readonly string[][] Names =
         {
-            new[] { Paths.Box, "Carton modèle", "CartonTemplate" },
-            new[] { Paths.Fin, "Ligne modèle", "RowTemplate" },
-            new[] { Paths.Fin, "Erreur", "Error" },
-            new[] { Paths.Fin, "Garder", "Keep" },
-            new[] { Paths.Fin, "Vendre", "Sell" },
-            new[] { Paths.Inventory, "Carte modèle", "CardTemplate" },
+            new[]
+            {
+                Paths.Box,
+                "Carton modèle",
+                "CartonTemplate"
+            },
+            new[]
+            {
+                Paths.Fin,
+                "Ligne modèle",
+                "RowTemplate"
+            },
+            new[]
+            {
+                Paths.Fin,
+                "Erreur",
+                "Error"
+            },
+            new[]
+            {
+                Paths.Fin,
+                "Garder",
+                "Keep"
+            },
+            new[]
+            {
+                Paths.Fin,
+                "Vendre",
+                "Sell"
+            },
+            new[]
+            {
+                Paths.Inventory,
+                "Carte modèle",
+                "CardTemplate"
+            },
         };
 
         public static void Run()

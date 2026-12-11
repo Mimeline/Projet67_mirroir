@@ -9,7 +9,10 @@ namespace Project.UI
         const float TopOffset = 110f;
         const float BottomOffset = 80f;
 
-        public static void Place(DialogRule rule, RectTransform[] targets, RectTransform root)
+        public static void Place(
+            DialogRule rule,
+            RectTransform[] targets,
+            RectTransform root)
         {
             rule.bubble = rule.place.StartsWith(PlaceTracker.RoomPrefix) ? BubbleKind.Speech : BubbleKind.Message;
             rule.bottom = targets.Length > 0 && IsUpper(targets[0], root);

@@ -1,5 +1,6 @@
 // Valide l'étape courante d'un tap sur l'écran quand elle n'a pas de main (une étape avec une main ne se valide que par son interaction forcée).
 // Il suit le lieu du joueur : le tap ne compte que sur le lieu de l'étape.
+using Project.Events.Steps;
 using Project.UI;
 using UnityEngine;
 using UnityEngine.InputSystem;

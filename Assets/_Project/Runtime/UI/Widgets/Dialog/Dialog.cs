@@ -40,16 +40,31 @@ namespace Project.UI
             fade.Set(false);
         }
 
-        public void Say(string situation, string variant = null, bool cast = false)
+        public void Say(
+            string situation,
+            string variant = null,
+            bool cast = false)
         {
             StopAllCoroutines();
-            StartCoroutine(Speak(situation, variant, cast));
+            StartCoroutine(Speak(
+                situation,
+                variant,
+                cast));
         }
 
-        IEnumerator Speak(string situation, string variant, bool cast)
+        IEnumerator Speak(
+            string situation,
+            string variant,
+            bool cast)
         {
-            yield return SheetStore.Load(Dialogs.Tab, Portraits.PoseTab, Portraits.ExpressionTab);
-            if (!Dialogs.Find(situation, variant, out var line))
+            yield return SheetStore.Load(
+                Dialogs.Tab,
+                Portraits.PoseTab,
+                Portraits.ExpressionTab);
+            if (!Dialogs.Find(
+                situation,
+                variant,
+                out var line))
             {
                 Debug.LogWarning("Dialogs : situation " + situation + " introuvable");
                 Hide();
@@ -57,10 +72,17 @@ namespace Project.UI
             }
             if (cast)
             {
-                stage.Present("", "", line.speaker, false);
+                stage.Present(
+                    "",
+                    "",
+                    line.speaker,
+                    false);
             }
             stage.Apply(line);
-            current.Fill(line.speaker, line.text, stage.Portrait(line.speaker));
+            current.Fill(
+                line.speaker,
+                line.text,
+                stage.Portrait(line.speaker));
             Show();
         }
     }

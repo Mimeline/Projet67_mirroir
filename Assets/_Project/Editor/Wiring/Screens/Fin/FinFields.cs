@@ -1,5 +1,6 @@
 using Project.Boxes;
 using Project.Boxes.Opening.Screens;
+using Project.Common.Colors;
 using Project.Editor.Wiring.Tools;
 using Project.UI;
 using UnityEditor;
@@ -70,7 +71,7 @@ namespace Project.Editor.Wiring.Screens.Fin
                 body.Find("Gains/Gains/Label 0").GetComponent<Text>(),
                 "Lorem ipsum");
             error.fontSize = 14;
-            error.color = new Color(1f, 0.3019608f, 0.22745098f, 1f);
+            error.color = Palette.Error;
             Rects.Place(
                 (RectTransform)error.transform,
                 new Vector2(0f, 0f),

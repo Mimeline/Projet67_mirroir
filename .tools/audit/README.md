@@ -15,7 +15,7 @@ Sortie : une ligne `chemin:ligne: règle` par dépassement, puis le total. Code 
 - `core/` : le programme (`report.py`, `csharp/`, `project/`, `rules/`).
 - `tests/` : chaque règle est prouvée capable d'échouer sur du code fictif écrit dans un dossier temporaire ; `tests/tool/` vérifie que le Python de l'outil suit les règles qu'il contrôle.
 
-Relevé non bloquant des définitions tassées (seuil D23 du plan de la passe 3, constantes dans `core/csharp/groups.py`), qui rend toujours 0 :
+Liste des seules définitions tassées (constantes dans `core/csharp/groups.py`), qui rend toujours 0 :
 
 ```
 python3 -I .tools/audit --tassees
@@ -29,7 +29,7 @@ python3 -I .tools/audit --tassees
 - Dossier de code (qui contient du `.cs`, à tout niveau) : 5 éléments au plus, soit les `.cs` et les sous-dossiers de code ; `.meta`, `README.md` et `.asmdef` ne comptent pas. `Assets/_Project/Runtime/`, racine de l'assembly, est hors de cette limite (décision D19 du plan) ; `Editor/` n'est pas exempté.
 - Chaque dossier de code a un `README.md`.
 - Références sérialisées : dans les `.prefab` et `.unity` de `Assets/_Project`, un champ de MonoBehaviour dont la valeur `{fileID: N}` vise un `--- !u!1 &N` (GameObject) alors que son script le déclare d'un autre type que `GameObject` est une erreur (détail dans `core/rules/assets/references/README.md`).
-- Définitions tassées (option `--tassees` seulement) : sur une seule ligne, collection ou initialiseur de 2 éléments ou plus, tuple de 2 éléments ou plus, appel ou signature de 3 arguments ou plus.
+- Définitions tassées (bloquantes ; `--tassees` les liste seules) : sur une seule ligne, collection ou initialiseur de 2 éléments ou plus, tuple de 2 éléments ou plus, appel ou signature de 3 arguments ou plus.
 - Chaque fichier ou dossier de `Assets/_Project` (dossier lui-même compris) a son `.meta`, et chaque `.meta` a sa cible. Les noms commençant par `.` ou finissant par `~` sont ignorés, comme Unity.
 
 ## Ce qui compte comme fonction

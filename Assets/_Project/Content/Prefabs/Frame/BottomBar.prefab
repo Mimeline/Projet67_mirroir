@@ -1165,7 +1165,6 @@ MonoBehaviour:
   - {fileID: 4615810757348455725}
   - {fileID: 7057638909275264562}
   activeBackground: {r: 0.22, g: 0.22, b: 0.29, a: 1}
-  activeLabel: {r: 1, g: 0.77254903, b: 0.19215687, a: 1}
   idleLabel: {r: 1, g: 1, b: 1, a: 0.7}
 --- !u!1 &6481155698433981998
 GameObject:

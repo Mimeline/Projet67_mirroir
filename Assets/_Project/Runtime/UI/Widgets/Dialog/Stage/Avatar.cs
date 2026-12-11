@@ -33,9 +33,16 @@ namespace Project.UI
 
         public void Apply(DialogLine line, bool alternate)
         {
-            var speaking = string.Equals(line.speaker, Character, StringComparison.OrdinalIgnoreCase);
+            var speaking = string.Equals(
+                line.speaker,
+                Character,
+                StringComparison.OrdinalIgnoreCase);
             body.gameObject.SetActive(speaking || !alternate);
-            body.color = speaking ? Color.white : new Color(dimmed, dimmed, dimmed, 1f);
+            body.color = speaking ? Color.white : new Color(
+                dimmed,
+                dimmed,
+                dimmed,
+                1f);
             if (speaking)
             {
                 Replace(body, Portraits.Pose(line.speaker, line.pose));

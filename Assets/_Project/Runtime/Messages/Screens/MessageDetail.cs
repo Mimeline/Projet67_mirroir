@@ -1,6 +1,7 @@
 // Le détail d'un message : expéditeur, texte, récompense ; la récompense se récupère à l'ouverture.
 // Récupérer des box ouvre l'écran des cartons.
 using Project.Boxes;
+using Project.Boxes.Opening.Screens;
 using Project.Messages.Json;
 using Project.UI;
 using UnityEngine;
@@ -10,6 +11,8 @@ namespace Project.Messages.Screens
 {
     public class MessageDetail : MonoBehaviour
     {
+        public const string ScreenName = "message";
+
         [SerializeField] Text sender;
         [SerializeField] Text body;
         [SerializeField] Text reward;
@@ -68,7 +71,7 @@ namespace Project.Messages.Screens
             Stock.Begin();
             if (Stock.Opening)
             {
-                ScreenRouter.Instance.Open("box");
+                ScreenRouter.Instance.Open(BoxScreen.ScreenName);
             }
         }
     }

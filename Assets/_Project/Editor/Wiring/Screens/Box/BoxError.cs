@@ -1,3 +1,4 @@
+using Project.Common.Colors;
 using Project.Editor.Wiring.Tools;
 using Project.UI;
 using UnityEngine;
@@ -25,7 +26,7 @@ namespace Project.Editor.Wiring.Screens.Box
                 source,
                 "Lorem ipsum");
             error.fontSize = 14;
-            error.color = new Color(1f, 0.3019608f, 0.22745098f, 1f);
+            error.color = Palette.Error;
             error.raycastTarget = true;
             Rects.Place(
                 (RectTransform)error.transform,

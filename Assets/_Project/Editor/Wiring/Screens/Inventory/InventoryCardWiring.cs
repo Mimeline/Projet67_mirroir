@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Project.Common.Colors;
 using Project.Editor.Wiring.Tools;
 using Project.Inventory;
 using Project.UI;
@@ -6,7 +7,7 @@ using UnityEditor;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace Project.Editor.Wiring.Screens
+namespace Project.Editor.Wiring.Screens.Inventory
 {
     public static class InventoryCardWiring
     {
@@ -73,7 +74,7 @@ namespace Project.Editor.Wiring.Screens
                 new Vector2(92f, 44f));
             var picture = silhouette.gameObject.AddComponent<Image>();
             picture.sprite = AssetDatabase.LoadAssetAtPath<Sprite>(Paths.Silhouette);
-            picture.color = new Color(0.3647059f, 0.4f, 0.46666667f, 1f);
+            picture.color = Palette.Secondary;
             picture.preserveAspect = true;
             picture.raycastTarget = false;
             Prefabs.Link(

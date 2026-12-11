@@ -1,4 +1,5 @@
 using Project.Boxes.Opening.Screens;
+using Project.Common.Colors;
 using Project.Editor.Wiring.Tools;
 using UnityEngine;
 using UnityEngine.UI;
@@ -38,7 +39,7 @@ namespace Project.Editor.Wiring.Screens.Box
                 body,
                 new Vector2(0.5f, 0.5f),
                 Vector2.zero,
-                new Color(1f, 0.77254903f, 0.19215687f, 1f));
+                Palette.Gold);
             var screen = root.AddComponent<BoxScreen>();
             Prefabs.Link(
                 screen,

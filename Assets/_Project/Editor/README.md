@@ -2,7 +2,6 @@
 
 Assembly éditeur seule (`Project.Editor`, référence `Project.Runtime`). Elle ne part pas dans le jeu.
 
-- `Wiring/` : le script qui branche les écrans de box et l'inventaire dans les prefabs et la scène.
-- `GarageWiring.cs` : branche la pièce garage (`Room Garage.prefab`) sur `Garage/`, avec `-executeMethod Project.Editor.GarageWiring.Apply`.
+- `Wiring/` : les scripts qui branchent les écrans de box, l'inventaire et la pièce garage dans les prefabs et la scène.
 
 Lancement du reste : Unity en mode batch avec `-executeMethod Project.Editor.Wiring.Wire.Run`.

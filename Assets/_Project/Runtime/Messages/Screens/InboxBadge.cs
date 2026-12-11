@@ -1,5 +1,4 @@
 // Pastille du nombre de messages non récupérés : cachée quand il n'y en a pas.
-using Project.Messages;
 using UnityEngine;
 using UnityEngine.UI;
 

@@ -19,7 +19,10 @@ namespace Project.UI
             }
         }
 
-        public void Fill(string speaker, string line, Sprite portrait)
+        public void Fill(
+            string speaker,
+            string line,
+            Sprite portrait)
         {
             nameLabel.text = speaker;
             text.text = line;

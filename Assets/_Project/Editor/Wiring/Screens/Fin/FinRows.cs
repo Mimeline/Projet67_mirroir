@@ -18,7 +18,7 @@ namespace Project.Editor.Wiring.Screens.Fin
                 new Vector2(0f, 92f),
                 Vector2.zero);
             scroll.SetAsFirstSibling();
-            scroll.gameObject.AddComponent<Image>().color = new Color(0f, 0f, 0f, 0f);
+            scroll.gameObject.AddComponent<Image>().color = Color.clear;
             scroll.gameObject.AddComponent<RectMask2D>();
             var content = Rects.Child(
                 scroll,
@@ -45,7 +45,11 @@ namespace Project.Editor.Wiring.Screens.Fin
             Layouts.Vertical(
                 items.gameObject,
                 4f,
-                new RectOffset(12, 12, 40, 12));
+                new RectOffset(
+                    12,
+                    12,
+                    40,
+                    12));
             items.Find("Label 0").gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
             var rows = Rects.Child(
                 items,
@@ -67,7 +71,11 @@ namespace Project.Editor.Wiring.Screens.Fin
             model.name = "RowTemplate";
             Layouts.Horizontal(
                 model.gameObject,
-                8f).padding = new RectOffset(12, 12, 0, 0);
+                8f).padding = new RectOffset(
+                    12,
+                    12,
+                    0,
+                    0);
             Rects.Element(
                 model.gameObject,
                 -1f,
@@ -118,7 +126,11 @@ namespace Project.Editor.Wiring.Screens.Fin
             Prefabs.LinkList(
                 choice,
                 "options",
-                new Object[] { keep, sell });
+                new Object[]
+                {
+                    keep,
+                    sell
+                });
             return choice;
         }
 

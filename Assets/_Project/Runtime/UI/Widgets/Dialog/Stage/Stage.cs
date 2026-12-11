@@ -21,7 +21,11 @@ namespace Project.UI
 
         bool alternate;
 
-        public void Present(string left, string center, string right, bool alternating)
+        public void Present(
+            string left,
+            string center,
+            string right,
+            bool alternating)
         {
             alternate = alternating;
             Place(slots[0], left);
@@ -65,7 +69,10 @@ namespace Project.UI
         {
             foreach (var member in cast)
             {
-                if (string.Equals(member.name, character, StringComparison.OrdinalIgnoreCase))
+                if (string.Equals(
+                    member.name,
+                    character,
+                    StringComparison.OrdinalIgnoreCase))
                 {
                     return member;
                 }

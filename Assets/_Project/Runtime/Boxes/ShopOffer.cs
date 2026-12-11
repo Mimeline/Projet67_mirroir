@@ -11,6 +11,8 @@ namespace Project.Boxes
     [RequireComponent(typeof(Button))]
     public class ShopOffer : MonoBehaviour
     {
+        const string ChoiceScreenName = "box-choix";
+
         [SerializeField] Text title;
         [SerializeField] Text price;
         [SerializeField] Text detail;
@@ -28,7 +30,10 @@ namespace Project.Boxes
                 detail = detail != null ? detail.text : "",
                 price = price.text
             };
-            ItemBuy.Open(offer, Confirm, "box-choix");
+            ItemBuy.Open(
+                offer,
+                Confirm,
+                ChoiceScreenName);
         }
 
         void Confirm()

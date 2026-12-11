@@ -4,7 +4,7 @@
 using Project.Boxes.Opening;
 using Project.Boxes.Opening.Data;
 using Project.Boxes.Opening.Screens;
-using Project.Events;
+using Project.Common.Actions;
 using Project.Save;
 using Project.UI;
 using Project.UI.Loading;
@@ -27,15 +27,14 @@ namespace Project.Boxes
 
         async void Run()
         {
-            var button = GetComponent<Button>();
-            button.interactable = false;
-            error.SetActive(false);
-            loading.Show();
-            var code = SaveCalls.Code(await EventGate.Watch(OpeningApi.Resolve()));
-            loading.Hide();
-            button.interactable = true;
+            var code = SaveCalls.Code(await ActionRun.Run(
+                OpeningApi.Resolve(),
+                GetComponent<Button>(),
+                loading,
+                error));
             if (code == OpeningApi.NoOpening)
             {
+                error.SetActive(false);
                 await SaveSync.Refresh();
                 Stock.End();
                 ScreenRouter.Instance.Back(room);
@@ -43,12 +42,12 @@ namespace Project.Boxes
             }
             if (code == OpeningApi.InvalidChoice)
             {
+                error.SetActive(false);
                 await Rebuild();
                 return;
             }
             if (code != null)
             {
-                error.SetActive(true);
                 return;
             }
             if (Stock.HasNext)

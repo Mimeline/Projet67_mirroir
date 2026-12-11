@@ -7,8 +7,24 @@ namespace Project.Performance
     public static class PerformanceSettings
     {
         public const int Auto = 0;
-        public static readonly int[] FrameRates = { Auto, 30, 60, 90, 120 };
-        public static readonly int[] ResolutionPercents = { Auto, 50, 60, 70, 80, 90, 100 };
+        public static readonly int[] FrameRates =
+        {
+            Auto,
+            30,
+            60,
+            90,
+            120
+        };
+        public static readonly int[] ResolutionPercents =
+        {
+            Auto,
+            50,
+            60,
+            70,
+            80,
+            90,
+            100
+        };
 
         const string FrameRateKey = "perf.frameRate";
         const string ResolutionKey = "perf.resolution";

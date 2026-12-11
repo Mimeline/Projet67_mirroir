@@ -1,10 +1,10 @@
 // Les events donnés par le serveur (le tuto en est un) : l'état des étapes et leurs changements.
-// Advance passe aussitôt à l'étape suivante dans le jeu et la confie à EventSync.
+// Advance passe aussitôt à l'étape suivante dans le jeu et publie Advanced, que EventSync envoie au serveur.
 using System;
 using Project.Network;
 using UnityEngine;
 
-namespace Project.Events
+namespace Project.Events.Steps
 {
     public static class EventSteps
     {
@@ -13,6 +13,7 @@ namespace Project.Events
         public static EventDef[] Definitions { get; internal set; } = new EventDef[0];
 
         public static event Action Changed;
+        public static event Action<string, string> Advanced;
 
         public static string Current
         {
@@ -64,7 +65,7 @@ namespace Project.Events
             }
             active.step = EventCursor.Following(active, finished);
             Changed?.Invoke();
-            EventSync.Send(active.id, finished);
+            Advanced?.Invoke(active.id, finished);
         }
 
         public static void Settle(string eventId, string step)

@@ -15,15 +15,24 @@ namespace Project.UI
         [SerializeField] Button back;
         [SerializeField] GameObject empty;
 
-        public static void Open(ItemChoice[] items, Action<string> chosen, int room)
+        public static void Open(
+            ItemChoice[] items,
+            Action<string> chosen,
+            int room)
         {
             var screen = FindFirstObjectByType<ItemSelect>(FindObjectsInactive.Include);
             ScreenRouter.Instance.Open(ScreenName);
-            screen.Show(items, chosen, room);
+            screen.Show(
+                items,
+                chosen,
+                room);
             DialogRules.Set(DialogRules.Remote);
         }
 
-        void Show(ItemChoice[] items, Action<string> chosen, int room)
+        void Show(
+            ItemChoice[] items,
+            Action<string> chosen,
+            int room)
         {
             Clear();
             empty.SetActive(items.Length == 0);
@@ -31,7 +40,11 @@ namespace Project.UI
             back.onClick.AddListener(() => ScreenRouter.Instance.Back(room));
             for (var index = 0; index < items.Length; index++)
             {
-                Add(items[index], index, chosen, room);
+                Add(
+                    items[index],
+                    index,
+                    chosen,
+                    room);
             }
         }
 
@@ -47,7 +60,11 @@ namespace Project.UI
             }
         }
 
-        void Add(ItemChoice item, int index, Action<string> chosen, int room)
+        void Add(
+            ItemChoice item,
+            int index,
+            Action<string> chosen,
+            int room)
         {
             var card = Instantiate(template, grid);
             card.name = "Item " + index;
@@ -56,10 +73,16 @@ namespace Project.UI
             labels[0].text = item.title;
             labels[1].text = item.detail;
             card.transform.Find("Photo").GetComponent<Image>().sprite = item.image;
-            card.onClick.AddListener(() => Pick(item.id, chosen, room));
+            card.onClick.AddListener(() => Pick(
+                item.id,
+                chosen,
+                room));
         }
 
-        static void Pick(string id, Action<string> chosen, int room)
+        static void Pick(
+            string id,
+            Action<string> chosen,
+            int room)
         {
             ScreenRouter.Instance.Back(room);
             chosen(id);
