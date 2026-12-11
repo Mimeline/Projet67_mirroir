@@ -47,8 +47,9 @@ def strip(text: str) -> tuple[str, list[int]]:
         if pair == "//" or pair == "/*":
             end = text.find("\n", index) if pair == "//" else block_comment_end(text, index)
             end = len(text) if end < 0 else end
-            first = text.count("\n", 0, index) + 1
-            comment_lines.update(range(first, first + text.count("\n", index, end) + 1))
+            first = text[:index].count("\n") + 1
+            spanned = text[index:end].count("\n")
+            comment_lines.update(range(first, first + spanned + 1))
         elif text[index] == '"':
             end = string_end(text, index)
             out.append('"' + blank(text[index + 1:end - 1]) + '"')
@@ -66,4 +67,7 @@ def strip(text: str) -> tuple[str, list[int]]:
         out.append(blank(text[index:end]))
         index = end
     code = PREPROCESSOR.sub(lambda match: blank(match.group()), "".join(out))
-    return code, sorted(comment_lines)
+    return (
+        code,
+        sorted(comment_lines),
+    )

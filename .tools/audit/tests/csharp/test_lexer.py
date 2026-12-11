@@ -10,7 +10,8 @@ class LexerTest(unittest.TestCase):
         self.assertNotIn("note", code)
 
     def test_block_comment_reports_each_line(self) -> None:
-        self.assertEqual(strip("/* a\nb */\nint c;")[1], [1, 2])
+        _, comment_lines = strip("/* a\nb */\nint c;")
+        self.assertEqual(comment_lines, list(range(1, 3)))
 
     def test_slashes_in_string_are_not_comments(self) -> None:
         code, lines = strip('var url = "http://x/{";\n')

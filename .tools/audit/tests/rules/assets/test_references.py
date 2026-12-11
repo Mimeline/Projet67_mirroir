@@ -14,7 +14,11 @@ SCRIPT = (
 META = "fileFormatVersion: 2\nguid: cb2e8ae7d7184c2f9a9e34bf7ac358a5\n"
 
 
-def prefab(loading: int, error: int = 100, labels: int = 200) -> str:
+def prefab(
+    loading: int,
+    error: int = 100,
+    labels: int = 200,
+) -> str:
     return (
         "%YAML 1.1\n"
         "--- !u!1 &100\nGameObject:\n  m_Name: Error\n"

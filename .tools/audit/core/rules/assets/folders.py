@@ -12,7 +12,9 @@ def has_code(folder: Path) -> bool:
 def code_folders(root: Path) -> list[Path]:
     project = project_of(root)
     inside = [path for path in project.rglob("*") if path.is_dir() and has_code(path)]
-    return sorted([project, *inside]) if has_code(project) else []
+    if not has_code(project):
+        return []
+    return sorted([project] + inside)
 
 
 def elements_of(folder: Path) -> list[str]:
@@ -29,7 +31,20 @@ def check_folders(root: Path) -> list[Violation]:
         name = relative(root, folder)
         elements = elements_of(folder)
         if folder != root / ASSEMBLY_ROOT and len(elements) > MAX_ELEMENTS:
-            found.append(Violation(name, 1, f"{len(elements)} éléments de code (maximum {MAX_ELEMENTS}) : {', '.join(elements)}"))
+            message = f"{len(elements)} éléments de code (maximum {MAX_ELEMENTS}) : {', '.join(elements)}"
+            found.append(
+                Violation(
+                    name,
+                    1,
+                    message,
+                )
+            )
         if not (folder / "README.md").is_file():
-            found.append(Violation(name, 1, "README.md absent"))
+            found.append(
+                Violation(
+                    name,
+                    1,
+                    "README.md absent",
+                )
+            )
     return found

@@ -10,8 +10,12 @@ class CliTest(FakeProject):
     def run_main(self, *options: str) -> tuple[int, str]:
         output = io.StringIO()
         with redirect_stdout(output):
-            code = main([str(self.root), *options])
-        return code, output.getvalue()
+            arguments = [str(self.root)] + list(options)
+            code = main(arguments)
+        return (
+            code,
+            output.getvalue(),
+        )
 
     def test_clean_project_exits_zero(self) -> None:
         self.write("Runtime/A.cs", class_with(method("One")))
@@ -23,7 +27,8 @@ class CliTest(FakeProject):
         self.write("Runtime.meta")
         (self.root / "Assets/_Project.meta").write_text("")
         code, output = self.run_main()
-        self.assertEqual((code, output), (0, "0 dépassement(s)\n"))
+        self.assertEqual(code, 0)
+        self.assertEqual(output, "0 dépassement(s)\n")
 
     def test_violation_exits_nonzero_with_path_and_line(self) -> None:
         self.write("Runtime/A.cs", "class A\n{\n    int x; // note\n}\n")

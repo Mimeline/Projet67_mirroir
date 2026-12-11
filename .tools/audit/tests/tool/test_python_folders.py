@@ -2,9 +2,9 @@ import ast
 import unittest
 from pathlib import Path
 
-from .sources import AUDIT_ROOT, python_files, python_folders
+from core import MAX_ELEMENTS
 
-MAX_ELEMENTS = 5
+from .sources import AUDIT_ROOT, python_files, python_folders
 
 
 def elements_of(folder: Path) -> list[Path]:
@@ -28,7 +28,9 @@ class PythonFoldersTest(unittest.TestCase):
 
     def test_folders_hold_five_elements_at_most(self) -> None:
         for folder in python_folders():
-            self.assertLessEqual(len(elements_of(folder)), MAX_ELEMENTS, folder)
+            count = len(elements_of(folder))
+            with self.subTest(folder=folder):
+                self.assertLessEqual(count, MAX_ELEMENTS)
 
     def test_folders_reach_each_other_through_their_index_only(self) -> None:
         for path in python_files():

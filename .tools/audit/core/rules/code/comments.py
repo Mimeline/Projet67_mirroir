@@ -19,5 +19,11 @@ def check_comments(root: Path) -> list[Violation]:
         lines = strip(read(path))[1]
         header = min(header_length(lines), MAX_HEADER_LINES)
         for line in lines[header:]:
-            found.append(Violation(relative(root, path), line, "commentaire hors de l'en-tête de 3 lignes"))
+            found.append(
+                Violation(
+                    relative(root, path),
+                    line,
+                    "commentaire hors de l'en-tête de 3 lignes",
+                )
+            )
     return found

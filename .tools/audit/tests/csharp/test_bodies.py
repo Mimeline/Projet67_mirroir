@@ -7,7 +7,8 @@ class BodiesTest(unittest.TestCase):
     def test_length_runs_from_header_to_closing_brace(self) -> None:
         source = "class A\n{\n    [Attr]\n    void B()\n    {\n        Run();\n    }\n}\n"
         function = find_functions(strip(source)[0])[0]
-        self.assertEqual((function.start, function.end), (4, 7))
+        self.assertEqual(function.start, 4)
+        self.assertEqual(function.end, 7)
 
     def test_expression_member_with_default_parameter_counts(self) -> None:
         source = "class A\n{\n    public int A(int x = 1) => x;\n}\n"

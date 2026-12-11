@@ -21,8 +21,20 @@ def check_metas(root: Path) -> list[Violation]:
     found = []
     for asset in assets_of(root):
         if not Path(str(asset) + ".meta").is_file():
-            found.append(Violation(relative(root, asset), 1, ".meta manquant"))
+            found.append(
+                Violation(
+                    relative(root, asset),
+                    1,
+                    ".meta manquant",
+                )
+            )
     for meta in project_of(root).rglob("*.meta"):
         if not Path(str(meta)[:-5]).exists():
-            found.append(Violation(relative(root, meta), 1, ".meta orphelin"))
+            found.append(
+                Violation(
+                    relative(root, meta),
+                    1,
+                    ".meta orphelin",
+                )
+            )
     return found

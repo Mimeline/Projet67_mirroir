@@ -2,9 +2,37 @@ import re
 from typing import NamedTuple
 
 GENERICS = re.compile(r"(?<=\w)<[\w\s,.<>\[\]?]*>")
-CONTROL_WORDS = {"if", "while", "for", "foreach", "switch", "using", "lock", "catch", "fixed", "when", "nameof", "typeof", "sizeof"}
-TUPLE_WORDS = {"return", "in", "yield"}
-CLOSERS = {")": "(", "}": "{"}
+CONTROL_WORDS = {
+    "if",
+    "while",
+    "for",
+    "foreach",
+    "switch",
+    "using",
+    "lock",
+    "catch",
+    "fixed",
+    "when",
+    "nameof",
+    "typeof",
+    "sizeof",
+}
+TUPLE_WORDS = {
+    "return",
+    "in",
+    "yield",
+}
+CLOSERS = {
+    ")": "(",
+    "}": "{",
+}
+LAMBDA_WORDS = TUPLE_WORDS | {"async"}
+ACCESSORS = {
+    "get",
+    "set",
+    "init",
+}
+MIN_BLOCK_STATEMENTS = 2
 MIN_CALL_ARGUMENTS = 3
 MIN_TUPLE_ELEMENTS = 2
 MIN_COLLECTION_ELEMENTS = 2
@@ -16,8 +44,10 @@ class Group(NamedTuple):
     count: int
 
 
-def blank_generics(line: str) -> str:
-    return GENERICS.sub(lambda match: " " * len(match.group()), line)
+def is_packed_block(inner: str) -> bool:
+    statements = [part.split() for part in inner.split(";")[:-1]]
+    accessors = all(part and part[-1] in ACCESSORS for part in statements)
+    return len(statements) >= MIN_BLOCK_STATEMENTS and not accessors
 
 
 def count_elements(inner: str) -> int:
@@ -37,32 +67,58 @@ def count_elements(inner: str) -> int:
     return elements + pending
 
 
-def group_kind(opener: str, before: str, after: str, count: int) -> str:
+def group_kind(
+    opener: str,
+    before: str,
+    after: str,
+    inner: str,
+) -> str:
+    count = count_elements(inner)
     if opener == "{":
+        if ";" in inner:
+            return "block" if is_packed_block(inner) else ""
         return "collection" if count >= MIN_COLLECTION_ELEMENTS else ""
     word = re.search(r"(\w+)$", before)
-    if word and word.group(1) in CONTROL_WORDS or after.startswith("=>"):
+    if word and word.group(1) in CONTROL_WORDS:
         return ""
+    if after.startswith("=>") and (not word or word.group(1) in LAMBDA_WORDS):
+        return ""
+    if after.startswith("=>"):
+        return "arrow" if count >= MIN_CALL_ARGUMENTS else ""
     if (word and word.group(1) not in TUPLE_WORDS) or before.endswith(">"):
         return "call" if count >= MIN_CALL_ARGUMENTS else ""
     return "tuple" if count >= MIN_TUPLE_ELEMENTS else ""
 
 
 def scan_line(number: int, text: str) -> list[Group]:
-    line = blank_generics(text)
+    line = GENERICS.sub(lambda match: " " * len(match.group()), text)
     found: list[Group] = []
     stack: list[tuple[str, int]] = []
     for index, ch in enumerate(line):
         if ch in "({":
-            stack.append((ch, index))
+            stack.append(
+                (
+                    ch,
+                    index,
+                )
+            )
         elif ch in CLOSERS and stack and stack[-1][0] == CLOSERS[ch]:
             opener, begin = stack.pop()
             inner = line[begin + 1:index]
-            if opener == "{" and ";" in inner:
-                continue
-            kind = group_kind(opener, line[:begin].rstrip(), line[index + 1:].lstrip(), count_elements(inner))
+            kind = group_kind(
+                opener,
+                line[:begin].rstrip(),
+                line[index + 1:].lstrip(),
+                inner,
+            )
             if kind:
-                found.append(Group(number, kind, count_elements(inner)))
+                found.append(
+                    Group(
+                        number,
+                        kind,
+                        inner.count(";") if kind == "block" else count_elements(inner),
+                    )
+                )
     return found
 
 

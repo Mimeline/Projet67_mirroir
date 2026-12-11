@@ -18,7 +18,7 @@ class FilesTest(FakeProject):
         self.assertEqual(check_files(self.root), [])
 
     def test_six_functions_fail_and_five_pass(self) -> None:
-        names = ["A", "B", "C", "D", "E"]
+        names = list("ABCDE")
         self.write("Runtime/Five.cs", class_with(*[method(name) for name in names]))
         self.write("Runtime/Six.cs", class_with(*[method(name) for name in names + ["F"]]))
         found = check_files(self.root)

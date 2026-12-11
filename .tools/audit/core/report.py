@@ -7,6 +7,7 @@ from .rules import (
     check_folders,
     check_metas,
     check_packed,
+    list_packed,
     check_references,
 )
 
@@ -36,7 +37,7 @@ def main(arguments: list[str]) -> int:
     paths = [argument for argument in arguments if argument != PACKED_OPTION]
     root = Path(paths[0]) if paths else Path(__file__).resolve().parents[3]
     if packed:
-        print_violations(sorted(check_packed(root)), "définition(s) tassée(s)")
+        print_violations(sorted(list_packed(root)), "définition(s) tassée(s)")
         return 0
     found = audit(root)
     print_violations(found, "dépassement(s)")

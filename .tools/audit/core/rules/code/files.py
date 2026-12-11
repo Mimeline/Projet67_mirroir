@@ -15,13 +15,34 @@ def check_file(root: Path, path: Path) -> list[Violation]:
     found = []
     total = len(text.splitlines())
     if total > MAX_LINES:
-        found.append(Violation(name, MAX_LINES + 1, f"fichier de {total} lignes (maximum {MAX_LINES})"))
+        message = f"fichier de {total} lignes (maximum {MAX_LINES})"
+        found.append(
+            Violation(
+                name,
+                MAX_LINES + 1,
+                message,
+            )
+        )
     if len(functions) > MAX_FUNCTIONS:
-        found.append(Violation(name, 1, f"{len(functions)} fonctions (maximum {MAX_FUNCTIONS})"))
+        message = f"{len(functions)} fonctions (maximum {MAX_FUNCTIONS})"
+        found.append(
+            Violation(
+                name,
+                1,
+                message,
+            )
+        )
     for function in functions:
         length = function.end - function.start + 1
         if length > MAX_FUNCTION_LINES:
-            found.append(Violation(name, function.start, f"fonction de {length} lignes (maximum {MAX_FUNCTION_LINES}) : {function.label}"))
+            message = f"fonction de {length} lignes (maximum {MAX_FUNCTION_LINES}) : {function.label}"
+            found.append(
+                Violation(
+                    name,
+                    function.start,
+                    message,
+                )
+            )
     return found
 
 
