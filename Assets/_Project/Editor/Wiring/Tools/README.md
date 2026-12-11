@@ -1,0 +1,7 @@
+# Tools
+
+- `Paths.cs` : chemins des prefabs, des icônes et de la scène.
+- `Prefabs.cs` : ouvrir et sauver un prefab, trouver un objet (erreur s'il manque), relier un champ sérialisé.
+- `Rects.cs` : enfant, placement, étirement, `LayoutElement`.
+- `Layouts.cs` : groupes vertical, horizontal et grille.
+- `Makers.cs` : roue (`Spinner`), texte, instance de prefab.

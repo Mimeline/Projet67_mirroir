@@ -1,6 +1,7 @@
 // L'écran de révélation : la voiture tirée, avec son modèle, sa rareté, son état et l'état de ses quatre éléments.
-// Sans voiture tirée, l'écran ne remplit rien.
+// Sans voiture tirée, l'écran passe à l'écran de fin à l'image suivante.
 using Project.Boxes.Opening.Data;
+using Project.UI;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -16,11 +17,16 @@ namespace Project.Boxes.Opening.Screens
         [SerializeField] Text body;
         [SerializeField] Text tires;
 
-        void OnEnable()
+        async void OnEnable()
         {
             var car = OpeningData.Car;
             if (car == null)
             {
+                await Awaitable.NextFrameAsync();
+                if (this != null && isActiveAndEnabled)
+                {
+                    ScreenRouter.Instance.Open("fin");
+                }
                 return;
             }
             model.text = OpeningCatalog.CarName(car.model);

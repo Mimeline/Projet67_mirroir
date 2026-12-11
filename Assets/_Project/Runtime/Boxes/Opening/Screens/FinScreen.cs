@@ -16,6 +16,8 @@ namespace Project.Boxes.Opening.Screens
         [SerializeField] GameObject itemTemplate;
         [SerializeField] GameObject carPanel;
         [SerializeField] Choice car;
+        [SerializeField] Text carName;
+        [SerializeField] Text carState;
 
         readonly List<GameObject> rows = new List<GameObject>();
 
@@ -25,9 +27,14 @@ namespace Project.Boxes.Opening.Screens
             OpeningChoices.CarChanged += ShowCar;
             car.Changed += PickCar;
             carPanel.SetActive(OpeningData.HasCar);
+            if (OpeningData.HasCar)
+            {
+                carName.text = OpeningCatalog.CarName(OpeningData.Car.model);
+                carState.text = OpeningData.Car.state;
+            }
             car.Select(0);
-            coins.text = OpeningData.Total(OpeningData.KindCoins).ToString();
-            gems.text = OpeningData.Total(OpeningData.KindGems).ToString();
+            coins.text = $"+{OpeningData.Total(OpeningData.KindCoins)} {OpeningData.KindCoins}";
+            gems.text = $"+{OpeningData.Total(OpeningData.KindGems)} {OpeningData.KindGems}";
             Fill();
         }
 

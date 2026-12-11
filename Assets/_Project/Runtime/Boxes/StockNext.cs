@@ -1,7 +1,8 @@
 // Bouton « Terminer » de l'écran de fin : envoie les choix (POST /boxes/resolve), puis ouvre la box suivante de la réserve, sinon revient à la pièce choisie.
-// Si l'envoi échoue, l'écran reste ouvert ; une box déjà résolue (no_opening) compte comme passée.
+// Si l'envoi échoue, l'écran reste ouvert et l'erreur s'affiche ; sans ouverture à résoudre (no_opening), on quitte vers la pièce sans rouvrir de box.
 using Project.Boxes.Opening;
 using Project.UI;
+using Project.UI.Loading;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -11,6 +12,8 @@ namespace Project.Boxes
     public class StockNext : MonoBehaviour
     {
         [SerializeField] int room = 2;
+        [SerializeField] Spinner loading;
+        [SerializeField] GameObject error;
 
         void Awake()
         {
@@ -21,10 +24,20 @@ namespace Project.Boxes
         {
             var button = GetComponent<Button>();
             button.interactable = false;
-            var error = await OpeningApi.Resolve();
+            error.SetActive(false);
+            loading.Show();
+            var code = await OpeningApi.Resolve();
+            loading.Hide();
             button.interactable = true;
-            if (error != null && error != OpeningApi.NoOpening)
+            if (code == OpeningApi.NoOpening)
             {
+                Stock.End();
+                ScreenRouter.Instance.Back(room);
+                return;
+            }
+            if (code != null)
+            {
+                error.SetActive(true);
                 return;
             }
             if (Stock.HasNext)

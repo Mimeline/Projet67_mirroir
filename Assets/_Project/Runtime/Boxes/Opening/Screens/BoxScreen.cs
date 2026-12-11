@@ -1,7 +1,9 @@
-// L'écran des cartons d'une box : à l'arrivée, il ouvre la box sur le serveur, puis pose un carton par entrée du tirage.
+// L'écran des cartons : à l'arrivée, il ouvre la box sur le serveur (une seule fois), puis pose un carton par entrée du tirage.
 // Le modèle de carton est hors de la rangée (Cartons) : il sert de copie, et le nombre de cartons vient du tirage.
 using Project.Boxes.Opening.Data;
 using Project.Save;
+using Project.UI;
+using Project.UI.Loading;
 using UnityEngine;
 
 namespace Project.Boxes.Opening.Screens
@@ -10,31 +12,51 @@ namespace Project.Boxes.Opening.Screens
     {
         [SerializeField] Transform row;
         [SerializeField] GameObject template;
+        [SerializeField] Spinner loading;
+        [SerializeField] int room = 2;
 
         bool catalogReady;
+        bool requesting;
+        int generation;
 
         async void OnEnable()
         {
+            var mine = ++generation;
+            Clear();
+            loading.Show();
             catalogReady = false;
             StartCoroutine(OpeningCatalog.Load(() => catalogReady = true));
-            var opened = await OpeningApi.Open(OpenSource.Take());
-            while (!catalogReady)
+            if (!requesting && OpeningData.Cartons.Length == 0)
+            {
+                requesting = true;
+                await OpeningApi.Open(OpenSource.Take());
+                requesting = false;
+            }
+            while ((requesting || !catalogReady) && Alive(mine))
             {
                 await Awaitable.NextFrameAsync();
             }
-            if (opened)
+            if (!Alive(mine))
             {
-                Build();
+                return;
             }
-            else
+            loading.Hide();
+            if (OpeningData.Cartons.Length == 0)
             {
                 Stock.End();
+                ScreenRouter.Instance.Back(room);
+                return;
             }
+            Build();
+        }
+
+        bool Alive(int mine)
+        {
+            return this != null && isActiveAndEnabled && mine == generation;
         }
 
         void Build()
         {
-            Clear();
             foreach (var carton in OpeningData.Cartons)
             {
                 var copy = Instantiate(
