@@ -24,7 +24,7 @@ namespace Project.Sales.Screens
         void OnEnable()
         {
             var sale = Sales.Find(Sales.Selected);
-            carLabel.text = Rows.SaleNames.Of(Sales.Selected);
+            carLabel.text = SaleNames.Of(Sales.Selected);
             startLabel.text = sale != null ? Sales.StartPrice(sale.price) : "";
             for (var index = 0; index < slots.Length; index++)
             {

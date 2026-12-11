@@ -1,15 +1,14 @@
 // Le nom des voitures mises en vente : retenu à la mise en vente (la vente ne garde que l'identifiant), lu dans l'onglet Cars.
 using System.Collections.Generic;
 using Project.Boxes.Opening.Data;
+using Project.Inventory.Data;
 using Project.Save;
 using UnityEngine;
 
-namespace Project.Sales.Rows
+namespace Project.Sales
 {
     public static class SaleNames
     {
-        const string Fallback = "Voiture n°";
-
         static readonly Dictionary<string, string> Known = new Dictionary<string, string>();
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
@@ -33,7 +32,11 @@ namespace Project.Sales.Rows
 
         public static string Of(string car)
         {
-            return Known.TryGetValue(car, out var name) ? name : Fallback + car;
+            if (car == null)
+            {
+                return InventoryCatalog.Missing;
+            }
+            return Known.TryGetValue(car, out var name) ? name : InventoryCatalog.Missing;
         }
     }
 }

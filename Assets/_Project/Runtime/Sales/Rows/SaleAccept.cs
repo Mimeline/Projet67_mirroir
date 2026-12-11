@@ -1,5 +1,6 @@
-// Bouton Accepter d'une ligne de vente : accepte l'offre affichée sur la ligne.
+// Bouton Accepter : accepte la première offre de la ligne de vente où il se trouve, ou de la vente désignée (Sales.Select) sans ligne.
 using Project.Common.Actions;
+using Project.Save;
 using Project.UI.Loading;
 using UnityEngine;
 using UnityEngine.UI;
@@ -20,15 +21,22 @@ namespace Project.Sales.Rows
 
         async void Run()
         {
-            if (row.Sale == null || row.Offer == null)
+            var sale = row != null ? row.Sale : Sales.Find(Sales.Selected);
+            var offer = row != null ? row.Offer : FirstOffer(sale);
+            if (sale == null || offer == null)
             {
                 return;
             }
             await ActionRun.Run(
-                SalesCalls.Accept(row.Sale.car, row.Offer.buyer),
+                SalesCalls.Accept(sale.car, offer.buyer),
                 GetComponent<Button>(),
                 loading,
                 error);
+        }
+
+        static SaveOffer FirstOffer(SaveSale sale)
+        {
+            return sale?.offers != null && sale.offers.Length > 0 ? sale.offers[0] : null;
         }
     }
 }

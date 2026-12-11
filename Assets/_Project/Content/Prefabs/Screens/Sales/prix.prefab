@@ -227,6 +227,7 @@ GameObject:
   - component: {fileID: 3422292736197640422}
   - component: {fileID: 1576097831315292104}
   - component: {fileID: 6486648564776943062}
+  - component: {fileID: 8559034156755888892}
   m_Layer: 0
   m_Name: prix
   m_TagString: Untagged
@@ -341,6 +342,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   top: {r: 0.22745098, g: 0.16862746, b: 0.09411765, a: 1}
   bottom: {r: 0.07058824, g: 0.050980393, b: 0.02745098, a: 1}
+--- !u!114 &8559034156755888892
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1073240665825237821}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3d473832ff5d40ec48ef67bf48547495, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  nameLabel: {fileID: 7314951353656317737}
 --- !u!1 &1429251601622826409
 GameObject:
   m_ObjectHideFlags: 0

@@ -12,11 +12,13 @@ namespace Project.Repairs.Slot
     public class RepairActions
     {
         const int AtelierRoom = 3;
+        const float CollectGuardSeconds = 0.6f;
 
         readonly int slot;
         readonly Spinner acting;
         readonly GameObject error;
         readonly Action refresh;
+        float collectedAt = float.NegativeInfinity;
 
         public bool Busy { get; private set; }
 
@@ -42,7 +44,13 @@ namespace Project.Repairs.Slot
         {
             if (Finished)
             {
-                Run(RepairCalls.Collect(slot));
+                Run(
+                    RepairCalls.Collect(slot),
+                    true);
+                return;
+            }
+            if (Time.unscaledTime - collectedAt < CollectGuardSeconds)
+            {
                 return;
             }
             ItemSelect.Open(
@@ -53,19 +61,25 @@ namespace Project.Repairs.Slot
 
         void OnChosen(string car)
         {
-            Run(RepairCalls.Start(slot, car));
+            Run(
+                RepairCalls.Start(slot, car),
+                false);
         }
 
         void OnSpeedup()
         {
-            Run(RepairCalls.Speedup(slot));
+            Run(
+                RepairCalls.Speedup(slot),
+                false);
         }
 
-        async void Run(Awaitable<ApiException> call)
+        async void Run(
+            Awaitable<ApiException> call,
+            bool collecting)
         {
             Busy = true;
             refresh();
-            await ActionRun.Run(
+            var failure = await ActionRun.Run(
                 call,
                 null,
                 acting,
@@ -73,6 +87,10 @@ namespace Project.Repairs.Slot
             if (acting == null)
             {
                 return;
+            }
+            if (collecting && failure == null)
+            {
+                collectedAt = Time.unscaledTime;
             }
             Busy = false;
             refresh();
