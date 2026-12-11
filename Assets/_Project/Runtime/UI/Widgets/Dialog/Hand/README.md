@@ -1,0 +1,8 @@
+# Hand
+
+La main du dialogue, qui désigne un élément à toucher.
+
+- `Hand.cs` : `PointAt(cibles)` la pose au-dessus de chaque cible tour à tour (pointe en bas) en pulsant vers elle, au-dessus de tout, bulle comprise ; `Hide()` la cache ; `Holding` dit qu'elle désigne une cible ; `Finished` signale que la dernière cible a été touchée, même si le toucher change aussitôt de lieu et fait cacher la main.
+- `HandSteps.cs` : l'enchaînement des cibles (`Next`, `Lost`, `Stop`), en `partial class Hand` : ces méthodes partagent l'état de `Hand` (cibles en attente, cible courante).
+
+Tant qu'elle désigne une cible, seule cette cible reçoit les entrées (`InputFocus`) ; dès qu'elle est touchée, la main passe à la suivante, puis disparaît et libère les entrées.

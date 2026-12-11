@@ -1,18 +1,9 @@
 // Règle du dialogue pour un lieu ("room:2" pour une pièce, le nom d'un écran sinon) : la réplique (fixe ou selon le contexte du dialogue), les avatars présents (gauche, centre, droite, montrés ensemble ou à tour de rôle), la place de la bulle et la cible de la main (un chemin qui finit par « /* » vise ses enfants un par un). `auto` : la bulle, son côté et les avatars sont déduits par DialogAuto.
 using System;
-using System.Collections.Generic;
 using UnityEngine;
 
 namespace Project.UI
 {
-    [Serializable]
-    public class DialogVariant
-    {
-        public string context;
-        public string situation;
-        public string handTarget;
-    }
-
     [Serializable]
     public class DialogRule
     {
@@ -45,56 +36,24 @@ namespace Project.UI
 
         public string SituationFor(string context)
         {
-            foreach (var variant in variants)
-            {
-                if (variant.context == context && !string.IsNullOrEmpty(variant.situation))
-                {
-                    return variant.situation;
-                }
-            }
-            return situation;
+            return Pick(context, DialogVariant.SituationOf, situation);
         }
 
-        public RectTransform[] Targets(Transform root, string context)
+        public string HandPathFor(string context)
         {
-            var targets = new List<RectTransform>();
-            foreach (var entry in HandPath(context).Split(';'))
-            {
-                var each = handEach || entry.EndsWith("/*");
-                var path = entry.EndsWith("/*") ? entry.Substring(0, entry.Length - 2) : entry;
-                var target = path.Length == 0 ? null : root.Find(path);
-                if (target == null)
-                {
-                    continue;
-                }
-                if (!each)
-                {
-                    targets.Add((RectTransform)target);
-                    continue;
-                }
-                foreach (Transform child in target)
-                {
-                    targets.Add((RectTransform)child);
-                }
-            }
-            return targets.ToArray();
+            return Pick(context, DialogVariant.HandTargetOf, handTarget ?? "");
         }
 
-        public bool WantsHand(string context)
-        {
-            return HandPath(context).Length > 0;
-        }
-
-        string HandPath(string context)
+        string Pick(string context, Func<DialogVariant, string> field, string fallback)
         {
             foreach (var variant in variants)
             {
-                if (variant.context == context && !string.IsNullOrEmpty(variant.handTarget))
+                if (variant.context == context && !string.IsNullOrEmpty(field(variant)))
                 {
-                    return variant.handTarget;
+                    return field(variant);
                 }
             }
-            return handTarget ?? "";
+            return fallback;
         }
 
         public void PlaceOn(RectTransform rect)

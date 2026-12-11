@@ -8,9 +8,6 @@ namespace Project.Events
 {
     public class EventTap : MonoBehaviour
     {
-        string screen = "";
-        int room = -1;
-
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         static void Create()
         {
@@ -18,28 +15,6 @@ namespace Project.Events
             {
                 DontDestroyOnLoad(new GameObject("EventTap", typeof(EventTap)));
             }
-        }
-
-        void OnEnable()
-        {
-            ScreenRouter.Changed += OnScreen;
-            RoomPager.Changed += OnRoom;
-        }
-
-        void OnDisable()
-        {
-            ScreenRouter.Changed -= OnScreen;
-            RoomPager.Changed -= OnRoom;
-        }
-
-        void OnScreen(string screenName)
-        {
-            screen = screenName ?? "";
-        }
-
-        void OnRoom(int index)
-        {
-            room = index;
         }
 
         void Update()
@@ -50,8 +25,7 @@ namespace Project.Events
             {
                 return;
             }
-            var place = screen != "" ? screen : "room:" + room;
-            if (place == step.place)
+            if (PlaceTracker.Current == step.place)
             {
                 EventSteps.Advance(step.step);
             }

@@ -7,45 +7,10 @@ namespace Project.UI
 {
     public class InputFocus : MonoBehaviour, ICanvasRaycastFilter
     {
-        static RectTransform target;
-        static bool pressed;
-
-        public static bool Locked
-        {
-            get
-            {
-                return target != null;
-            }
-        }
-
-        public static bool Pressing
-        {
-            get
-            {
-                return pressed && target != null;
-            }
-        }
-
-        public static bool Pressed
-        {
-            get
-            {
-                return pressed;
-            }
-        }
-
-        public static bool Blocking
-        {
-            get
-            {
-                return target != null && target.gameObject.activeInHierarchy;
-            }
-        }
-
         public static void Lock(RectTransform value)
         {
-            target = value;
-            pressed = false;
+            FocusState.target = value;
+            FocusState.pressed = false;
             var root = value.GetComponentInParent<Canvas>().rootCanvas.gameObject;
             if (root.GetComponent<InputFocus>() == null)
             {
@@ -55,26 +20,26 @@ namespace Project.UI
 
         public static void Release()
         {
-            target = null;
+            FocusState.target = null;
         }
 
         public bool IsRaycastLocationValid(Vector2 point, Camera camera)
         {
-            return !Blocking || RectTransformUtility.RectangleContainsScreenPoint(target, point, camera);
+            return !FocusState.Blocking || RectTransformUtility.RectangleContainsScreenPoint(FocusState.target, point, camera);
         }
 
         void LateUpdate()
         {
             var pointer = Pointer.current;
-            if (!Blocking || pointer == null)
+            if (!FocusState.Blocking || pointer == null)
             {
                 return;
             }
             if (pointer.press.wasPressedThisFrame)
             {
-                pressed = Touching(pointer);
+                FocusState.pressed = Touching(pointer);
             }
-            if (pointer.press.wasReleasedThisFrame && pressed && Touching(pointer))
+            if (pointer.press.wasReleasedThisFrame && FocusState.pressed && Touching(pointer))
             {
                 Release();
             }
@@ -82,7 +47,7 @@ namespace Project.UI
 
         static bool Touching(Pointer pointer)
         {
-            return RectTransformUtility.RectangleContainsScreenPoint(target, pointer.position.ReadValue(), null);
+            return RectTransformUtility.RectangleContainsScreenPoint(FocusState.target, pointer.position.ReadValue(), null);
         }
     }
 }

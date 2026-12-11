@@ -7,7 +7,7 @@ using UnityEngine.UI;
 
 namespace Project.UI
 {
-    public class Hand : MonoBehaviour
+    public partial class Hand : MonoBehaviour
     {
         [SerializeField] float amplitude = 10f;
         [SerializeField] float speed = 5f;
@@ -46,49 +46,12 @@ namespace Project.UI
 
         public void Hide()
         {
-            var touched = target != null && pending.Count == 0 && InputFocus.Pressing;
+            var touched = target != null && pending.Count == 0 && FocusState.Pressing;
             Stop();
             if (touched)
             {
                 Finished?.Invoke();
             }
-        }
-
-        void Stop()
-        {
-            pending.Clear();
-            target = null;
-            holding = false;
-            InputFocus.Release();
-            gameObject.SetActive(false);
-        }
-
-        void Lost()
-        {
-            if (InputFocus.Pressed)
-            {
-                Next(true);
-                return;
-            }
-            Stop();
-            DialogRules.Set(DialogRules.Remote);
-        }
-
-        void Next(bool touched)
-        {
-            if (pending.Count == 0)
-            {
-                Stop();
-                if (touched)
-                {
-                    Finished?.Invoke();
-                }
-                return;
-            }
-            target = pending.Dequeue();
-            holding = true;
-            InputFocus.Lock(target);
-            gameObject.SetActive(true);
         }
 
         void LateUpdate()
@@ -102,7 +65,7 @@ namespace Project.UI
                 Lost();
                 return;
             }
-            if (!InputFocus.Locked)
+            if (!FocusState.Locked)
             {
                 Next(true);
                 return;

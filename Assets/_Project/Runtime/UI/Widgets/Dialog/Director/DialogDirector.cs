@@ -11,52 +11,36 @@ namespace Project.UI
         [SerializeField] Hand hand;
         [SerializeField] DialogRule[] rules;
 
-        int room = -1;
-        string screen;
         DialogRule current;
         float nextRetry;
 
         void OnEnable()
         {
-            RoomPager.Changed += OnRoom;
-            ScreenRouter.Changed += OnScreen;
+            PlaceTracker.Changed += Refresh;
             DialogContext.Changed += Refresh;
             DialogRules.Changed += Refresh;
         }
 
         void OnDisable()
         {
-            RoomPager.Changed -= OnRoom;
-            ScreenRouter.Changed -= OnScreen;
+            PlaceTracker.Changed -= Refresh;
             DialogContext.Changed -= Refresh;
             DialogRules.Changed -= Refresh;
         }
 
-        void OnRoom(int index)
-        {
-            room = index;
-            Refresh();
-        }
-
-        void OnScreen(string screenName)
-        {
-            screen = screenName;
-            Refresh();
-        }
-
         void Update()
         {
-            if (current == null || hand.Holding || Time.unscaledTime < nextRetry || !current.WantsHand(DialogContext.Current))
+            if (current == null || hand.Holding || Time.unscaledTime < nextRetry || !DialogTargets.WantsHand(current, DialogContext.Current))
             {
                 return;
             }
             nextRetry = Time.unscaledTime + 0.3f;
-            hand.PointAt(current.Targets(transform.parent, DialogContext.Current));
+            hand.PointAt(DialogTargets.Targets(current, transform.parent, DialogContext.Current));
         }
 
         void Refresh()
         {
-            var place = string.IsNullOrEmpty(screen) ? "room:" + room : screen;
+            var place = PlaceTracker.Current;
             var rule = DialogRule.Find(DialogRules.Remote, place) ?? DialogRule.Find(rules, place);
             var situation = rule == null ? "" : rule.SituationFor(DialogContext.Current);
             current = string.IsNullOrEmpty(situation) ? null : rule;
@@ -67,7 +51,7 @@ namespace Project.UI
                 hand.Hide();
                 return;
             }
-            var targets = rule.Targets(transform.parent, DialogContext.Current);
+            var targets = DialogTargets.Targets(rule, transform.parent, DialogContext.Current);
             if (rule.auto)
             {
                 DialogAuto.Place(rule, targets, (RectTransform)transform.parent);

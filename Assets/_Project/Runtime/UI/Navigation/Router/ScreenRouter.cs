@@ -13,20 +13,9 @@ namespace Project.UI
         [SerializeField] GameObject frame;
         [SerializeField] GameObject menu;
 
-        public void Setup(GameObject frameObject, GameObject menuObject)
-        {
-            frame = frameObject;
-            menu = menuObject;
-        }
-
         void Awake()
         {
             Instance = this;
-            Hide();
-        }
-
-        public void Hide()
-        {
             Show(null);
         }
 

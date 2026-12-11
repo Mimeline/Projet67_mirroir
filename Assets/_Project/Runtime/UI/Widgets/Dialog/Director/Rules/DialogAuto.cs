@@ -11,7 +11,7 @@ namespace Project.UI
 
         public static void Place(DialogRule rule, RectTransform[] targets, RectTransform root)
         {
-            rule.bubble = rule.place.StartsWith("room:") ? BubbleKind.Speech : BubbleKind.Message;
+            rule.bubble = rule.place.StartsWith(PlaceTracker.RoomPrefix) ? BubbleKind.Speech : BubbleKind.Message;
             rule.bottom = targets.Length > 0 && IsUpper(targets[0], root);
             rule.offset = rule.bottom ? BottomOffset : TopOffset;
             rule.offsetX = 0f;
