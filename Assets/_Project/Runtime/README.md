@@ -12,3 +12,4 @@
 - `Sales/` : la vente d'une voiture (mise en vente au prix choisi, offre d'un acheteur dans la pièce Vente, acceptation) ; `Sales.cs` parle aux routes `/sales/*`.
 - `Messages/` : la messagerie (boîte du joueur, liste, détail, pastille), accessible par le menu du profil.
 - `Repairs/` : les réparations du poste 1 de l'Atelier (départ, accélération, minuteur lié à la sauvegarde).
+- `Inventory/` : l'écran `inventaire`, la collection d'items (catalogue du Sheet croisé avec la sauvegarde) et son compteur x/y collectés.
