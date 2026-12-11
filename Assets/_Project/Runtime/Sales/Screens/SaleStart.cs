@@ -1,4 +1,5 @@
 // Bouton Mettre en vente de la fiche : désigne la voiture de la fiche (à défaut, la première du garage) et ouvre l'écran prix.
+using Project.Sales.Rows;
 using Project.Save;
 using Project.UI;
 using UnityEngine;
@@ -18,7 +19,9 @@ namespace Project.Sales.Screens
 
         void Run()
         {
-            Sales.Select(string.IsNullOrEmpty(car) ? FirstCar() : car);
+            var selected = string.IsNullOrEmpty(car) ? FirstCar() : car;
+            Sales.Select(selected);
+            SaleNames.Remember(selected);
             ScreenRouter.Instance.Open("prix");
         }
 

@@ -920,6 +920,9 @@ MonoBehaviour:
   - {fileID: 8673238150030357142}
   - {fileID: 2835281762709411962}
   priceLabel: {fileID: 938025039547320350}
+  startLabel: {fileID: 5737061445604651571}
+  replyLabel: {fileID: 6112076024773200830}
+  replyFormat: Je la prends, mais pas plus de {0} coins.
 --- !u!1 &4810284293468041469
 GameObject:
   m_ObjectHideFlags: 0

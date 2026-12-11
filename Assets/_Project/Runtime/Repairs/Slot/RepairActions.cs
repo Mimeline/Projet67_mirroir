@@ -7,7 +7,7 @@ using Project.UI.Loading;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace Project.Repairs
+namespace Project.Repairs.Slot
 {
     public class RepairActions
     {

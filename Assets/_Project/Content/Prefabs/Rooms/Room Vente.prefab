@@ -78,7 +78,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: 5
+  m_Text: 
 --- !u!1 &3295489021937013131
 GameObject:
   m_ObjectHideFlags: 0
@@ -213,6 +213,7 @@ RectTransform:
   - {fileID: 6230254921424363219}
   - {fileID: 273977124840689136}
   - {fileID: 23923002779168630}
+  - {fileID: 7175016947140234047}
   m_Father: {fileID: 2114820913034097372}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.04, y: 1}
@@ -358,6 +359,85 @@ MonoBehaviour:
   m_FlexibleWidth: 1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
+--- !u!1 &7697739469432492444
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7175016947140234047}
+  - component: {fileID: 8322220345072554829}
+  - component: {fileID: 7443424401908686507}
+  m_Layer: 0
+  m_Name: Empty
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &7175016947140234047
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7697739469432492444}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2279837481720299833}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.04, y: 1}
+  m_AnchorMax: {x: 0.96, y: 1}
+  m_AnchoredPosition: {x: 0, y: -52}
+  m_SizeDelta: {x: 0, y: 76}
+  m_Pivot: {x: 0.5, y: 1}
+--- !u!222 &8322220345072554829
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7697739469432492444}
+  m_CullTransparentMesh: 1
+--- !u!114 &7443424401908686507
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7697739469432492444}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Material: {fileID: 0}
+  m_Color: {r: 0.11372549, g: 0.078431375, b: 0.023529412, a: 0.6}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_FontData:
+    m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+    m_FontSize: 18
+    m_FontStyle: 0
+    m_BestFit: 0
+    m_MinSize: 10
+    m_MaxSize: 40
+    m_Alignment: 3
+    m_AlignByGeometry: 0
+    m_RichText: 1
+    m_HorizontalOverflow: 0
+    m_VerticalOverflow: 0
+    m_LineSpacing: 1
+  m_Text: Lorem ipsum
 --- !u!1 &7887319882525313696
 GameObject:
   m_ObjectHideFlags: 0
@@ -403,6 +483,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3257323473610330786}
+  - component: {fileID: 8050943720782849342}
   m_Layer: 0
   m_Name: Head
   m_TagString: Untagged
@@ -431,6 +512,20 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: -14}
   m_SizeDelta: {x: 0, y: 30}
   m_Pivot: {x: 0.5, y: 1}
+--- !u!114 &8050943720782849342
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8973569014664074440}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6ce6a3b22a261b4fd871bbe92883fff7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  total: {fileID: 9004386699670247441}
+  empty: {fileID: 7697739469432492444}
 --- !u!1001 &1095823070348342533
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -560,10 +655,6 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1778322418389392736, guid: 419209b7029216656a560e5b823426aa, type: 3}
-      propertyPath: m_Text
-      value: Pick-up 1985
-      objectReference: {fileID: 0}
-    - target: {fileID: 1778322418389392736, guid: 419209b7029216656a560e5b823426aa, type: 3}
       propertyPath: m_FontData.m_FontSize
       value: 16
       objectReference: {fileID: 0}
@@ -578,10 +669,6 @@ PrefabInstance:
     - target: {fileID: 2174079164901260802, guid: 419209b7029216656a560e5b823426aa, type: 3}
       propertyPath: index
       value: 4
-      objectReference: {fileID: 0}
-    - target: {fileID: 3288819844651139628, guid: 419209b7029216656a560e5b823426aa, type: 3}
-      propertyPath: m_Text
-      value: "Prix de d\xE9part : 3 400 coins"
       objectReference: {fileID: 0}
     - target: {fileID: 3288819844651139628, guid: 419209b7029216656a560e5b823426aa, type: 3}
       propertyPath: m_FontData.m_FontSize
@@ -670,10 +757,6 @@ PrefabInstance:
     - target: {fileID: 4218120742586066761, guid: 419209b7029216656a560e5b823426aa, type: 3}
       propertyPath: m_SizeDelta.y
       value: 44
-      objectReference: {fileID: 0}
-    - target: {fileID: 4584907057795433041, guid: 419209b7029216656a560e5b823426aa, type: 3}
-      propertyPath: m_Text
-      value: 1 offre
       objectReference: {fileID: 0}
     - target: {fileID: 4584907057795433041, guid: 419209b7029216656a560e5b823426aa, type: 3}
       propertyPath: m_FontData.m_FontSize
@@ -1260,10 +1343,6 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1778322418389392736, guid: 419209b7029216656a560e5b823426aa, type: 3}
-      propertyPath: m_Text
-      value: "Coup\xE9 1979"
-      objectReference: {fileID: 0}
-    - target: {fileID: 1778322418389392736, guid: 419209b7029216656a560e5b823426aa, type: 3}
       propertyPath: m_FontData.m_FontSize
       value: 16
       objectReference: {fileID: 0}
@@ -1278,10 +1357,6 @@ PrefabInstance:
     - target: {fileID: 2174079164901260802, guid: 419209b7029216656a560e5b823426aa, type: 3}
       propertyPath: index
       value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 3288819844651139628, guid: 419209b7029216656a560e5b823426aa, type: 3}
-      propertyPath: m_Text
-      value: "Prix de d\xE9part : 6 200 coins"
       objectReference: {fileID: 0}
     - target: {fileID: 3288819844651139628, guid: 419209b7029216656a560e5b823426aa, type: 3}
       propertyPath: m_FontData.m_FontSize
@@ -1370,10 +1445,6 @@ PrefabInstance:
     - target: {fileID: 4218120742586066761, guid: 419209b7029216656a560e5b823426aa, type: 3}
       propertyPath: m_SizeDelta.y
       value: 44
-      objectReference: {fileID: 0}
-    - target: {fileID: 4584907057795433041, guid: 419209b7029216656a560e5b823426aa, type: 3}
-      propertyPath: m_Text
-      value: 2 offres
       objectReference: {fileID: 0}
     - target: {fileID: 4584907057795433041, guid: 419209b7029216656a560e5b823426aa, type: 3}
       propertyPath: m_FontData.m_FontSize
@@ -1620,10 +1691,6 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1778322418389392736, guid: 419209b7029216656a560e5b823426aa, type: 3}
-      propertyPath: m_Text
-      value: Break 2001
-      objectReference: {fileID: 0}
-    - target: {fileID: 1778322418389392736, guid: 419209b7029216656a560e5b823426aa, type: 3}
       propertyPath: m_FontData.m_FontSize
       value: 16
       objectReference: {fileID: 0}
@@ -1654,10 +1721,6 @@ PrefabInstance:
     - target: {fileID: 2369556123158878026, guid: 419209b7029216656a560e5b823426aa, type: 3}
       propertyPath: m_Color.r
       value: 0.0627451
-      objectReference: {fileID: 0}
-    - target: {fileID: 3288819844651139628, guid: 419209b7029216656a560e5b823426aa, type: 3}
-      propertyPath: m_Text
-      value: "Prix de d\xE9part : 1 900 coins"
       objectReference: {fileID: 0}
     - target: {fileID: 3288819844651139628, guid: 419209b7029216656a560e5b823426aa, type: 3}
       propertyPath: m_FontData.m_FontSize
@@ -1746,10 +1809,6 @@ PrefabInstance:
     - target: {fileID: 4218120742586066761, guid: 419209b7029216656a560e5b823426aa, type: 3}
       propertyPath: m_SizeDelta.y
       value: 44
-      objectReference: {fileID: 0}
-    - target: {fileID: 4584907057795433041, guid: 419209b7029216656a560e5b823426aa, type: 3}
-      propertyPath: m_Text
-      value: En attente
       objectReference: {fileID: 0}
     - target: {fileID: 4584907057795433041, guid: 419209b7029216656a560e5b823426aa, type: 3}
       propertyPath: m_FontData.m_FontSize
@@ -2206,10 +2265,6 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1778322418389392736, guid: 419209b7029216656a560e5b823426aa, type: 3}
-      propertyPath: m_Text
-      value: Citadine 1994
-      objectReference: {fileID: 0}
-    - target: {fileID: 1778322418389392736, guid: 419209b7029216656a560e5b823426aa, type: 3}
       propertyPath: m_FontData.m_FontSize
       value: 16
       objectReference: {fileID: 0}
@@ -2224,10 +2279,6 @@ PrefabInstance:
     - target: {fileID: 2174079164901260802, guid: 419209b7029216656a560e5b823426aa, type: 3}
       propertyPath: index
       value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 3288819844651139628, guid: 419209b7029216656a560e5b823426aa, type: 3}
-      propertyPath: m_Text
-      value: "Prix de d\xE9part : 2 800 coins"
       objectReference: {fileID: 0}
     - target: {fileID: 3288819844651139628, guid: 419209b7029216656a560e5b823426aa, type: 3}
       propertyPath: m_FontData.m_FontSize
@@ -2316,10 +2367,6 @@ PrefabInstance:
     - target: {fileID: 4218120742586066761, guid: 419209b7029216656a560e5b823426aa, type: 3}
       propertyPath: m_SizeDelta.y
       value: 44
-      objectReference: {fileID: 0}
-    - target: {fileID: 4584907057795433041, guid: 419209b7029216656a560e5b823426aa, type: 3}
-      propertyPath: m_Text
-      value: 1 offre
       objectReference: {fileID: 0}
     - target: {fileID: 4584907057795433041, guid: 419209b7029216656a560e5b823426aa, type: 3}
       propertyPath: m_FontData.m_FontSize

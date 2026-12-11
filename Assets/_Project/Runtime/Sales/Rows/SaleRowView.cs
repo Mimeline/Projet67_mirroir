@@ -1,5 +1,7 @@
 // Ligne de la pièce Vente : la vente d'index donné de la sauvegarde, son prix, et son offre (acheteur, prix) s'il y en a une.
+// Sans vente, la ligne est cachée ; un clic sur la ligne désigne la vente et ouvre l'écran offres.
 using Project.Save;
+using Project.UI;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -12,19 +14,15 @@ namespace Project.Sales.Rows
         [SerializeField] Text priceLabel;
         [SerializeField] Text offerLabel;
         [SerializeField] GameObject offerGroup;
+        [SerializeField] Text countLabel;
 
         public SaveSale Sale { get; private set; }
 
-        public SaveOffer Offer
+        public SaveOffer Offer { get; private set; }
+
+        void Awake()
         {
-            get
-            {
-                if (Sale == null || Sale.offers == null || Sale.offers.Length == 0)
-                {
-                    return null;
-                }
-                return Sale.offers[0];
-            }
+            GetComponent<Button>().onClick.AddListener(Open);
         }
 
         void OnEnable()
@@ -38,14 +36,37 @@ namespace Project.Sales.Rows
             SaveSync.Changed -= Show;
         }
 
+        void Open()
+        {
+            Sales.Select(Sale.car);
+            ScreenRouter.Instance.Open("offres");
+        }
+
         void Show(SaveState state)
         {
             var all = state?.data?.sales;
             Sale = all != null && index < all.Length ? all[index] : null;
+            Offer = Sale?.offers != null && Sale.offers.Length > 0 ? Sale.offers[0] : null;
+            GetComponent<Image>().enabled = Sale != null;
+            GetComponent<Button>().interactable = Sale != null;
+            foreach (Transform child in transform)
+            {
+                child.gameObject.SetActive(Sale != null);
+            }
+            if (Sale == null)
+            {
+                return;
+            }
             offerGroup.SetActive(Offer != null);
-            carLabel.text = Sale != null ? Sale.car : "";
-            priceLabel.text = Sale != null ? Sale.price.ToString() : "";
-            offerLabel.text = Offer != null ? Offer.buyer + " " + Offer.price : "";
+            countLabel.gameObject.SetActive(Offer != null);
+            carLabel.text = SaleNames.Of(Sale.car);
+            priceLabel.text = Sales.StartPrice(Sale.price);
+            if (Offer == null)
+            {
+                return;
+            }
+            countLabel.text = Sale.offers.Length + (Sale.offers.Length > 1 ? " offres" : " offre");
+            offerLabel.text = Offer.buyer + " " + Offer.price;
         }
     }
 }

@@ -40,5 +40,10 @@ namespace Project.Sales
         {
             Selected = car;
         }
+
+        public static string StartPrice(int price)
+        {
+            return "Prix de départ : " + price + " coins";
+        }
     }
 }

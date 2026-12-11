@@ -1,9 +1,10 @@
 // Le compte à rebours d'un poste : part de started_ms + duration_ms sur l'horloge du serveur, puis s'écoule localement.
 using System;
 using Project.Common.Clock;
+using Project.Repairs.Json;
 using UnityEngine;
 
-namespace Project.Repairs
+namespace Project.Repairs.Slot
 {
     public class RepairCountdown
     {

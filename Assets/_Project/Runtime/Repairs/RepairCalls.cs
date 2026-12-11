@@ -3,6 +3,7 @@
 using System;
 using Project.Common.Clock;
 using Project.Network;
+using Project.Repairs.Json;
 using Project.Save;
 using UnityEngine;
 
@@ -28,7 +29,7 @@ namespace Project.Repairs
         {
             return SaveCalls.Post(
                 "/repairs/speedup",
-                new RepairSpeedup
+                new RepairSlotBody
                 {
                     slot = slot
                 });
@@ -38,7 +39,7 @@ namespace Project.Repairs
         {
             return SaveCalls.Post(
                 "/repairs/collect",
-                new RepairSpeedup
+                new RepairSlotBody
                 {
                     slot = slot
                 });
@@ -49,18 +50,31 @@ namespace Project.Repairs
             var delay = FirstRetrySeconds;
             while (stillWanted())
             {
-                var error = await SaveCalls.Post(
+                var finished = false;
+                var error = await SaveCalls.Run(
                     "/repairs/check",
-                    new RepairSpeedup
+                    "POST",
+                    JsonUtility.ToJson(new RepairSlotBody
                     {
                         slot = slot
+                    }),
+                    text =>
+                    {
+                        finished = JsonUtility.FromJson<RepairCheck>(text).finished;
+                        SaveSync.ApplyText(text);
                     });
                 if (error == null)
                 {
-                    var finished = JsonUtility.FromJson<RepairCheck>(SaveSync.Current.raw).finished;
                     if (!finished)
                     {
-                        await Resync();
+                        try
+                        {
+                            await ClockSync.Run();
+                        }
+                        catch (ApiException failure)
+                        {
+                            Debug.LogWarning($"Horloge non recalée ({failure.Code})");
+                        }
                     }
                     return finished;
                 }
@@ -73,18 +87,6 @@ namespace Project.Repairs
                 delay = Math.Min(delay * 2f, MaxRetrySeconds);
             }
             return null;
-        }
-
-        static async Awaitable Resync()
-        {
-            try
-            {
-                await ClockSync.Run();
-            }
-            catch (ApiException error)
-            {
-                Debug.LogWarning($"Horloge non recalée ({error.Code})");
-            }
         }
     }
 }

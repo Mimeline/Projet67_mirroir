@@ -1,7 +1,7 @@
 // Données des réparations : une case de la clé repairs et les corps des routes.
 using System;
 
-namespace Project.Repairs
+namespace Project.Repairs.Json
 {
     [Serializable]
     public class RepairSlotData
@@ -25,7 +25,7 @@ namespace Project.Repairs
     }
 
     [Serializable]
-    public class RepairSpeedup
+    public class RepairSlotBody
     {
         public int slot;
     }

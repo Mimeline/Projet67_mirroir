@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using System.Text.RegularExpressions;
 using UnityEngine;
 
-namespace Project.Repairs
+namespace Project.Repairs.Json
 {
     public static class RepairSlots
     {
