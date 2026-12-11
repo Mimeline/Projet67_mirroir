@@ -25,7 +25,15 @@ namespace Project.Network
 
         public static Awaitable<T> Get<T>(string path) => Send<T>(path, UnityWebRequest.kHttpVerbGET, null);
 
-        public static Awaitable<T> Post<T>(string path, object body) => Send<T>(path, UnityWebRequest.kHttpVerbPOST, JsonUtility.ToJson(body));
+        public static Awaitable<T> Post<T>(string path, object body)
+        {
+            return Send<T>(path, UnityWebRequest.kHttpVerbPOST, JsonUtility.ToJson(body));
+        }
+
+        public static Awaitable<T> PostJson<T>(string path, string json)
+        {
+            return Send<T>(path, UnityWebRequest.kHttpVerbPOST, json);
+        }
 
         static async Awaitable<T> Send<T>(string path, string method, string json)
         {
