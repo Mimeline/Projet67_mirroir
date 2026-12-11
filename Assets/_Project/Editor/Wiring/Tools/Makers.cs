@@ -1,3 +1,4 @@
+using Project.Common.Colors;
 using Project.UI.Loading;
 using UnityEditor;
 using UnityEngine;
@@ -49,6 +50,21 @@ namespace Project.Editor.Wiring.Tools
             label.raycastTarget = false;
             label.text = content;
             return label;
+        }
+
+        public static Text Error(
+            Transform parent,
+            string name,
+            Text source)
+        {
+            var error = Label(
+                parent,
+                name,
+                source,
+                "Lorem ipsum");
+            error.fontSize = 14;
+            error.color = Palette.Error;
+            return error;
         }
 
         public static GameObject Instance(

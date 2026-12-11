@@ -1,5 +1,5 @@
 // La pièce garage : une voiture de la sauvegarde par place (numéro de place = rang dans `slots`, à partir de 1).
-// Se rafraîchit à chaque sauvegarde reçue ; l'objet empty s'affiche quand il n'y a aucune voiture.
+// Se rafraîchit à chaque sauvegarde reçue ; l'objet empty s'affiche quand il n'y a aucune voiture, et la place sans fiche (lastPlace) se cache alors.
 using System.Collections;
 using Project.Boxes.Opening.Data;
 using Project.Save;
@@ -12,6 +12,7 @@ namespace Project.Garage
     {
         [SerializeField] GarageSlot[] slots;
         [SerializeField] GameObject empty;
+        [SerializeField] GameObject lastPlace;
 
         bool loaded;
 
@@ -55,6 +56,7 @@ namespace Project.Garage
                 }
             }
             empty.SetActive(count == 0);
+            lastPlace.SetActive(count > 0);
         }
     }
 }

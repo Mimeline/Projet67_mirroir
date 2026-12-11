@@ -2,6 +2,8 @@
 // Sans voiture tirée, Car vaut null et reste nul : le recyclage ne s'applique pas.
 using System;
 using System.Collections.Generic;
+using Project.Common.Labels;
+using Project.Save;
 
 namespace Project.Boxes.Opening.Data
 {
@@ -25,9 +27,14 @@ namespace Project.Boxes.Opening.Data
             }
         }
 
-        public static void Begin(bool hasCar)
+        public static string DefaultCar(string state)
         {
-            Car = hasCar ? Keep : null;
+            return state == CarLabels.Wreck ? Recycle : Keep;
+        }
+
+        public static void Begin(SaveDrawnCar drawn)
+        {
+            Car = drawn != null ? DefaultCar(drawn.state) : null;
             items.Clear();
         }
 

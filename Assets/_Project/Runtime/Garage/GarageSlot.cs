@@ -1,4 +1,5 @@
 // Une place du garage : nom, rareté et état de la voiture qui l'occupe ; la place disparaît quand elle est vide.
+using Project.Common.Labels;
 using Project.Save;
 using UnityEngine;
 using UnityEngine.UI;
@@ -15,8 +16,8 @@ namespace Project.Garage
         {
             gameObject.SetActive(true);
             nameLabel.text = GarageLabels.CarName(car.model);
-            rarityLabel.text = GarageLabels.Rarity(car.rarity);
-            stateLabel.text = GarageLabels.State(car.state);
+            TagLabel.Set(rarityLabel, CarLabels.Rarity(car.rarity));
+            TagLabel.Set(stateLabel, CarLabels.State(car.state));
         }
 
         public void Hide()

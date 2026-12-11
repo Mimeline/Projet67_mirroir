@@ -45,6 +45,12 @@ namespace Project.Editor.Wiring.Screens.Garage
                 BuildEmpty(
                     root.transform,
                     slots[0].GetComponentInChildren<Text>(true)));
+            Prefabs.Link(
+                room,
+                "lastPlace",
+                Prefabs.Find(
+                    root.transform,
+                    "GarageLevel 3").gameObject);
         }
 
         static GarageSlot WireSlot(Transform level)
@@ -97,13 +103,13 @@ namespace Project.Editor.Wiring.Screens.Garage
                 parent,
                 false);
             var rect = (RectTransform)created.transform;
-            rect.anchorMin = new Vector2(0.1f, 0.5f);
-            rect.anchorMax = new Vector2(0.9f, 0.5f);
+            rect.anchorMin = new Vector2(0.1f, 1f);
+            rect.anchorMax = new Vector2(0.9f, 1f);
             rect.sizeDelta = new Vector2(0, 60);
-            rect.anchoredPosition = new Vector2(0, -160);
+            rect.anchoredPosition = new Vector2(0, -235);
             var text = created.AddComponent<Text>();
             text.font = model.font;
-            text.fontSize = 20;
+            text.fontSize = 18;
             text.alignment = TextAnchor.MiddleCenter;
             text.color = model.color;
             text.text = InventoryCatalog.Missing;

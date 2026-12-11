@@ -2,6 +2,8 @@
 // Les choix vont dans OpeningChoices ; le bouton Terminer (StockNext) les envoie au serveur.
 using System.Collections.Generic;
 using Project.Boxes.Opening.Data;
+using Project.Common.Labels;
+using Project.Save;
 using Project.UI;
 using UnityEngine;
 using UnityEngine.UI;
@@ -25,16 +27,22 @@ namespace Project.Boxes.Opening.Screens
 
         void OnEnable()
         {
-            OpeningChoices.Begin(OpeningData.HasCar);
+            OpeningChoices.Begin(OpeningData.Car);
             OpeningChoices.CarChanged += ShowCar;
             car.Changed += PickCar;
+            SaveSync.Changed += Show;
+            Show(SaveSync.Current);
+        }
+
+        void Show(SaveState state)
+        {
             carPanel.SetActive(OpeningData.HasCar);
             if (OpeningData.HasCar)
             {
                 carName.text = OpeningCatalog.CarName(OpeningData.Car.model);
-                carState.text = OpeningData.Car.state;
+                carState.text = CarLabels.State(OpeningData.Car.state);
             }
-            car.Select(OpeningIndex.Keep);
+            car.Select(OpeningIndex.FromChoice(OpeningChoices.Car ?? OpeningChoices.Keep));
             var coinTotal = OpeningCounts.Total(OpeningData.KindCoins);
             var gemTotal = OpeningCounts.Total(OpeningData.KindGems);
             coins.text = $"+{coinTotal} {OpeningData.KindCoins}";
@@ -43,33 +51,17 @@ namespace Project.Boxes.Opening.Screens
             gems.gameObject.SetActive(gemTotal > 0);
             coins.transform.parent.gameObject.SetActive(coinTotal > 0 || gemTotal > 0);
             items.parent.gameObject.SetActive(OpeningCounts.ItemIds().Count > 0);
-            Fill();
+            FinItemRow.Fill(
+                items,
+                itemTemplate,
+                rows);
         }
 
         void OnDisable()
         {
             OpeningChoices.CarChanged -= ShowCar;
             car.Changed -= PickCar;
-        }
-
-        void Fill()
-        {
-            foreach (var row in rows)
-            {
-                Destroy(row);
-            }
-            rows.Clear();
-            foreach (var id in OpeningCounts.ItemIds())
-            {
-                var copy = Instantiate(itemTemplate, items);
-                copy.SetActive(true);
-                rows.Add(copy);
-                var row = copy.GetComponent<FinItemRow>();
-                row.Show(
-                    id,
-                    OpeningCatalog.ItemName(id),
-                    OpeningCounts.Quantity(id));
-            }
+            SaveSync.Changed -= Show;
         }
 
         void ShowCar(string choice)

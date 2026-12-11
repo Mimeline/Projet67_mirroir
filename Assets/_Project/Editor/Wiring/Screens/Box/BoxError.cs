@@ -1,4 +1,3 @@
-using Project.Common.Colors;
 using Project.Editor.Wiring.Tools;
 using Project.UI;
 using UnityEngine;
@@ -20,13 +19,10 @@ namespace Project.Editor.Wiring.Screens.Box
             {
                 return existing.GetComponent<Text>();
             }
-            var error = Makers.Label(
+            var error = Makers.Error(
                 body,
                 Name,
-                source,
-                "Lorem ipsum");
-            error.fontSize = 14;
-            error.color = Palette.Error;
+                source);
             error.raycastTarget = true;
             Rects.Place(
                 (RectTransform)error.transform,

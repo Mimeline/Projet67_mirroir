@@ -1,6 +1,5 @@
 using Project.Boxes;
 using Project.Boxes.Opening.Screens;
-using Project.Common.Colors;
 using Project.Editor.Wiring.Tools;
 using Project.UI;
 using UnityEditor;
@@ -65,13 +64,10 @@ namespace Project.Editor.Wiring.Screens.Fin
                 new Vector2(1f, 0.5f),
                 new Vector2(-28f, 0f),
                 Color.white);
-            var error = Makers.Label(
+            var error = Makers.Error(
                 body,
                 "Error",
-                body.Find("Gains/Gains/Label 0").GetComponent<Text>(),
-                "Lorem ipsum");
-            error.fontSize = 14;
-            error.color = Palette.Error;
+                body.Find("Gains/Gains/Label 0").GetComponent<Text>());
             Rects.Place(
                 (RectTransform)error.transform,
                 new Vector2(0f, 0f),

@@ -2,6 +2,7 @@
 // Sans voiture tirée, il attend que la main et les appels suivis soient terminés, valide l'étape du tuto dont le lieu est « revelation », puis passe à l'écran de fin.
 using Project.Boxes.Opening.Data;
 using Project.Common.Colors;
+using Project.Common.Labels;
 using Project.Events.Steps;
 using Project.UI;
 using UnityEngine;
@@ -40,8 +41,8 @@ namespace Project.Boxes.Opening.Screens
                 return;
             }
             model.text = OpeningCatalog.CarName(car.model);
-            rarity.text = car.rarity;
-            state.text = car.state;
+            TagLabel.Set(rarity, CarLabels.Rarity(car.rarity));
+            TagLabel.Set(state, CarLabels.State(car.state));
             Show(windshield, car.windshield);
             Show(engine, car.engine);
             Show(body, car.body);
@@ -50,11 +51,12 @@ namespace Project.Boxes.Opening.Screens
 
         static void Show(Text label, string elementState)
         {
-            label.text = elementState;
+            TagLabel.Set(label, elementState);
             var tag = label.GetComponentInParent<Image>();
             if (tag != null && StateColor.TryOf(elementState, out var color))
             {
                 tag.color = color;
+                label.color = Palette.OnGold;
             }
         }
     }
