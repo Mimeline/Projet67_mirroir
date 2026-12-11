@@ -1,5 +1,6 @@
 // Écran prix : écrit le prix de chaque palier, puis met en vente la voiture désignée au palier choisi et revient au garage.
 using Project.UI;
+using Project.UI.Loading;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -11,6 +12,8 @@ namespace Project.Sales.Screens
         [SerializeField] int[] prices;
         [SerializeField] Text[] labels;
         [SerializeField] Button validate;
+        [SerializeField] Spinner loading;
+        [SerializeField] GameObject error;
         [SerializeField] int garageRoom = 1;
 
         void Awake()
@@ -29,7 +32,7 @@ namespace Project.Sales.Screens
             {
                 return;
             }
-            if (await Sales.List(car, prices[choice.Selected]))
+            if (await SalesCalls.Run(SalesCalls.List(car, prices[choice.Selected]), validate, loading, error))
             {
                 ScreenRouter.Instance.Back(garageRoom);
             }

@@ -1,7 +1,6 @@
 // Sauvegarde côté jeu : un cache local pour charger vite, remplacé par celle du serveur, qui fait foi.
 // Le jeu ne l'écrit jamais lui-même : le serveur la modifie lors des actions de jeu et la renvoie.
 using System;
-using Project.Network;
 using UnityEngine;
 
 namespace Project.Save
@@ -27,14 +26,14 @@ namespace Project.Save
 
         public static async Awaitable Refresh()
         {
-            try
-            {
-                Apply(await Api.Get<SaveState>("/save"));
-            }
-            catch (ApiException error)
-            {
-                Debug.LogWarning($"Sauvegarde du serveur indisponible ({error.Message}) : le cache reste affiché.");
-            }
+            await SaveCalls.Run("/save", "GET", null, ApplyText);
+        }
+
+        public static void ApplyText(string json)
+        {
+            var state = JsonUtility.FromJson<SaveState>(json);
+            state.raw = json;
+            Apply(state);
         }
 
         public static void Apply(SaveState state)

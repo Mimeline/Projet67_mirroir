@@ -1,15 +1,15 @@
 # Repairs
 
-Les réparations du poste 1 de l'Atelier : confier une voiture, accélérer, voir le minuteur, récupérer la voiture finie. Il n'y a plus d'écran `reparateur` : l'Atelier est le seul endroit où l'on répare et accélère.
+Les réparations de l'Atelier : confier une voiture, accélérer, voir le minuteur, récupérer la voiture finie. Il n'y a plus d'écran `reparateur` : l'Atelier est le seul endroit où l'on répare et accélère.
 
-- `Repairs.cs` : `Load()` (`GET /save`), `Slots` (les réparations par numéro de poste, finies comprises tant qu'elles ne sont pas récupérées), `Changed`, `Send` (applique la sauvegarde renvoyée par `SaveSync` et la rend, ou rend `null` si le serveur refuse).
-- `RepairCalls.cs` : `Start(slot, car)` (`POST /repairs/start`), `Speedup(slot)` (`POST /repairs/speedup`), `Collect(slot)` (`POST /repairs/collect`), `Check(slot, stillWanted)` (`POST /repairs/check` ; rend `finished` lu dans la réponse, ou `null` quand `stillWanted` devient faux).
-- `Json/` : `RepairData.cs` (`RepairSlotData` : `car`, `started_ms`, `duration_ms` ; `RepairCheck` : `finished` ; les corps des routes ; `RepairSlots.Parse` qui lit la clé `repairs` de la sauvegarde) et `RepairRaw.cs` (les appels qui gardent la réponse en texte, mêmes erreurs `ApiException` qu'`Api`).
-- `RepairSlot.cs` : le composant du poste. Libre, il ouvre le choix de la voiture. En cours, le restant part de `started_ms + duration_ms` moins `NetworkManager.ServerNow`, puis s'écoule localement ; à zéro, `Check` est réessayé (délai doublé de 2 s à 16 s) jusqu'à une réponse, tant que le poste est actif, avec la roue `Spinner` à la place du minuteur : si `finished` est vrai, le poste propose « Récupérer » ; sinon le restant est recalculé depuis la sauvegarde renvoyée, avec au moins 2 s avant le prochain `Check`, et le décompte repart. Ses actions (`withBusy`, le bouton `speedup`) sont visibles pendant la réparation.
+- `Repairs.cs` : `Slots` (les réparations par numéro de poste, finies comprises tant qu'elles ne sont pas récupérées) et `Changed`. Les postes sont relus dans `state.raw` à chaque sauvegarde reçue du serveur par `SaveCalls` ou `SaveSync.Refresh`, d'où qu'elle vienne.
+- `RepairCalls.cs` : `Start(slot, car)`, `Speedup(slot)`, `Collect(slot)` (via `SaveCalls`, qui rend l'erreur du serveur ou `null`) et `Check(slot, stillWanted)` (`POST /repairs/check`). `Check` relance sur une absence de réponse ou un 5xx (délai doublé de 2 s à 16 s), s'arrête sur un 4xx après avoir relu la sauvegarde (`slot_empty` libère le poste), et recale l'horloge (`ClockSync`) quand la réparation n'est pas finie.
 - `RepairCars.cs` : les voitures du garage (sauvegarde) proposées à `ItemSelect`, l'écran de sélection d'item.
+- `Json/` : les données lues et envoyées, voir son README.
+- `Slot/` : le composant du poste et ses deux aides, voir son README.
 
 ## Pourquoi
 
 - Elle a dit : faire de l'Atelier le seul endroit où l'on répare et accélère, et il faut une action pour prendre la voiture, sinon le poste reste « en réparation » pour toujours.
-- Décision D8 : la roue de chargement est le widget unique `UI/Loading/Spinner`, posée sous l'objet `Time` du poste dans `Room Atelier.prefab`.
-- `RepairRaw` recopie encore l'envoi HTTP d'`Network/Api` : `Api.Send` est privé et `Network/Api.cs` est hors du lot, donc la fusion reste à faire.
+- Décision D8 : la roue de chargement est le widget unique `UI/Loading/Spinner`.
+- Décision D16 : un échec s'affiche par un objet d'erreur au texte « Lorem ipsum » ; le code reçu du serveur est journalisé par `SaveCalls`.

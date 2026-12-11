@@ -1,7 +1,6 @@
 // Envoi au serveur des étapes déjà avancées dans le jeu : une file, dans l'ordre, sans jamais faire attendre le joueur.
 // Une étape refusée remet les events à l'état du serveur ; sa sauvegarde est appliquée à chaque réponse.
 using System.Collections.Generic;
-using Project.Network;
 using Project.Save;
 using UnityEngine;
 
@@ -38,20 +37,15 @@ namespace Project.Events
             while (pending.Count > 0)
             {
                 var body = pending.Dequeue();
-                try
+                var reply = await SaveEnvelope.Post<EventAdvanceReply>("/events/advance", body);
+                if (reply.Error != null)
                 {
-                    var reply = await Api.Post<EventAdvanceReply>("/events/advance", body);
-                    SaveSync.Apply(reply.save);
-                    if (pending.Count == 0)
-                    {
-                        EventSteps.Settle(body.@event, reply.step);
-                    }
-                }
-                catch (ApiException error)
-                {
-                    Debug.LogWarning("Event : étape refusée (" + error.Code + ")");
                     pending.Clear();
                     await EventSteps.Load();
+                }
+                else if (pending.Count == 0)
+                {
+                    EventSteps.Settle(body.@event, reply.Value.step);
                 }
             }
             running = false;

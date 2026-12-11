@@ -38,22 +38,15 @@ namespace Project.Ads
             if (Config == null || !Config.rewarded.enabled) return null;
             var result = await Provider.ShowRewarded(placement);
             if (!result.completed) return null;
-            try
-            {
-                var grant = await Api.Post<RewardGrant>("/ads/reward", new RewardClaim
+            var reply = await SaveEnvelope.Post<RewardGrant>(
+                "/ads/reward",
+                new RewardClaim
                 {
                     placement = placement,
                     nonce = result.nonce,
                     signature = result.signature,
                 });
-                SaveSync.Apply(grant.save);
-                return grant;
-            }
-            catch (ApiException error)
-            {
-                Debug.LogWarning($"Récompense refusée : {error.Code}");
-                return null;
-            }
+            return reply.Error == null ? reply.Value : null;
         }
 
         static bool IsInterstitialDue()

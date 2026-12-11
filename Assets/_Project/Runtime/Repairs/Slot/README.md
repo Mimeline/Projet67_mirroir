@@ -1,0 +1,9 @@
+# Slot
+
+Le poste de l'Atelier.
+
+- `RepairSlot.cs` : le composant du poste. Libre, il ouvre le choix de la voiture. En cours, il montre le minuteur ; à zéro, `RepairCalls.Check` est réessayé jusqu'à une réponse, avec la roue `loading` à la place du temps. Si `finished` est vrai le poste propose « Récupérer » ; sinon le décompte repart de la sauvegarde renvoyée, avec au moins 2 s avant le prochain `Check`.
+- `RepairCountdown.cs` : le temps restant, de `started_ms + duration_ms` sur `ServerClock.Now`, écoulé ensuite localement.
+- `RepairActions.cs` : les boutons du poste (choisir, récupérer, accélérer). Pendant l'appel, la roue `acting` tourne et les boutons sont désactivés (pas de double envoi) ; en cas d'échec, l'objet `error` s'affiche.
+
+Pourquoi : décision D16 pour l'objet d'erreur ; D8 pour la roue.

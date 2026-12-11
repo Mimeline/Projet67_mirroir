@@ -1,5 +1,5 @@
 // Reçoit les onglets du Google Sheet du serveur (GET /sheets, qui lit le Sheet) et les garde en mémoire, vidée à chaque lancement.
-// Load est une coroutine : un onglet absent se redemande au serveur au prochain besoin.
+// Load est une coroutine : un onglet absent se redemande au serveur au prochain besoin, et les appels simultanés partagent une seule requête.
 using System.Collections;
 using System.Collections.Generic;
 using Project.Network;
@@ -10,11 +10,15 @@ namespace Project.Sheets
     public static class SheetStore
     {
         static readonly Dictionary<string, SheetTable> tables = new Dictionary<string, SheetTable>();
+        static SheetsReply reply;
+        static bool pending;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         static void Reset()
         {
             tables.Clear();
+            reply = null;
+            pending = false;
         }
 
         public static SheetTable Table(string name)
@@ -28,14 +32,12 @@ namespace Project.Sheets
             {
                 yield break;
             }
-            SheetsReply reply = null;
-            var finished = false;
-            Receive(received =>
+            if (!pending)
             {
-                reply = received;
-                finished = true;
-            });
-            while (!finished)
+                pending = true;
+                Receive();
+            }
+            while (pending)
             {
                 yield return null;
             }
@@ -49,17 +51,18 @@ namespace Project.Sheets
             }
         }
 
-        static async void Receive(System.Action<SheetsReply> done)
+        static async void Receive()
         {
+            reply = null;
             try
             {
-                done(await Api.Get<SheetsReply>("/sheets"));
+                reply = await Api.Get<SheetsReply>("/sheets");
             }
             catch (ApiException error)
             {
                 Debug.LogWarning("Sheets : indisponibles (" + error.Code + ")");
-                done(null);
             }
+            pending = false;
         }
 
         static bool Has(string[] names)

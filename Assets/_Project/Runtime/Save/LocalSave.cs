@@ -24,10 +24,17 @@ namespace Project.Save
 
         public static void Write(SaveState file)
         {
-            var temporary = FilePath + ".tmp";
-            File.WriteAllText(temporary, JsonUtility.ToJson(file));
-            if (File.Exists(FilePath)) File.Replace(temporary, FilePath, null);
-            else File.Move(temporary, FilePath);
+            try
+            {
+                var temporary = FilePath + ".tmp";
+                File.WriteAllText(temporary, JsonUtility.ToJson(file));
+                if (File.Exists(FilePath)) File.Replace(temporary, FilePath, null);
+                else File.Move(temporary, FilePath);
+            }
+            catch (IOException error)
+            {
+                Debug.LogWarning($"Cache local non écrit ({error.Message})");
+            }
         }
     }
 }

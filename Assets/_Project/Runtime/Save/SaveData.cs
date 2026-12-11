@@ -96,5 +96,29 @@ namespace Project.Save
         public int version;
         public string hash;
         public SaveData data;
+        [NonSerialized] public string raw;
+    }
+
+    [Serializable]
+    public class SaveEnvelopeReply
+    {
+        public SaveState save;
+    }
+
+    [Serializable]
+    public class SaveSale
+    {
+        public string car;
+        public int price;
+        public long listed_ms;
+        public SaveOffer[] offers;
+    }
+
+    [Serializable]
+    public class SaveOffer
+    {
+        public string buyer;
+        public int price;
+        public long at_ms;
     }
 }

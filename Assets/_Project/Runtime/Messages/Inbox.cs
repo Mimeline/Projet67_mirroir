@@ -66,20 +66,13 @@ namespace Project.Messages
 
         public static async Awaitable<string> Claim(MailMessage message)
         {
-            try
-            {
-                var reply = await Api.Post<MailClaimReply>("/messages/claim", new MailClaim
+            var reply = await SaveEnvelope.Post<MailClaimReply>(
+                "/messages/claim",
+                new MailClaim
                 {
                     id = message.id
                 });
-                SaveSync.Apply(reply.save);
-                return null;
-            }
-            catch (ApiException error)
-            {
-                Debug.LogWarning("Message : récupération refusée (" + error.Code + ")");
-                return error.Code;
-            }
+            return SaveCalls.Code(reply.Error);
         }
     }
 }

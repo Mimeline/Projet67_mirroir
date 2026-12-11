@@ -1,8 +1,6 @@
-// Le poste 1 de l'Atelier : libre, il ouvre le choix de la voiture ; en cours, il montre le minuteur ; terminé, il propose de récupérer la voiture.
-// Le minuteur part de started_ms + duration_ms (horloge NetworkManager.ServerNow), puis s'écoule localement ; à zéro, RepairCalls.Check demande la fin au serveur.
-using System;
-using Project.Manager;
-using Project.UI;
+// Le poste de l'Atelier : libre, il ouvre le choix de la voiture ; en cours, il montre le minuteur ; terminé, il propose de récupérer la voiture.
+// À zéro du minuteur, RepairCalls.Check demande la fin au serveur, avec la roue à la place du temps.
+using Project.Save;
 using Project.UI.Loading;
 using UnityEngine;
 using UnityEngine.UI;
@@ -11,8 +9,6 @@ namespace Project.Repairs
 {
     public class RepairSlot : MonoBehaviour
     {
-        const int AtelierRoom = 3;
-        const long RecheckMinMs = 2000L;
         const string CollectText = "Récupérer";
 
         [SerializeField] int slotNumber = 1;
@@ -20,17 +16,19 @@ namespace Project.Repairs
         [SerializeField] GameObject freeLabel;
         [SerializeField] Text timeLabel;
         [SerializeField] Spinner loading;
+        [SerializeField] Spinner acting;
+        [SerializeField] GameObject error;
         [SerializeField] Button speedup;
         [SerializeField] GameObject[] withBusy;
 
+        readonly RepairCountdown countdown = new RepairCountdown();
         Button freeButton;
         Text freeText;
         string freeDefault;
+        RepairActions actions;
         bool occupied;
         bool finished;
         bool checking;
-        float deadline;
-        long minLeftMs;
         int generation;
 
         void Awake()
@@ -38,28 +36,21 @@ namespace Project.Repairs
             freeButton = GetComponent<Button>();
             freeText = freeLabel.GetComponent<Text>();
             freeDefault = freeText.text;
-            freeButton.onClick.AddListener(() =>
-            {
-                if (finished)
-                {
-                    RepairCalls.Collect(slotNumber);
-                    return;
-                }
-                ItemSelect.Open(RepairCars.Items(), car => RepairCalls.Start(slotNumber, car), AtelierRoom);
-            });
-            speedup.onClick.AddListener(() => RepairCalls.Speedup(slotNumber));
+            actions = new RepairActions(slotNumber, freeButton, speedup, acting, error, Refresh);
         }
 
         void OnEnable()
         {
             finished = false;
             checking = false;
-            minLeftMs = 0L;
+            countdown.Defer(false);
             generation++;
             loading.Hide();
+            acting.Hide();
+            error.SetActive(false);
             timeLabel.enabled = true;
             Repairs.Changed += Refresh;
-            Repairs.Load();
+            SaveSync.Refresh();
             Refresh();
         }
 
@@ -74,10 +65,8 @@ namespace Project.Repairs
             {
                 return;
             }
-            var left = Math.Max(0f, deadline - Time.realtimeSinceStartup);
-            var seconds = (int)left;
-            timeLabel.text = $"{seconds / 60:00}:{seconds % 60:00}";
-            if (left > 0f)
+            timeLabel.text = countdown.Text;
+            if (countdown.Left > 0f)
             {
                 return;
             }
@@ -95,12 +84,8 @@ namespace Project.Repairs
             checking = false;
             loading.Hide();
             timeLabel.enabled = true;
-            if (answer == null)
-            {
-                return;
-            }
-            finished = answer.Value;
-            minLeftMs = finished ? 0L : RecheckMinMs;
+            finished = answer == true;
+            countdown.Defer(!finished);
             Refresh();
         }
 
@@ -109,10 +94,7 @@ namespace Project.Repairs
             occupied = Repairs.Slots.TryGetValue(slotNumber, out var slot);
             if (occupied)
             {
-                var now = NetworkManager.Instance == null ? DateTime.UtcNow : NetworkManager.Instance.ServerNow;
-                var end = slot.started_ms + slot.duration_ms;
-                var left = Math.Max(minLeftMs, end - new DateTimeOffset(now).ToUnixTimeMilliseconds());
-                deadline = Time.realtimeSinceStartup + left / 1000f;
+                countdown.Set(slot);
             }
             else
             {
@@ -126,7 +108,9 @@ namespace Project.Repairs
             }
             freeLabel.SetActive(!running);
             freeText.text = finished ? CollectText : freeDefault;
-            freeButton.interactable = !running;
+            freeButton.interactable = !running && !actions.Busy;
+            speedup.interactable = !actions.Busy;
+            actions.Finished = finished;
         }
     }
 }
