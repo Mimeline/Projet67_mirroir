@@ -37,8 +37,8 @@ namespace Project.Events.Steps
 
         internal static async void OnHandFinished()
         {
-            var step = EventSteps.Step;
-            if (step == null || string.IsNullOrEmpty(step.hand))
+            var name = EventPublish.HandStep;
+            if (string.IsNullOrEmpty(name))
             {
                 return;
             }
@@ -51,7 +51,7 @@ namespace Project.Events.Steps
                 EventPublish.Publish();
                 return;
             }
-            EventSteps.Advance(step.step);
+            EventSteps.Advance(name);
         }
 
         public static void AdvanceAt(string place)

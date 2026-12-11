@@ -40,9 +40,9 @@ namespace Project.UI
             }
             if (pointer.press.wasPressedThisFrame)
             {
-                FocusState.pressed = Touching(pointer);
+                FocusState.pressed = Touching(pointer) && !FocusState.Inert;
             }
-            if (pointer.press.wasReleasedThisFrame && FocusState.pressed && !FocusState.Inert && Touching(pointer))
+            if (pointer.press.wasReleasedThisFrame && FocusState.pressed && Touching(pointer))
             {
                 Release();
             }

@@ -72,9 +72,16 @@ namespace Project.UI
                 Next(true);
                 return;
             }
-            if (!target.gameObject.activeInHierarchy && pending.Count > 0)
+            if (!target.gameObject.activeInHierarchy)
             {
-                Next(false);
+                if (pending.Count > 0)
+                {
+                    Next(false);
+                }
+                else if (FocusState.Pressed)
+                {
+                    Next(true);
+                }
                 return;
             }
             var corners = new Vector3[4];

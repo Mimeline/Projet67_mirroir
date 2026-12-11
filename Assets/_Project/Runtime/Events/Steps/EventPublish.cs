@@ -18,10 +18,13 @@ namespace Project.Events.Steps
             Publish();
         }
 
+        internal static string HandStep { get; private set; } = "";
+
         internal static void Publish()
         {
             var step = EventSteps.Step;
             DialogRules.Set(step == null ? new DialogRule[0] : new[] { Rule(step) });
+            HandStep = step == null || string.IsNullOrEmpty(step.hand) ? "" : step.step;
             DialogContext.Set(EventSteps.Current);
         }
 
