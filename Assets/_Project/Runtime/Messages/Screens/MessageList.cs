@@ -1,11 +1,12 @@
 // La liste des messages : une ligne par message, copiée du modèle, qui ouvre son détail.
-using Project.Network;
+using Project.Messages;
+using Project.Messages.Json;
 using Project.Sheets;
 using Project.UI;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace Project.Mailbox
+namespace Project.Messages.Screens
 {
     public class MessageList : MonoBehaviour
     {

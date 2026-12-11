@@ -1,7 +1,7 @@
 // Messages JSON de la messagerie : les noms des champs suivent ceux du serveur.
 using System;
 
-namespace Project.Network
+namespace Project.Messages.Json
 {
     [Serializable]
     public class MailReward

@@ -1,9 +1,9 @@
 // Les textes d'un message : titre et corps cherchés dans le Sheet (onglet Dialogs, situation msg_<type>), récompense composée des montants.
 using System.Collections.Generic;
-using Project.Network;
+using Project.Messages.Json;
 using Project.Sheets;
 
-namespace Project.Mailbox
+namespace Project.Messages
 {
     public static class MessageTexts
     {

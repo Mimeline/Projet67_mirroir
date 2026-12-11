@@ -1,11 +1,13 @@
 // La boîte du joueur : lue sur le serveur, rafraîchie quand la sauvegarde ou le tuto change.
+// Claim rend le code d'erreur du serveur (null si la récupération a réussi).
 using System;
+using Project.Messages.Json;
 using Project.Network;
 using Project.Save;
 using Project.Events;
 using UnityEngine;
 
-namespace Project.Mailbox
+namespace Project.Messages
 {
     public static class Inbox
     {
@@ -62,7 +64,7 @@ namespace Project.Mailbox
             Changed?.Invoke();
         }
 
-        public static async Awaitable Claim(MailMessage message)
+        public static async Awaitable<string> Claim(MailMessage message)
         {
             try
             {
@@ -71,10 +73,12 @@ namespace Project.Mailbox
                     id = message.id
                 });
                 SaveSync.Apply(reply.save);
+                return null;
             }
             catch (ApiException error)
             {
                 Debug.LogWarning("Message : récupération refusée (" + error.Code + ")");
+                return error.Code;
             }
         }
     }

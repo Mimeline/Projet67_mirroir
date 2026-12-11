@@ -1,12 +1,12 @@
 // Le détail d'un message : expéditeur, texte, récompense ; la récompense se récupère à l'ouverture.
 // Récupérer des box ouvre l'écran des cartons.
 using Project.Boxes;
-using Project.Network;
+using Project.Messages.Json;
 using Project.UI;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace Project.Mailbox
+namespace Project.Messages.Screens
 {
     public class MessageDetail : MonoBehaviour
     {
@@ -14,6 +14,7 @@ namespace Project.Mailbox
         [SerializeField] Text body;
         [SerializeField] Text reward;
         [SerializeField] Button claim;
+        [SerializeField] GameObject error;
 
         void OnEnable()
         {
@@ -52,7 +53,14 @@ namespace Project.Mailbox
                 return;
             }
             claim.interactable = false;
-            await Inbox.Claim(message);
+            error.SetActive(false);
+            var code = await Inbox.Claim(message);
+            if (code != null)
+            {
+                claim.interactable = true;
+                error.SetActive(true);
+                return;
+            }
             Stock.Begin();
             if (Stock.Opening)
             {
