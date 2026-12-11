@@ -2,6 +2,8 @@
 
 `Spinner` : la roue de chargement unique du projet. Elle fait tourner l'image de l'objet où elle est posée, tant que cet objet est actif.
 
+`ActionRun.Run(call, button, loading, error)` : la séquence commune « bloquer le bouton, montrer la roue, appeler, afficher l'erreur ». L'appelant passe l'appel déjà suivi par `EventGate.Watch` ; elle rend l'`ApiException` (null si le serveur a accepté). `button`, `loading` et `error` peuvent être absents ou détruits pendant l'appel : rien n'est touché alors. Utilisée par `StockNext`, `RepairActions`, `SaleAccept`, `PriceChoice` et `MessageDetail` ; définie une fois (règle de Selixy : jamais de copie, toujours référencer). `BoxScreen` garde son propre déroulé : son appel ne rend pas une `ApiException` simple.
+
 ## Usage
 
 - Poser `Spinner` sur un objet qui porte une `Image`, laisser l'objet inactif.

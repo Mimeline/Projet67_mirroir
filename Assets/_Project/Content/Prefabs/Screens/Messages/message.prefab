@@ -1058,7 +1058,7 @@ GameObject:
   - component: {fileID: 5472799233643440881}
   - component: {fileID: 4944110048417002045}
   m_Layer: 0
-  m_Name: Erreur
+  m_Name: Error
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

@@ -1,11 +1,9 @@
 // Entoure un appel serveur d'une action : bouton bloqué, roue, puis erreur visible si le serveur refuse.
-using Project.Events.Steps;
 using Project.Network;
-using Project.UI.Loading;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace Project.Common.Actions
+namespace Project.UI.Loading
 {
     public static class ActionRun
     {
@@ -19,11 +17,7 @@ namespace Project.Common.Actions
                 button,
                 loading,
                 error);
-            var failure = await EventGate.Watch(call);
-            if (error == null)
-            {
-                return failure;
-            }
+            var failure = await call;
             Finish(
                 button,
                 loading,
@@ -41,7 +35,10 @@ namespace Project.Common.Actions
             {
                 button.interactable = false;
             }
-            error.SetActive(false);
+            if (error != null)
+            {
+                error.SetActive(false);
+            }
             if (loading != null)
             {
                 loading.Show();
@@ -62,7 +59,10 @@ namespace Project.Common.Actions
             {
                 button.interactable = true;
             }
-            error.SetActive(failure != null);
+            if (error != null)
+            {
+                error.SetActive(failure != null);
+            }
         }
     }
 }

@@ -4,7 +4,6 @@
 using Project.Boxes.Opening;
 using Project.Boxes.Opening.Data;
 using Project.Boxes.Opening.Screens;
-using Project.Common.Actions;
 using Project.Events.Steps;
 using Project.Save;
 using Project.UI;
@@ -29,7 +28,7 @@ namespace Project.Boxes
         async void Run()
         {
             var code = SaveCalls.Code(await ActionRun.Run(
-                OpeningApi.Resolve(),
+                EventGate.Watch(OpeningApi.Resolve()),
                 GetComponent<Button>(),
                 loading,
                 error));

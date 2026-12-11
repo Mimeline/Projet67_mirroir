@@ -1,5 +1,5 @@
 // Bouton Accepter : accepte la première offre de la ligne de vente où il se trouve, ou de la vente désignée (Sales.Select) sans ligne.
-using Project.Common.Actions;
+using Project.Events.Steps;
 using Project.Save;
 using Project.UI.Loading;
 using UnityEngine;
@@ -28,7 +28,9 @@ namespace Project.Sales.Rows
                 return;
             }
             await ActionRun.Run(
-                SalesCalls.Accept(sale.car, offer.buyer),
+                EventGate.Watch(SalesCalls.Accept(
+                    sale.car,
+                    offer.buyer)),
                 GetComponent<Button>(),
                 loading,
                 error);

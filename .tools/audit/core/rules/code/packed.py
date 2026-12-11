@@ -10,19 +10,14 @@ LABELS = {
     "block": "bloc de {count} instructions sur une ligne",
     "arrow": "signature à corps d'expression de {count} paramètres sur une ligne",
 }
-REPORT_ONLY = {
-    "block",
-    "arrow",
-}
 
 
-def list_packed(root: Path, blocking_only: bool = False) -> list[Violation]:
+def list_packed(root: Path) -> list[Violation]:
     found = []
     for path in source_files(root):
         seen: set[int] = set()
         for group in find_groups(strip(read(path))[0]):
-            skipped = blocking_only and group.kind in REPORT_ONLY
-            if group.line not in seen and not skipped:
+            if group.line not in seen:
                 seen.add(group.line)
                 message = LABELS[group.kind].format(count=group.count)
                 found.append(
@@ -36,4 +31,4 @@ def list_packed(root: Path, blocking_only: bool = False) -> list[Violation]:
 
 
 def check_packed(root: Path) -> list[Violation]:
-    return list_packed(root, blocking_only=True)
+    return list_packed(root)

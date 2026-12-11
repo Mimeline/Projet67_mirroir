@@ -1,6 +1,6 @@
 // Les actions d'un poste (choisir la voiture, récupérer, accélérer) : roue pendant l'appel, boutons désactivés, erreur visible en cas d'échec.
 using System;
-using Project.Common.Actions;
+using Project.Events.Steps;
 using Project.Network;
 using Project.UI;
 using Project.UI.Loading;
@@ -80,7 +80,7 @@ namespace Project.Repairs.Slot
             Busy = true;
             refresh();
             var failure = await ActionRun.Run(
-                call,
+                EventGate.Watch(call),
                 null,
                 acting,
                 error);

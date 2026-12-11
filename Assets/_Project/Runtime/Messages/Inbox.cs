@@ -1,5 +1,5 @@
 // La boîte du joueur : lue sur le serveur, rafraîchie quand la sauvegarde ou le tuto change.
-// Claim rend le code d'erreur du serveur (null si la récupération a réussi).
+// Claim rend l'erreur du serveur (null si la récupération a réussi).
 using System;
 using Project.Messages.Json;
 using Project.Network;
@@ -64,7 +64,7 @@ namespace Project.Messages
             Changed?.Invoke();
         }
 
-        public static async Awaitable<string> Claim(MailMessage message)
+        public static async Awaitable<ApiException> Claim(MailMessage message)
         {
             var reply = await SaveEnvelope.Post<MailClaimReply>(
                 "/messages/claim",
@@ -72,7 +72,7 @@ namespace Project.Messages
                 {
                     id = message.id
                 });
-            return SaveCalls.Code(reply.Error);
+            return reply.Error;
         }
     }
 }

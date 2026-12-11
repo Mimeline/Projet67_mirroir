@@ -6,4 +6,4 @@ Un choix entre plusieurs boutons.
 
 Pourquoi : le joueur voit toutes les options à la fois, avec celle qui est choisie mise en évidence (la voiture à la casse ou au garage, sur l'écran de fin d'une box).
 
-Les couleurs viennent de `Common/Colors/Palette` ; elles ne sont pas sérialisées, donc les anciennes valeurs 595959 des prefabs `fin` et `prix` sont ignorées.
+Les couleurs viennent de `Common/Colors/Palette` ; elles ne sont pas sérialisées.

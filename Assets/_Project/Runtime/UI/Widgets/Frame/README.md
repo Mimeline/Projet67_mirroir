@@ -6,4 +6,4 @@
 
 ## Pourquoi
 
-- Le joueur voyait des valeurs figées. Ce que le serveur ne donne pas (barre d'expérience) est masqué plutôt qu'inventé.
+- Ce que le serveur ne donne pas (barre d'expérience) est masqué plutôt qu'inventé.

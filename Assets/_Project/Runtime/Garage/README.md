@@ -6,9 +6,8 @@ La pièce garage affiche les voitures de la sauvegarde (`SaveState.data.cars`).
 - `GarageSlot.cs` : sur `GarageLevel 1` et `GarageLevel 2` (champs `nameLabel`, `rarityLabel`, `stateLabel`). Une place sans voiture est masquée.
 - `GarageLabels.cs` : le nom vient de `OpeningCatalog.CarName` (onglet `Cars`), « Lorem ipsum » s'il manque. Rareté et état viennent de la sauvegarde et se traduisent par `Common/Labels/CarLabels` (table unique, partagée avec la révélation et la fin) ; leurs tags prennent la largeur du texte (`TagLabel`).
 
-Le branchement dans `Room Garage.prefab` se fait par `Project.Editor.Wiring.Screens.Garage.GarageWiring.Apply` (dans `Editor/Wiring/Screens/Garage/`), qui retire aussi les textes des voitures factices.
+Le branchement dans `Room Garage.prefab` se fait par `Project.Editor.Wiring.Screens.Garage.GarageWiring.Apply` (dans `Editor/Wiring/Screens/Garage/`), qui retire aussi les textes des voitures factices. La fiche `Screens/Garage/fiche.prefab` affiche des valeurs figées.
 
 ## Pourquoi
 
 - Décision de la nuit, à valider par Selixy : le garage lit la sauvegarde comme l'inventaire (`Inventory/`) ; texte manquant en « Lorem ipsum ».
-- La fiche (`Screens/Garage/fiche.prefab`) reste figée : non traitée dans ce lot.

@@ -355,6 +355,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   nameLabel: {fileID: 7314951353656317737}
+  stateLabel: {fileID: 2902748467589390927}
 --- !u!1 &1429251601622826409
 GameObject:
   m_ObjectHideFlags: 0

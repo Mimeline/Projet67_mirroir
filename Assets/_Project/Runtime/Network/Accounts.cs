@@ -29,7 +29,10 @@ namespace Project.Network
             Session.Save(await Api.Post<TokenReply>("/players", new Empty()));
         }
 
-        public static Awaitable<Empty> Register(string pseudo, string email, string password) => Api.Post<Empty>(
+        public static Awaitable<Empty> Register(
+            string pseudo,
+            string email,
+            string password) => Api.Post<Empty>(
             "/account/register",
             new RegisterRequest
             {

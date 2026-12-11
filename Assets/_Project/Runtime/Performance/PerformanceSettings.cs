@@ -32,13 +32,27 @@ namespace Project.Performance
         public static int FrameRate
         {
             get => PlayerPrefs.GetInt(FrameRateKey, Auto);
-            set { PlayerPrefs.SetInt(FrameRateKey, value); PlayerPrefs.Save(); Adaptive.Apply(); }
+            set
+            {
+                PlayerPrefs.SetInt(
+                    FrameRateKey,
+                    value);
+                PlayerPrefs.Save();
+                Adaptive.Apply();
+            }
         }
 
         public static int ResolutionPercent
         {
             get => PlayerPrefs.GetInt(ResolutionKey, Auto);
-            set { PlayerPrefs.SetInt(ResolutionKey, value); PlayerPrefs.Save(); Adaptive.Apply(); }
+            set
+            {
+                PlayerPrefs.SetInt(
+                    ResolutionKey,
+                    value);
+                PlayerPrefs.Save();
+                Adaptive.Apply();
+            }
         }
     }
 }

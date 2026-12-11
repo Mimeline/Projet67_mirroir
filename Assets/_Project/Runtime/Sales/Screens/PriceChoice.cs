@@ -1,5 +1,5 @@
 // Écran prix : écrit le prix de chaque palier, puis met en vente la voiture désignée au palier choisi et revient au garage.
-using Project.Common.Actions;
+using Project.Events.Steps;
 using Project.UI;
 using Project.UI.Loading;
 using UnityEngine;
@@ -36,7 +36,9 @@ namespace Project.Sales.Screens
                 return;
             }
             var failure = await ActionRun.Run(
-                SalesCalls.List(car, prices[choice.Selected]),
+                EventGate.Watch(SalesCalls.List(
+                    car,
+                    prices[choice.Selected])),
                 validate,
                 loading,
                 error);

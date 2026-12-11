@@ -12,8 +12,28 @@ namespace Project.Garage
         [SerializeField] Text rarityLabel;
         [SerializeField] Text stateLabel;
 
+        SaveCar shown;
+
+        void Awake()
+        {
+            var button = GetComponent<Button>();
+            if (button != null)
+            {
+                button.onClick.AddListener(SelectForSale);
+            }
+        }
+
+        void SelectForSale()
+        {
+            if (shown != null)
+            {
+                Sales.Sales.Select(shown.id.ToString());
+            }
+        }
+
         public void Show(SaveCar car)
         {
+            shown = car;
             gameObject.SetActive(true);
             nameLabel.text = GarageLabels.CarName(car.model);
             TagLabel.Set(rarityLabel, CarLabels.Rarity(car.rarity));

@@ -29,8 +29,7 @@ python3 -I .tools/audit --tassees
 - Dossier de code (qui contient du `.cs`, à tout niveau) : 5 éléments au plus, soit les `.cs` et les sous-dossiers de code ; `.meta`, `README.md` et `.asmdef` ne comptent pas. `Assets/_Project/Runtime/`, racine de l'assembly, est hors de cette limite (décision de la nuit, à valider par Selixy) ; `Editor/` n'est pas exempté.
 - Chaque dossier de code a un `README.md`.
 - Références sérialisées : dans les `.prefab` et `.unity` de `Assets/_Project`, un champ de MonoBehaviour dont la valeur `{fileID: N}` vise un `--- !u!1 &N` (GameObject) alors que son script le déclare d'un autre type que `GameObject` est une erreur (détail dans `core/rules/assets/references/README.md`).
-- Définitions tassées (bloquantes ; `--tassees` les liste seules) : sur une seule ligne, collection ou initialiseur de 2 éléments ou plus, tuple de 2 éléments ou plus, appel ou signature de 3 arguments ou plus.
-- Deux formes sont relevées par `--tassees` sans faire échouer l'audit : le bloc `{ a; b; }` de 2 instructions ou plus (les `{ get; set; }` ne comptent pas) et la signature de 3 paramètres ou plus suivie de `=>`. Décision du plan de la nuit : relevé seulement tant que des fichiers d'`Assets` les portent.
+- Définitions tassées (bloquantes ; `--tassees` les liste seules) : sur une seule ligne, collection ou initialiseur de 2 éléments ou plus, tuple de 2 éléments ou plus, appel ou signature de 3 arguments ou plus, bloc `{ a; b; }` de 2 instructions ou plus (les `{ get; set; }` ne comptent pas), signature de 3 paramètres ou plus suivie de `=>`.
 - Python de l'outil : les mêmes seuils, contrôlés par `ast` (`core/rules/code/python_packed.py`) ; le test `tests/tool/test_python_files.py` l'applique à tout le Python de l'outil, tests compris.
 - Chaque fichier ou dossier de `Assets/_Project` (dossier lui-même compris) a son `.meta`, et chaque `.meta` a sa cible. Les noms commençant par `.` ou finissant par `~` sont ignorés, comme Unity.
 

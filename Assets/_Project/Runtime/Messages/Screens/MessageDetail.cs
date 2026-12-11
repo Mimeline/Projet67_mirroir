@@ -2,8 +2,10 @@
 // Récupérer des box ouvre l'écran des cartons.
 using Project.Boxes;
 using Project.Boxes.Opening.Screens;
+using Project.Events.Steps;
 using Project.Messages.Json;
 using Project.UI;
+using Project.UI.Loading;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -55,15 +57,16 @@ namespace Project.Messages.Screens
             {
                 return;
             }
-            claim.interactable = false;
-            error.SetActive(false);
-            var code = await Inbox.Claim(message);
-            if (code != null)
+            var failure = await ActionRun.Run(
+                EventGate.Watch(Inbox.Claim(message)),
+                claim,
+                null,
+                error);
+            if (failure != null)
             {
-                claim.interactable = true;
-                error.SetActive(true);
                 return;
             }
+            claim.interactable = false;
             if (message.reward == null || message.reward.boxes <= 0)
             {
                 return;
