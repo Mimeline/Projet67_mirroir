@@ -4,9 +4,9 @@ using System.Collections.Generic;
 using Project.Save;
 using Project.Sheets;
 
-namespace Project.Inventory
+namespace Project.Inventory.Data
 {
-    public static class Inventory
+    public static class InventoryCatalog
     {
         public const string Tab = "Items";
         public const string Hidden = "?";

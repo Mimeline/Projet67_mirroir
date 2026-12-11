@@ -2,7 +2,7 @@
 // Sans sauvegarde, rien n'est vu et la quantité est nulle.
 using Project.Save;
 
-namespace Project.Inventory
+namespace Project.Inventory.Data
 {
     public static class InventoryOwned
     {

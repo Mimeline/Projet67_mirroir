@@ -1,5 +1,5 @@
 // Un item de l'inventaire tel qu'il s'affiche : nom et rareté sont « ? » tant que l'item n'a pas été vu.
-namespace Project.Inventory
+namespace Project.Inventory.Data
 {
     public class InventoryEntry
     {

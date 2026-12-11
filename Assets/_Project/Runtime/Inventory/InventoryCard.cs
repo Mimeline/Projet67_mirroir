@@ -1,4 +1,5 @@
 // Une carte de la grille : nom, rareté et quantité ; une carte non vue montre sa silhouette et des « ? ».
+using Project.Inventory.Data;
 using UnityEngine;
 using UnityEngine.UI;
 

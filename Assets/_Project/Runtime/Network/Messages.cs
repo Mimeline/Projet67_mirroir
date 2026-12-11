@@ -62,32 +62,6 @@ namespace Project.Network
     }
 
     [Serializable]
-    public class Car
-    {
-        public int id;
-        public int slot;
-        public bool showcase;
-    }
-
-    [Serializable]
-    public class Garage
-    {
-        public Car[] cars;
-    }
-
-    [Serializable]
-    public class Item
-    {
-        public int id;
-    }
-
-    [Serializable]
-    public class Inventory
-    {
-        public Item[] items;
-    }
-
-    [Serializable]
     public class Reward
     {
         public int coins;

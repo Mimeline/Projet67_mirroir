@@ -1,0 +1,7 @@
+# .tools
+
+Réglages de l'éditeur Unity de ce projet, lus par `selixy-unity` (outil installé sur chaque poste depuis `tools.selixy.dev`, Linux et Windows). Les chemins propres au poste sont dans `../.env/`.
+
+- `config.env` : réglages de l'éditeur géré, communs à tous les postes : plein écran forcé (`EDITOR_FULLSCREEN`), croix de veille dans la barre de menus (`EDITOR_SLEEP_BUTTON`). Ils ne touchent que l'éditeur lancé par selixy-unity.
+- `stream-tooltip.sh` : infobulle de la tâche Run (lue par `detailCommand` de l'extension `selixy.tasks`) : adresse complète du stream vers le téléphone, recalculée toutes les 5 s. Linux seulement pour l'instant.
+- `cache/` : fichiers générés par selixy-unity.

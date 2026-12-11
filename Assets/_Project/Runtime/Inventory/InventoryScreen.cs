@@ -1,5 +1,6 @@
 // L'écran « inventaire » : une carte par item du catalogue et le compteur x/y collectés ; se rafraîchit à chaque sauvegarde.
 using System.Collections;
+using Project.Inventory.Data;
 using Project.Save;
 using Project.Sheets;
 using Project.UI;
@@ -34,7 +35,7 @@ namespace Project.Inventory
 
         IEnumerator Load()
         {
-            yield return SheetStore.Load(Inventory.Tab);
+            yield return SheetStore.Load(InventoryCatalog.Tab);
             Rebuild(SaveSync.Current);
         }
 
@@ -48,14 +49,14 @@ namespace Project.Inventory
                     DestroyImmediate(child);
                 }
             }
-            var entries = Inventory.Entries(state);
+            var entries = InventoryCatalog.Entries(state);
             foreach (var entry in entries)
             {
                 var card = Instantiate(template, grid);
                 card.gameObject.SetActive(true);
                 card.Show(entry);
             }
-            counter.text = Inventory.Collected(entries) + "/" + entries.Count + " collectés";
+            counter.text = InventoryCatalog.Collected(entries) + "/" + entries.Count + " collectés";
         }
     }
 }
