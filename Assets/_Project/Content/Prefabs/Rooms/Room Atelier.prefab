@@ -411,7 +411,7 @@ MonoBehaviour:
   freeLabel: {fileID: 756547239173405916}
   timeLabel: {fileID: 8116188494095340907}
   loading: {fileID: 7310000000000000005}
-  acting: {fileID: 7400000000000000001}
+  acting: {fileID: 7400000000000000005}
   error: {fileID: 7400000000000000011}
   speedup: {fileID: 2897920736616153299}
   withBusy:

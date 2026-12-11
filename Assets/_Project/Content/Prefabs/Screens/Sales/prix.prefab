@@ -286,7 +286,7 @@ MonoBehaviour:
   - {fileID: 966517159980070552}
   - {fileID: 3760486911872197425}
   validate: {fileID: 4042304896633984930}
-  loading: {fileID: 7500000000000000001}
+  loading: {fileID: 7500000000000000005}
   error: {fileID: 7500000000000000011}
   garageRoom: 1
 --- !u!222 &3422292736197640422
