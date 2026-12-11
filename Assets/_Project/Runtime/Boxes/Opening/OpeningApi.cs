@@ -2,7 +2,7 @@
 // Open et Resolve rendent le code d'erreur du serveur (null si tout est passé) ; garage_full force le recyclage de la voiture.
 using System;
 using Project.Boxes.Opening.Data;
-using Project.Network;
+using Project.Events;
 using Project.Save;
 using UnityEngine;
 
@@ -21,24 +21,12 @@ namespace Project.Boxes.Opening
 
         public static async Awaitable<string> Open(string source)
         {
-            try
+            await EventSync.Drained();
+            var request = new OpenRequest
             {
-                var request = new OpenRequest
-                {
-                    source = source
-                };
-                var save = await Api.Post<SaveState>(
-                    "/boxes/open",
-                    request);
-                SaveSync.Apply(save);
-                return null;
-            }
-            catch (ApiException error)
-            {
-                var code = error.Code ?? error.Status.ToString();
-                Debug.LogWarning("Box : ouverture refusée (" + code + ")");
-                return code;
-            }
+                source = source
+            };
+            return SaveCalls.Code(await SaveCalls.Post("/boxes/open", request));
         }
 
         public static async Awaitable<string> Resolve()
@@ -54,21 +42,8 @@ namespace Project.Boxes.Opening
 
         static async Awaitable<string> Send()
         {
-            try
-            {
-                var body = OpeningJson.Body(OpeningChoices.Car, OpeningChoices.Items);
-                var save = await Api.PostJson<SaveState>(
-                    "/boxes/resolve",
-                    body);
-                SaveSync.Apply(save);
-                return null;
-            }
-            catch (ApiException error)
-            {
-                var code = error.Code ?? error.Status.ToString();
-                Debug.LogWarning("Box : résolution refusée (" + code + ")");
-                return code;
-            }
+            var body = OpeningJson.Body(OpeningChoices.Car, OpeningChoices.Items);
+            return SaveCalls.Code(await SaveCalls.PostJson("/boxes/resolve", body));
         }
     }
 }

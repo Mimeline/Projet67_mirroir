@@ -31,6 +31,14 @@ namespace Project.Events
             }
         }
 
+        public static async Awaitable Drained()
+        {
+            while (running || pending.Count > 0)
+            {
+                await Awaitable.NextFrameAsync();
+            }
+        }
+
         static async void Run()
         {
             running = true;

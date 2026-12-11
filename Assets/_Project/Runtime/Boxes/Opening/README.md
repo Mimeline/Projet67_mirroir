@@ -3,7 +3,7 @@
 L'ouverture d'une box : le tirage du serveur (`opening` de la sauvegarde) affiché sur les écrans `box`, `revelation` et `fin`, à la place des maquettes.
 
 - `OpenSource.cs` : la source de la prochaine ouverture. `Set(source)` est posé par la boutique (`shop`) avant d'ouvrir la box ; `Take()` rend `stock` si la box vient de la réserve, sinon la source posée, sinon `free` (la pièce Box).
-- `OpeningApi.cs` : `Open(source)` appelle `POST /boxes/open` ; `Resolve()` appelle `POST /boxes/resolve` avec les choix de l'écran de fin ; les deux renvoient le code d'erreur (`null` si tout est passé). Si le serveur répond `garage_full`, la voiture passe en recyclage et l'envoi est refait.
+- `OpeningApi.cs` : `Open(source)` attend d'abord que la file `EventSync` soit vidée (le serveur choisit le tirage imposé du tuto d'après l'étape qu'il connaît), puis appelle `POST /boxes/open` ; `Resolve()` appelle `POST /boxes/resolve` avec les choix de l'écran de fin ; les deux passent par `SaveCalls` (`Project.Save`) et renvoient le code d'erreur (`null` si tout est passé). Si le serveur répond `garage_full`, la voiture passe en recyclage et l'envoi est refait.
 - `OpeningJson.cs` : le corps de `POST /boxes/resolve`, écrit à la main (JsonUtility ne sait pas écrire un dictionnaire).
 - `Data/` : lecture du tirage, ses totaux, les noms du Sheet, les choix et leur ordre.
 - `Screens/` : les composants des trois écrans.
