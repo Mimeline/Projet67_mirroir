@@ -1,14 +1,7 @@
 from pathlib import Path
-from typing import NamedTuple
 
 PROJECT = Path("Assets/_Project")
 ASSEMBLY_ROOT = PROJECT / "Runtime"
-
-
-class Violation(NamedTuple):
-    path: str
-    line: int
-    rule: str
 
 
 def project_of(root: Path) -> Path:

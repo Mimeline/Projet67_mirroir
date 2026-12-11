@@ -1,5 +1,5 @@
-from rules.metas import check_metas
-from tests.helpers import FakeProject
+from core import check_metas
+from tests import FakeProject
 
 
 class MetasTest(FakeProject):

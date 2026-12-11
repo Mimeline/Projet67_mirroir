@@ -11,11 +11,15 @@ python3 -I -m unittest discover -s .tools/audit/tests -t .tools/audit
 
 Sortie : une ligne `chemin:ligne: règle` par dépassement, puis le total. Code 0 seulement sans dépassement.
 
-- `__main__.py` : point d'entrée.
-- `report.py` : réunit les règles et imprime le rapport.
-- `csharp/` : lecture du C# (`lexer.py` retire commentaires et chaînes, `blocks.py` classe les accolades, `functions.py` relève les fonctions).
-- `rules/` : une règle par fichier.
-- `tests/` : chaque règle est prouvée capable d'échouer sur du code fictif écrit dans un dossier temporaire.
+- `__main__.py` : point d'entrée ; `__init__.py` : fichier d'entrée du dossier (réexporte `main`).
+- `core/` : le programme (`report.py`, `csharp/`, `project/`, `rules/`).
+- `tests/` : chaque règle est prouvée capable d'échouer sur du code fictif écrit dans un dossier temporaire ; `tests/tool/` vérifie que le Python de l'outil suit les règles qu'il contrôle.
+
+Relevé non bloquant des définitions tassées (seuil D23 du plan de la passe 3, constantes dans `core/csharp/groups.py`), qui rend toujours 0 :
+
+```
+python3 -I .tools/audit --tassees
+```
 
 ## Règles
 
@@ -24,6 +28,8 @@ Sortie : une ligne `chemin:ligne: règle` par dépassement, puis le total. Code 
 - Commentaires : aucun, sauf un en-tête de 3 lignes au plus, en commentaires contigus depuis la ligne 1.
 - Dossier de code (qui contient du `.cs`, à tout niveau) : 5 éléments au plus, soit les `.cs` et les sous-dossiers de code ; `.meta`, `README.md` et `.asmdef` ne comptent pas. `Assets/_Project/Runtime/`, racine de l'assembly, est hors de cette limite (décision D19 du plan) ; `Editor/` n'est pas exempté.
 - Chaque dossier de code a un `README.md`.
+- Références sérialisées : dans les `.prefab` et `.unity` de `Assets/_Project`, un champ de MonoBehaviour dont la valeur `{fileID: N}` vise un `--- !u!1 &N` (GameObject) alors que son script le déclare d'un autre type que `GameObject` est une erreur (détail dans `core/rules/assets/references/README.md`).
+- Définitions tassées (option `--tassees` seulement) : sur une seule ligne, collection ou initialiseur de 2 éléments ou plus, tuple de 2 éléments ou plus, appel ou signature de 3 arguments ou plus.
 - Chaque fichier ou dossier de `Assets/_Project` (dossier lui-même compris) a son `.meta`, et chaque `.meta` a sa cible. Les noms commençant par `.` ou finissant par `~` sont ignorés, comme Unity.
 
 ## Ce qui compte comme fonction

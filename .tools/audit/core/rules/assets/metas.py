@@ -1,6 +1,6 @@
 from pathlib import Path
 
-from rules.collect import Violation, project_of, relative
+from core.project import Violation, project_of, relative
 
 
 def is_unity_ignored(name: str) -> bool:

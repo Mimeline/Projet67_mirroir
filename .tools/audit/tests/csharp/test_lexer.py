@@ -1,6 +1,6 @@
 import unittest
 
-from csharp.lexer import strip
+from core import strip
 
 
 class LexerTest(unittest.TestCase):

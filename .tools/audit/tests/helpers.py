@@ -2,7 +2,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from rules.collect import PROJECT
+from core import PROJECT
 
 
 class FakeProject(unittest.TestCase):

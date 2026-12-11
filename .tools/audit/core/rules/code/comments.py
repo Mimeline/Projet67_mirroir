@@ -1,7 +1,7 @@
 from pathlib import Path
 
-from csharp.lexer import strip
-from rules.collect import Violation, read, relative, source_files
+from core.csharp import strip
+from core.project import Violation, read, relative, source_files
 
 MAX_HEADER_LINES = 3
 

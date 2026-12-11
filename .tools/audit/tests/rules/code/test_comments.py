@@ -1,5 +1,5 @@
-from rules.comments import check_comments
-from tests.helpers import FakeProject
+from core import check_comments
+from tests import FakeProject
 
 
 class CommentsTest(FakeProject):

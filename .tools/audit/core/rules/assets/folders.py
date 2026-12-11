@@ -1,6 +1,6 @@
 from pathlib import Path
 
-from rules.collect import ASSEMBLY_ROOT, Violation, project_of, relative
+from core.project import ASSEMBLY_ROOT, Violation, project_of, relative
 
 MAX_ELEMENTS = 5
 
