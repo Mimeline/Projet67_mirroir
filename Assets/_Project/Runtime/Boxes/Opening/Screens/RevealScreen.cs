@@ -1,5 +1,5 @@
 // L'écran de révélation : la voiture tirée, avec son modèle, sa rareté, son état et l'état de ses quatre éléments.
-// Sans voiture tirée, l'écran passe à l'écran de fin à l'image suivante.
+// Sans voiture tirée, il attend que la main et les appels suivis soient terminés, valide l'étape du tuto dont le lieu est « revelation », puis passe à l'écran de fin.
 using Project.Boxes.Opening.Data;
 using Project.Events;
 using Project.UI;
@@ -25,12 +25,17 @@ namespace Project.Boxes.Opening.Screens
             var car = OpeningData.Car;
             if (car == null)
             {
-                EventCursor.AdvanceAt(ScreenName);
-                await Awaitable.NextFrameAsync();
-                if (this != null && isActiveAndEnabled)
+                for (var frame = 0; frame < OpeningApi.MaxHandFrames && (Hand.Busy || EventGate.Running); frame++)
                 {
-                    ScreenRouter.Instance.Open(FinScreen.ScreenName);
+                    await Awaitable.NextFrameAsync();
                 }
+                await Awaitable.NextFrameAsync();
+                if (this == null || !isActiveAndEnabled)
+                {
+                    return;
+                }
+                EventCursor.AdvanceAt(ScreenName);
+                ScreenRouter.Instance.Open(FinScreen.ScreenName);
                 return;
             }
             model.text = OpeningCatalog.CarName(car.model);

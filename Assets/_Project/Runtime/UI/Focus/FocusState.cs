@@ -1,6 +1,8 @@
 // État du verrou d'entrée : la cible posée et l'appui commencé sur elle.
+// Inert : la cible est un bouton grisé, que le toucher ne lève pas.
 // Lu par InputFocus, la main du dialogue et le défilement des pièces.
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace Project.UI
 {
@@ -22,6 +24,15 @@ namespace Project.UI
         public static bool Pressed
         {
             get { return pressed; }
+        }
+
+        public static bool Inert
+        {
+            get
+            {
+                var selectable = target == null ? null : target.GetComponent<Selectable>();
+                return selectable != null && !selectable.IsInteractable();
+            }
         }
 
         public static bool Blocking

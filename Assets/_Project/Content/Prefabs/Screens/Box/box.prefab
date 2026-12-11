@@ -882,6 +882,7 @@ MonoBehaviour:
   template: {fileID: 3547661295490554896}
   loading: {fileID: 5767684336677880625}
   error: {fileID: 4561196175673231014}
+  skip: {fileID: 4157735741540836855}
   room: 2
 --- !u!1 &7171377139633054224
 GameObject:
@@ -918,7 +919,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1.0055866, y: 1}
-  m_AnchoredPosition: {x: 0, y: -286}
+  m_AnchoredPosition: {x: 0, y: -396}
   m_SizeDelta: {x: 0, y: 572}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &5961284129628650481
@@ -1181,7 +1182,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7461022185561118080, guid: 9aced626bb4246b8c889953d0de9696e, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -572
+      value: -600
       objectReference: {fileID: 0}
     - target: {fileID: 7461022185561118080, guid: 9aced626bb4246b8c889953d0de9696e, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x

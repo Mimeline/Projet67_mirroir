@@ -72,6 +72,11 @@ namespace Project.UI
                 Next(true);
                 return;
             }
+            if (!target.gameObject.activeInHierarchy && pending.Count > 0)
+            {
+                Next(false);
+                return;
+            }
             var corners = new Vector3[4];
             target.GetWorldCorners(corners);
             var top = (corners[1] + corners[2]) / 2f;

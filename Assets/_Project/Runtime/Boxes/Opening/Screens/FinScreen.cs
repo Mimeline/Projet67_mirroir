@@ -35,8 +35,14 @@ namespace Project.Boxes.Opening.Screens
                 carState.text = OpeningData.Car.state;
             }
             car.Select(OpeningIndex.Keep);
-            coins.text = $"+{OpeningCounts.Total(OpeningData.KindCoins)} {OpeningData.KindCoins}";
-            gems.text = $"+{OpeningCounts.Total(OpeningData.KindGems)} {OpeningData.KindGems}";
+            var coinTotal = OpeningCounts.Total(OpeningData.KindCoins);
+            var gemTotal = OpeningCounts.Total(OpeningData.KindGems);
+            coins.text = $"+{coinTotal} {OpeningData.KindCoins}";
+            gems.text = $"+{gemTotal} {OpeningData.KindGems}";
+            coins.gameObject.SetActive(coinTotal > 0);
+            gems.gameObject.SetActive(gemTotal > 0);
+            coins.transform.parent.gameObject.SetActive(coinTotal > 0 || gemTotal > 0);
+            items.parent.gameObject.SetActive(OpeningCounts.ItemIds().Count > 0);
             Fill();
         }
 

@@ -1,5 +1,5 @@
 // L'écran des cartons : à l'arrivée, il ouvre la box sur le serveur (une seule fois), puis pose un carton par entrée du tirage.
-// Si l'ouverture échoue, la sauvegarde est relue, l'objet d'erreur s'affiche et le toucher ramène à la pièce.
+// Si l'ouverture échoue, la sauvegarde est relue, l'objet d'erreur s'affiche et le toucher ramène à la pièce ; Skip reste caché jusqu'à la pose des cartons.
 // Le modèle de carton est hors de la rangée (Cartons) : il sert de copie, et le nombre de cartons vient du tirage.
 using Project.Boxes.Opening.Data;
 using Project.Save;
@@ -17,6 +17,7 @@ namespace Project.Boxes.Opening.Screens
         [SerializeField] GameObject template;
         [SerializeField] Spinner loading;
         [SerializeField] GameObject error;
+        [SerializeField] GameObject skip;
         [SerializeField] int room = 2;
 
         bool catalogReady;
@@ -28,6 +29,7 @@ namespace Project.Boxes.Opening.Screens
             var mine = ++generation;
             Clear();
             error.SetActive(false);
+            skip.SetActive(false);
             loading.Show();
             catalogReady = false;
             StartCoroutine(OpeningCatalog.Load(() => catalogReady = true));
@@ -72,6 +74,7 @@ namespace Project.Boxes.Opening.Screens
 
         void Build()
         {
+            skip.SetActive(true);
             foreach (var carton in OpeningData.Cartons)
             {
                 var copy = Instantiate(

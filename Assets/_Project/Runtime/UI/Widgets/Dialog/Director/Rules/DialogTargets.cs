@@ -1,4 +1,4 @@
-// Cibles de la main d'une règle : chemins séparés par « ; » depuis la racine, « /* » vise les enfants un par un.
+// Cibles de la main d'une règle : chemins séparés par « ; » depuis la racine, « /* » vise les enfants un par un ; une cible masquée est ignorée.
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -31,15 +31,23 @@ namespace Project.UI
                 }
                 if (!each)
                 {
-                    targets.Add((RectTransform)target);
+                    AddActive(targets, target);
                     continue;
                 }
                 foreach (Transform child in target)
                 {
-                    targets.Add((RectTransform)child);
+                    AddActive(targets, child);
                 }
             }
             return targets.ToArray();
+        }
+
+        static void AddActive(List<RectTransform> targets, Transform candidate)
+        {
+            if (candidate.gameObject.activeInHierarchy)
+            {
+                targets.Add((RectTransform)candidate);
+            }
         }
     }
 }
