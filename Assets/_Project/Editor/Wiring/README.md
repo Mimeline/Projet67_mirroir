@@ -15,16 +15,16 @@ Idempotent : chaque écran est sauté s'il porte déjà son composant (`BoxScree
 ## Champs reliés par le script
 
 - `BoxScreen` : `row` = `Cartons`, `template` = `CartonTemplate`, `error` = `Error` (créé à la relance si absent), `loading` = `Spinner`.
-- `CartonView` (sur `Carton modèle`) : `kind` = `Loot/Label 1`, `icon` = `Loot/Icon`, `content` = `Loot/Label 2`.
+- `CartonView` (sur `CartonTemplate`) : `kind` = `Loot/Label 1`, `icon` = `Loot/Icon`, `content` = `Loot/Label 2`.
 - `RevealScreen` : `model`, `rarity`, `state`, `windshield`, `engine`, `body`, `tires` vers les `Label` correspondants.
 - `FinScreen` : `coins`, `gems`, `items` (= `Rows`), `itemTemplate` (= `RowTemplate`), `carPanel` (= `Voiture`), `car` (le `Choice`, options remises dans l'ordre Keep, Scrap, `selected` = 0), `carName`, `carState`.
-- `FinItemRow` (sur `Ligne modèle`) : `label`, `choice` (options Garder, Vendre).
+- `FinItemRow` (sur `RowTemplate`) : `label`, `choice` (options Garder, Vendre).
 - `StockNext` (sur `Finish`) : `loading`, `error`.
 - `InventoryScreen` : `grid`, `template`, `counter`, `loading`, `empty`.
 - `InventoryCard` : `nameLabel`, `rarityLabel`, `quantityLabel`, `silhouette`.
 
 ## Pourquoi
 
-- Décision D4 (plan de la passe 1) : l'écran `inventaire` est créé et branché, aucun bouton ne l'ouvre.
+- L'écran `inventaire` est créé et branché ; aucun bouton ne l'ouvre : son emplacement n'est pas encore décidé.
 - `inventaire.prefab` est une copie de `box-choix.prefab` (titre, `Back`, `Scroll/Content`, grille) : même squelette que les autres écrans.
 - Sur `fin`, `Voiture`, `Items` et `Gains` vont dans un `Scroll/Content` (layout vertical) ; `Spacer` est supprimé et `Finish` est ancré en bas.

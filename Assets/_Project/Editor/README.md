@@ -4,4 +4,4 @@ Assembly éditeur seule (`Project.Editor`, référence `Project.Runtime`). Elle 
 
 - `Wiring/` : le script qui branche les écrans de box et l'inventaire dans les prefabs et la scène.
 
-Lancement : `/data/nuit/compile.sh -executeMethod Project.Editor.Wiring.Wire.Run`, puis lire `/data/nuit/compile.log`.
+Lancement : Unity en mode batch avec `-executeMethod Project.Editor.Wiring.Wire.Run`.

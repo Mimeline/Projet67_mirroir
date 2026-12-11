@@ -11,5 +11,3 @@ Les réparations de l'Atelier : confier une voiture, accélérer, voir le minute
 ## Pourquoi
 
 - Elle a dit : faire de l'Atelier le seul endroit où l'on répare et accélère, et il faut une action pour prendre la voiture, sinon le poste reste « en réparation » pour toujours.
-- Décision D8 : la roue de chargement est le widget unique `UI/Loading/Spinner`.
-- Décision D16 : un échec s'affiche par un objet d'erreur au texte « Lorem ipsum » ; le code reçu du serveur est journalisé par `SaveCalls`.

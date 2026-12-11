@@ -1,6 +1,6 @@
 # Loading
 
-`Spinner` : la roue de chargement unique du projet (décision D8 du plan de la passe 1). Elle fait tourner l'image de l'objet où elle est posée, tant que cet objet est actif.
+`Spinner` : la roue de chargement unique du projet. Elle fait tourner l'image de l'objet où elle est posée, tant que cet objet est actif.
 
 ## Usage
 
@@ -9,6 +9,6 @@
 - Sans code : activer ou désactiver l'objet suffit, la rotation tourne tant qu'il est actif.
 - Elle tourne en temps non écoulé (`unscaledDeltaTime`) ; la vitesse se règle dans `degreesPerSecond` (360 par défaut).
 
-## Pourquoi
+## Image
 
-- Décision D8 : un widget unique, rotation d'une image existante. L'image posée aujourd'hui est `Content/Sprites/Icons/SkipNext.png`, la seule icône du projet ; une icône de roue dédiée reste à fournir.
+- L'image posée aujourd'hui est `Content/Sprites/Icons/SkipNext.png`, la seule icône du projet ; une icône de roue dédiée reste à fournir.

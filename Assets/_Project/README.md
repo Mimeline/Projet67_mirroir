@@ -1,8 +1,9 @@
 # _Project
 
-Uniquement le jeu. Les outils sont dans `Assets/Tools`, les tests dans `Assets/Dev`.
+Le jeu et son câblage d'éditeur.
 
 - `Content/` : les assets.
+- `Editor/` : le code d'éditeur, hors du jeu (câblage des prefabs).
 - `Resources/` : ce que le code charge par son nom.
 - `Runtime/` : le code.
 - `Scenes/` : les scènes.

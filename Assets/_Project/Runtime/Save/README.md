@@ -2,7 +2,7 @@
 
 Sauvegarde de jeu : un fichier local (`save.json`, dans `Application.persistentDataPath`) et le serveur, qui fait foi.
 
-- `SaveData.cs` : le document de jeu (`coins`, `gems`, `level`, `boxes`, `cars`, `items`, `sales`, `flags`), ses classes (`SaveCar`, `SaveItem`, `SaveSale`, `SaveOffer`, `SaveFlag`…), `SaveState` (`version`, `hash`, `data`, et `raw`, le texte reçu du serveur, jamais écrit) et `SaveEnvelopeReply` (la clé `save` des réponses enveloppées).
+- `SaveData.cs` : le document de jeu (`coins`, `gems`, `level`, `boxes`, `cars`, `items`, `seen`, `opening`, `stats`, `flags`, `sales`), ses classes (`SaveCar`, `SaveItem`, `SaveSeen`, `SaveStats`, `SaveCarton`, `SaveDrawnCar`, `SaveOpening`, `SaveFlag`…), `SaveState` (`version`, `hash`, `data`, et `raw`, le texte reçu du serveur, jamais écrit) et `SaveEnvelopeReply` (la clé `save` des réponses enveloppées).
 - `LocalSave.cs` : lecture de `save.json` (absent ou illisible : `null`), écriture atomique (fichier `.tmp` puis remplacement) ; une écriture impossible est journalisée, le cache n'est pas indispensable.
 - `SaveSync.cs` (dans l'éditeur, le cache local est ignoré : le compte éditeur repart de zéro) : `SyncAtStartup()`, `Refresh()`, `Apply(state)`, `ApplyText(json)`, `Current`, `Changed`.
 - `SaveCalls.cs` : le motif « poster, appliquer, journaliser » en un seul endroit. `Post` et `PostJson` rendent l'`ApiException` (`null` si tout est passé) ; `Code(error)` rend le code du serveur. Rien ne lève.
