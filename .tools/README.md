@@ -5,3 +5,4 @@ Réglages de l'éditeur Unity de ce projet, lus par `selixy-unity` (outil instal
 - `config.env` : réglages de l'éditeur géré, communs à tous les postes : plein écran forcé (`EDITOR_FULLSCREEN`), croix de veille dans la barre de menus (`EDITOR_SLEEP_BUTTON`). Ils ne touchent que l'éditeur lancé par selixy-unity.
 - `stream-tooltip.sh` : infobulle de la tâche Run (lue par `detailCommand` de l'extension `selixy.tasks`) : adresse complète du stream vers le téléphone, recalculée toutes les 5 s. Linux seulement pour l'instant.
 - `cache/` : fichiers générés par selixy-unity.
+- `audit/` : audit automatique du C# du jeu (`python3 -I .tools/audit`), qui rend un code non nul au moindre dépassement des règles de code. Détail et tests dans `audit/README.md`.

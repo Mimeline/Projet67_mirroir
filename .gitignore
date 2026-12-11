@@ -55,3 +55,4 @@ Thumbs.db
 /Assets/Tools/Layout/Dev.wlt.meta
 
 /.tools/cache/
+__pycache__/
