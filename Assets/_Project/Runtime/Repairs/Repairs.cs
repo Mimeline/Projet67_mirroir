@@ -35,20 +35,23 @@ namespace Project.Repairs
 
         public static IReadOnlyDictionary<int, RepairSlotData> Slots => slots;
 
-        public static Awaitable Load()
+        public static Awaitable<string> Load()
         {
             return Send(RepairRaw.Get("/save"), "/save");
         }
 
-        internal static async Awaitable Send(Awaitable<string> request, string path)
+        internal static async Awaitable<string> Send(Awaitable<string> request, string path)
         {
             try
             {
-                Apply(await request);
+                var json = await request;
+                Apply(json);
+                return json;
             }
             catch (ApiException error)
             {
                 Debug.LogWarning($"Réparation : {path} refusé ({error.Code})");
+                return null;
             }
         }
 

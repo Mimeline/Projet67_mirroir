@@ -1,5 +1,5 @@
-// Le poste 1 de l'Atelier : libre, il ouvre le choix de la voiture ; en cours, il montre le minuteur et l'accélération ; terminé, il propose de récupérer la voiture.
-// Ne garde aucun état : tout vient de Repairs (la sauvegarde) et de l'horloge NetworkManager.ServerNow.
+// Le poste 1 de l'Atelier : libre, il ouvre le choix de la voiture ; en cours, il montre le minuteur ; terminé, il propose de récupérer la voiture.
+// Le minuteur part de started_ms + duration_ms (horloge NetworkManager.ServerNow), puis s'écoule localement ; à zéro, RepairCalls.Check demande la fin au serveur.
 using System;
 using Project.Manager;
 using Project.UI;
@@ -23,19 +23,32 @@ namespace Project.Repairs
         Button freeButton;
         Text freeText;
         string freeDefault;
+        bool occupied;
         bool finished;
+        bool checking;
+        float deadline;
 
         void Awake()
         {
             freeButton = GetComponent<Button>();
             freeText = freeLabel.GetComponent<Text>();
             freeDefault = freeText.text;
-            freeButton.onClick.AddListener(OnFree);
+            freeButton.onClick.AddListener(() =>
+            {
+                if (finished)
+                {
+                    RepairCalls.Collect(slotNumber);
+                    return;
+                }
+                ItemSelect.Open(RepairCars.Items(), car => RepairCalls.Start(slotNumber, car), AtelierRoom);
+            });
             speedup.onClick.AddListener(() => RepairCalls.Speedup(slotNumber));
         }
 
         void OnEnable()
         {
+            finished = false;
+            checking = false;
             Repairs.Changed += Refresh;
             Repairs.Load();
             Refresh();
@@ -46,45 +59,44 @@ namespace Project.Repairs
             Repairs.Changed -= Refresh;
         }
 
-        void Update()
+        async void Update()
         {
-            if (!Repairs.Slots.TryGetValue(slotNumber, out var slot))
+            if (!occupied || finished || checking)
             {
                 return;
             }
-            var remaining = Remaining(slot);
-            var seconds = remaining / 1000;
+            var left = Math.Max(0f, deadline - Time.realtimeSinceStartup);
+            var seconds = (int)left;
             timeLabel.text = $"{seconds / 60:00}:{seconds % 60:00}";
-            if ((remaining == 0) != finished)
+            if (left > 0f)
             {
-                Refresh();
-            }
-        }
-
-        void OnFree()
-        {
-            if (finished)
-            {
-                RepairCalls.Collect(slotNumber);
                 return;
             }
-            ItemSelect.Open(RepairCars.Items(), car => RepairCalls.Start(slotNumber, car), AtelierRoom);
-        }
-
-        static long Remaining(RepairSlotData slot)
-        {
-            if (NetworkManager.Instance == null)
+            checking = true;
+            var answer = await RepairCalls.Check(slotNumber);
+            if (answer == null)
             {
-                return slot.ends_ms;
+                return;
             }
-            var now = new DateTimeOffset(NetworkManager.Instance.ServerNow).ToUnixTimeMilliseconds();
-            return Math.Max(0L, slot.ends_ms - now);
+            checking = false;
+            finished = answer.Value;
+            Refresh();
         }
 
         void Refresh()
         {
-            var occupied = Repairs.Slots.TryGetValue(slotNumber, out var slot);
-            finished = occupied && Remaining(slot) == 0;
+            occupied = Repairs.Slots.TryGetValue(slotNumber, out var slot);
+            if (occupied)
+            {
+                var now = NetworkManager.Instance == null ? DateTime.UtcNow : NetworkManager.Instance.ServerNow;
+                var end = slot.started_ms + slot.duration_ms;
+                var left = Math.Max(0L, end - new DateTimeOffset(now).ToUnixTimeMilliseconds());
+                deadline = Time.realtimeSinceStartup + left / 1000f;
+            }
+            else
+            {
+                finished = false;
+            }
             var running = occupied && !finished;
             busyView.SetActive(running);
             foreach (var other in withBusy)

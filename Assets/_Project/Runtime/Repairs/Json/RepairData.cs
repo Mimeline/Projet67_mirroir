@@ -12,7 +12,13 @@ namespace Project.Repairs
     {
         public string car;
         public long started_ms;
-        public long ends_ms;
+        public long duration_ms;
+    }
+
+    [Serializable]
+    public class RepairCheck
+    {
+        public bool finished;
     }
 
     [Serializable]
