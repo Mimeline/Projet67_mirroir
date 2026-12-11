@@ -31,7 +31,7 @@ namespace Project.Save
                 if (File.Exists(FilePath)) File.Replace(temporary, FilePath, null);
                 else File.Move(temporary, FilePath);
             }
-            catch (IOException error)
+            catch (Exception error) when (error is IOException || error is UnauthorizedAccessException)
             {
                 Debug.LogWarning($"Cache local non écrit ({error.Message})");
             }

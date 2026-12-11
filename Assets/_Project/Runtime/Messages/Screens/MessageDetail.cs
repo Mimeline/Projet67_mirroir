@@ -61,6 +61,10 @@ namespace Project.Messages.Screens
                 error.SetActive(true);
                 return;
             }
+            if (message.reward == null || message.reward.boxes <= 0)
+            {
+                return;
+            }
             Stock.Begin();
             if (Stock.Opening)
             {

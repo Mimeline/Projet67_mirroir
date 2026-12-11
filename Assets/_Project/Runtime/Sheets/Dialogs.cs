@@ -36,21 +36,6 @@ namespace Project.Sheets
             return false;
         }
 
-        public static List<string> Variants(string situation)
-        {
-            var variants = new List<string>();
-            var table = SheetStore.Table(Tab);
-            if (table == null)
-            {
-                return variants;
-            }
-            foreach (var row in table.Where("situation", situation))
-            {
-                variants.Add(table.Cell(row, "variant"));
-            }
-            return variants;
-        }
-
         static DialogLine Read(SheetTable table, int row)
         {
             return new DialogLine

@@ -7,6 +7,8 @@ namespace Project.Save
 {
     public static class SaveSync
     {
+        static int servedVersion;
+
         public static SaveState Current { get; private set; }
 
         public static event Action<SaveState> Changed;
@@ -15,10 +17,12 @@ namespace Project.Save
         static void Reset()
         {
             Current = null;
+            servedVersion = 0;
         }
 
         public static async Awaitable SyncAtStartup()
         {
+            servedVersion = 0;
             Current = Application.isEditor ? null : LocalSave.Read();
             if (Current != null) Changed?.Invoke(Current);
             await Refresh();
@@ -38,9 +42,28 @@ namespace Project.Save
 
         public static void Apply(SaveState state)
         {
+            if (state.version < servedVersion)
+            {
+                return;
+            }
+            servedVersion = state.version;
             LocalSave.Write(state);
             Current = state;
-            Changed?.Invoke(state);
+            if (Changed == null)
+            {
+                return;
+            }
+            foreach (var subscriber in Changed.GetInvocationList())
+            {
+                try
+                {
+                    ((Action<SaveState>)subscriber)(state);
+                }
+                catch (Exception error)
+                {
+                    Debug.LogException(error);
+                }
+            }
         }
     }
 }

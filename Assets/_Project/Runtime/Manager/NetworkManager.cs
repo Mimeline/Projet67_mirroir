@@ -1,5 +1,5 @@
 // Composant de l'objet Boot : lien avec le serveur du jeu. Au démarrage, crée l'invité si besoin
-// et cale l'horloge du jeu sur celle du serveur. Chaque étape qui échoue est réessayée à délai croissant.
+// et cale l'horloge du jeu sur celle du serveur, puis lit la sauvegarde. Chaque étape qui échoue est réessayée à délai croissant.
 using System;
 using Project.Common.Clock;
 using Project.Network;
@@ -13,13 +13,11 @@ namespace Project.Manager
         const float FirstDelaySeconds = 2f;
         const float MaxDelaySeconds = 30f;
 
-        public static NetworkManager Instance { get; private set; }
-
         [SerializeField] string serverUrl = "https://gamesrv.selixy.dev";
 
-        public bool Connected { get; private set; }
+        public static NetworkManager Instance { get; private set; }
 
-        public DateTime ServerNow => ServerClock.Now;
+        public bool Connected { get; private set; }
 
         void Awake()
         {
@@ -31,13 +29,13 @@ namespace Project.Manager
         {
             await Attempt(ClockSync.Run);
             await Attempt(Online);
-            await SaveSync.SyncAtStartup();
         }
 
         async Awaitable Online()
         {
             await Accounts.EnsurePlayer();
             Connected = true;
+            await SaveSync.SyncAtStartup();
             await Attempt(Ads.Ads.LoadConfig);
             await Attempt(Events.EventSteps.Load);
         }

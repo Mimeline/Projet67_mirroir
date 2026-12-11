@@ -13,12 +13,15 @@ namespace Project.Sheets
         static SheetsReply reply;
         static bool pending;
 
+        public static bool Failed { get; private set; }
+
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         static void Reset()
         {
             tables.Clear();
             reply = null;
             pending = false;
+            Failed = false;
         }
 
         public static SheetTable Table(string name)
@@ -62,6 +65,7 @@ namespace Project.Sheets
             {
                 Debug.LogWarning("Sheets : indisponibles (" + error.Code + ")");
             }
+            Failed = reply == null;
             pending = false;
         }
 
