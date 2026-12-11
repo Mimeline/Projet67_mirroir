@@ -1,11 +1,11 @@
 # Boxes
 
-La réserve de box du joueur : les box reçues (le cadeau du tuto) et leur ouverture une à une.
+La réserve de box du joueur : les box reçues (le cadeau du tuto), leur ouverture et ce qui en sort.
 
-- `Stock.cs` : `Count` (clé `boxes` de la sauvegarde), `Opening`, `HasNext`, `Begin()`, `End()`. Quand l'écran `revelation` s'ouvre pendant une ouverture de la réserve, il demande `POST /boxes/open` : le serveur retire une box et renvoie la sauvegarde.
-- `StockReply.cs` : la réponse de cette route.
-- `StockNext.cs` : sur le bouton « Terminer » de l'écran de fin : s'il reste des box, rouvre l'écran des cartons, sinon revient à la pièce Box.
-- `ShopOffer.cs` : sur chaque offre de la boutique de box ; la toucher ouvre l'écran `item-buy`, le confirmer ouvre la box.
+- `Stock.cs` : `Count` (clé `boxes` de la sauvegarde), `Opening`, `HasNext`, `Begin()`, `End()`. Le serveur retire la box à l'ouverture, faite par l'écran des cartons.
+- `StockNext.cs` : sur le bouton « Terminer » de l'écran de fin : envoie les choix (`resolve`), puis s'il reste des box, rouvre l'écran des cartons, sinon revient à la pièce Box.
+- `ShopOffer.cs` : sur chaque offre de la boutique de box ; la toucher ouvre l'écran `item-buy`, le confirmer pose la source `shop` et ouvre la box.
+- `Opening/` : l'ouverture elle-même (tirage affiché sur les écrans `box`, `revelation` et `fin`), voir son README.
 
 ## Pourquoi
 

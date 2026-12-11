@@ -1,4 +1,6 @@
-// Bouton « Terminer » de l'écran de fin : ouvre la box suivante de la réserve, sinon revient à la pièce choisie.
+// Bouton « Terminer » de l'écran de fin : envoie les choix (POST /boxes/resolve), puis ouvre la box suivante de la réserve, sinon revient à la pièce choisie.
+// Si l'envoi échoue, l'écran reste ouvert ; une box déjà résolue (no_opening) compte comme passée.
+using Project.Boxes.Opening;
 using Project.UI;
 using UnityEngine;
 using UnityEngine.UI;
@@ -15,8 +17,16 @@ namespace Project.Boxes
             GetComponent<Button>().onClick.AddListener(Run);
         }
 
-        void Run()
+        async void Run()
         {
+            var button = GetComponent<Button>();
+            button.interactable = false;
+            var error = await OpeningApi.Resolve();
+            button.interactable = true;
+            if (error != null && error != OpeningApi.NoOpening)
+            {
+                return;
+            }
             if (Stock.HasNext)
             {
                 ScreenRouter.Instance.Open("box");
