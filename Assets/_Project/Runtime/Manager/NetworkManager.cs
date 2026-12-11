@@ -18,12 +18,14 @@ namespace Project.Manager
 
         public static NetworkManager Instance { get; private set; }
 
+        public static string TestUrl { get; set; }
+
         public bool Connected { get; private set; }
 
         void Awake()
         {
             Instance = this;
-            Api.BaseUrl = serverUrl;
+            Api.BaseUrl = string.IsNullOrEmpty(TestUrl) ? serverUrl : TestUrl;
         }
 
         async void Start()
